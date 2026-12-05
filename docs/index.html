@@ -3,135 +3,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JSTORE - Top Up Roblox</title>
+<title>JSTORE - Growtopia & Roblox</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090711;color:white;font-family:Arial,sans-serif}
-header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;background:#100c1d;border-bottom:1px solid #33234e}
-.logo{font-size:26px;font-weight:bold;color:#bd75ff}
-.logo span{color:white}
-nav a{color:white;text-decoration:none;margin-left:15px}
-.hero{text-align:center;padding:65px 20px 40px}
-.hero h1{font-size:38px;margin:0}
-.hero h1 span{color:#bd75ff}
-.hero p{color:#aaa}
-.container{max-width:950px;margin:auto;padding:20px}
-.section-title{font-size:23px;margin:25px 0}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.product{background:#171225;border:1px solid #39264f;padding:20px;border-radius:14px;cursor:pointer;transition:.2s}
-.product:hover,.product.active{border:2px solid #b56aff;background:#261638}
-.product h3{margin:0 0 10px;display:flex;align-items:center;gap:9px}
-.robux-icon{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#ffe8a0,#c18a30);display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px #bd812455;flex-shrink:0}
-.robux-icon svg{width:23px;height:23px;fill:#241500}
-.price{color:#c58aff;font-weight:bold;font-size:19px}
-form{background:#171225;padding:22px;border-radius:15px;margin-top:30px;border:1px solid #39264f}
-label{display:block;margin:15px 0 8px}
-input{width:100%;padding:14px;border-radius:9px;border:1px solid #55436a;background:#0e0a17;color:white;font-size:15px}
-button{width:100%;padding:15px;margin-top:20px;border:0;border-radius:9px;background:linear-gradient(90deg,#8b36d9,#bd70ff);color:white;font-size:16px;font-weight:bold;cursor:pointer}
-.notice{color:#aaa;font-size:13px;line-height:1.6}
-footer{text-align:center;padding:30px;color:#888;margin-top:40px;border-top:1px solid #30243c}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}}
+body{margin:0;background:#0a1a4a;color:#fff;font-family:Arial,sans-serif;padding-bottom:80px}
+.wrap{max-width:560px;margin:auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 14px}
+.logo{font-size:24px;font-weight:bold;color:#ffd84a}
+.logo span{color:#fff}
+.card{background:#10286e;border:1px solid #2a4ba8;border-radius:20px;padding:18px;margin-bottom:16px}
+h1{font-size:24px;margin:0 0 12px}
+h1 span{color:#ffd84a}
+.status{display:inline-flex;gap:8px;align-items:center;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;border-radius:99px;padding:7px 14px;font-size:13px;margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2cff8a}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{background:#16379a;border:1px solid #3b63d6;border-radius:16px;padding:14px}
+.pc small{color:#bcd0ff}
+.pc .p{font-size:22px;font-weight:bold;color:#ffd84a;margin:4px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:bold;background:#ffd84a;color:#2a1b00;cursor:pointer;margin-top:10px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.menu a{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:14px 6px;text-align:center;color:#fff;text-decoration:none;font-size:13px;font-weight:bold}
+.menu a b{display:block;font-size:22px;margin-bottom:4px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;padding:12px;border-radius:12px;border:1px solid #2a4ba8;background:#0c2058;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
+.tab.on{background:#ffd84a;color:#2a1b00;border-color:#ffd84a}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:#fff}
+.it.on{border:2px solid #ffd84a;background:#16379a}
+.it b{display:block;font-size:16px}
+.it span{color:#ffd84a;font-weight:bold}
+label{display:block;margin:14px 0 6px;font-size:14px;color:#bcd0ff}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #3b63d6;background:#081544;color:#fff;font-size:15px}
+.note{font-size:12px;color:#9fb6f5;line-height:1.5}
+.hide{display:none}
+nav.bot{position:fixed;bottom:0;left:0;right:0;background:#081544;border-top:1px solid #2a4ba8;display:flex;justify-content:space-around;padding:10px 0}
+nav.bot a{color:#bcd0ff;text-decoration:none;font-size:12px;text-align:center}
+nav.bot a b{display:block;font-size:20px}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<header>
- <div class="logo">J<span>STORE</span></div>
- <nav>
-  <a href="#produk">Produk</a>
-  <a href="#pesan">Pesan</a>
- </nav>
-</header>
+<div class="top"><div class="logo">J<span>STORE</span></div><div class="note">Growtopia & Roblox</div></div>
 
-<section class="hero">
- <h1>WELCOME TO <span>JSTORE</span></h1>
- <p>Tempat Top Up Roblox terpercaya</p>
- <p>Harga hemat • Proses mudah • Pelayanan cepat</p>
-</section>
+<div class="card" id="home">
+ <h1>Lengkapi Growtopia <span>Kamu Disini.</span></h1>
+ <div class="status"><span class="dot"></span> Toko buka · bisa pesan sekarang</div>
+ <div class="note">Harga hari ini</div>
+ <div class="prices">
+  <div class="pc"><small>Blue Gem Lock</small><div class="p" id="pBGL"></div><small>per BGL</small>
+   <button class="btn" onclick="quick('BGL')">Beli BGL →</button></div>
+  <div class="pc"><small>Diamond Lock</small><div class="p" id="pDL"></div><small>per DL</small>
+   <button class="btn" onclick="quick('DL')">Beli DL →</button></div>
+ </div>
+ <div class="menu">
+  <a href="#pesan" onclick="setGame('rb')"><b>🎮</b>Beli Robux</a>
+  <a href="#cara"><b>📋</b>Cara beli</a>
+  <a id="waLink" href="#" target="_blank"><b>💬</b>Hubungi admin</a>
+ </div>
+</div>
 
-<main class="container">
-<h2 class="section-title" id="produk">Pilih Paket Robux</h2>
-<div class="products" id="products"></div>
+<div class="card" id="pesan">
+ <div class="tabs">
+  <button class="tab on" id="tgt" type="button" onclick="setGame('gt')">Growtopia</button>
+  <button class="tab" id="trb" type="button" onclick="setGame('rb')">Roblox</button>
+ </div>
 
-<form id="pesan">
- <h2>Detail Pesanan</h2>
+ <form id="form">
+  <div id="gtBox">
+   <div class="items">
+    <button type="button" class="it on" id="iBGL" onclick="setItem('BGL')"><b>BGL</b><span id="iBGLp"></span></button>
+    <button type="button" class="it" id="iDL" onclick="setItem('DL')"><b>DL</b><span id="iDLp"></span></button>
+   </div>
+   <label>Jumlah</label>
+   <input id="qty" type="number" min="1" placeholder="Contoh: 5" oninput="updateGT()">
+  </div>
 
- <label>Username Roblox</label>
- <input id="username" placeholder="Masukkan username Roblox" required>
+  <div id="rbBox" class="hide"><div class="items" id="rbItems"></div></div>
 
- <label>Paket pilihan</label>
- <input id="selected" placeholder="Pilih paket di atas" readonly required>
+  <label id="ulabel">GrowID Growtopia</label>
+  <input id="user" placeholder="Masukkan GrowID" required>
+  <label>Pesanan</label>
+  <input id="sum" readonly placeholder="Belum dipilih">
+  <label>Total bayar</label>
+  <input id="total" readonly placeholder="Rp0">
+  <button class="btn" type="submit">Pesan via WhatsApp</button>
+  <p class="note" id="warn"></p>
+  <p class="note" id="msg"></p>
+ </form>
+</div>
 
- <label>Harga</label>
- <input id="price" placeholder="Harga paket" readonly>
+<div class="card" id="cara">
+ <h1 style="font-size:18px">Cara beli</h1>
+ <p class="note">1. Pilih game dan paket.<br>2. Isi GrowID / username.<br>3. Tekan Pesan via WhatsApp.<br>4. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
+</div>
 
- <button type="submit">Pesan via WhatsApp</button>
+<p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
+</div>
 
- <p class="notice">
- Jangan pernah memberikan password akun Roblox.
- Pesanan akan dikirim ke WhatsApp admin untuk diproses.
- </p>
- <p id="message" class="notice"></p>
-</form>
-</main>
-
-<footer>
- <h3>JSTORE</h3>
- Roblox & Growtopia Top Up Store
- <p>© 2026 JSTORE. All Rights Reserved.</p>
-</footer>
+<nav class="bot">
+ <a href="#home"><b>🏠</b>Beranda</a>
+ <a href="#pesan"><b>🛒</b>Pesan</a>
+ <a href="#cara"><b>📋</b>Cara beli</a>
+ <a id="waLink2" href="#" target="_blank"><b>💬</b>Admin</a>
+</nav>
 
 <script>
-const NOMOR_WA = "6285884020061";
+const WA="6285884020061";
+// GANTI HARGA DI SINI
+const HARGA={BGL:145000,DL:1450};
+const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
 
-const packages = [
- [100,16000],[200,32000],[300,48000],[400,64000],[500,80000],
- [600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]
-];
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const $=id=>document.getElementById(id);
+let game="gt",item="BGL",rb=null;
 
-let chosen = null;
-const format = n => "Rp" + n.toLocaleString("id-ID");
-const products = document.getElementById("products");
+$("pBGL").textContent=rp(HARGA.BGL);$("pDL").textContent=rp(HARGA.DL);
+$("iBGLp").textContent=rp(HARGA.BGL);$("iDLp").textContent=rp(HARGA.DL);
+const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya");
+$("waLink").href=wl;$("waLink2").href=wl;
 
-packages.forEach(([robux,price])=>{
- const card=document.createElement("div");
- card.className="product";
- card.innerHTML=`
-  <h3>
-   <span class="robux-icon">
-    <svg viewBox="0 0 40 40">
-     <path fill-rule="evenodd" d="M20 3 L35 12 L35 28 L20 37 L5 28 L5 12 Z M20 12 L27 16.5 L27 23.5 L20 28 L13 23.5 L13 16.5 Z"/>
-    </svg>
-   </span>
-   ${robux} Robux
-  </h3>
-  <div class="price">${format(price)}</div>
- `;
- card.onclick=()=>{
-  document.querySelectorAll(".product").forEach(p=>p.classList.remove("active"));
-  card.classList.add("active");
-  chosen={robux,price};
-  document.getElementById("selected").value=robux+" Robux";
-  document.getElementById("price").value=format(price);
+ROBUX.forEach(([q,p])=>{
+ const b=document.createElement("button");
+ b.type="button";b.className="it";
+ b.innerHTML="<b>"+q+" Robux</b><span>"+rp(p)+"</span>";
+ b.onclick=()=>{
+  document.querySelectorAll("#rbItems .it").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");rb={q,p};
+  $("sum").value=q+" Robux";$("total").value=rp(p);
  };
- products.appendChild(card);
+ $("rbItems").appendChild(b);
 });
 
-document.getElementById("pesan").onsubmit=e=>{
- e.preventDefault();
- const msg=document.getElementById("message");
- const user=document.getElementById("username").value.trim();
- if(!chosen){msg.textContent="Pilih paket Robux dulu.";return;}
- if(!user){msg.textContent="Isi username Roblox dulu.";return;}
- const teks=
-  "Halo JSTORE, saya mau top up Roblox%0A"+
-  "Username: "+encodeURIComponent(user)+"%0A"+
-  "Paket: "+chosen.robux+" Robux%0A"+
-  "Harga: "+encodeURIComponent(format(chosen.price));
- window.open("https://wa.me/"+NOMOR_WA+"?text="+teks,"_blank");
- msg.textContent="Mengarahkan ke WhatsApp...";
-};
-</script>
+function setGame(g){
+ game=g;
+ $("tgt").classList.toggle("on",g==="gt");$("trb").classList.toggle("on",g==="rb");
+ $("gtBox").classList.toggle("hide",g!=="gt");$("rbBox").classList.toggle("hide",g!=="rb");
+ $("ulabel").textContent=g==="gt"?"GrowID Growtopia":"Username Roblox";
+ $("user").placeholder=g==="gt"?"Masukkan GrowID":"Masukkan username Roblox";
+ $("warn").textContent="Jangan pernah memberikan password akun. Pesanan dikirim ke WhatsApp admin untuk diproses.";
+ $("sum").value="";$("total").value="";
+ if(g==="gt")updateGT();
+}
+function setItem(i){
+ item=i;
+ $("iBGL").classList.toggle("on",i==="BGL");$("iDL").classList.toggle("on",i==="DL");
+ updateGT();
+}
+function updateGT(){
+ const q=parseInt($("qty").value);
+ if(q>0){$("sum").value=q+" "+item;$("total").value=rp(q*HARGA[item]);}
+ else{$("sum").value="";$("total").value="";}
+}
+function quick(i){
+ setGame("gt");setItem(i);
+ $("pesan").scrollIntoView({behavior:"smooth"});
+ $("qty").focus();
+}
 
+$("form").onsubmit=e=>{
+ e.preventDefault();
+ const user=$("user").value.trim();
+ if(!$("sum").value){$("msg").textContent="Pilih paket / isi jumlah dulu.";return;}
+ if(!user){$("msg").textContent="Isi data akun dulu.";return;}
+ const nama=game==="gt"?"Growtopia":"Roblox";
+ const lbl=game==="gt"?"GrowID":"Username";
+ const t="Halo JSTORE, saya mau top up "+nama+"\n"+lbl+": "+user+"\nPesanan: "+$("sum").value+"\nTotal: "+$("total").value;
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
+ $("msg").textContent="Mengarahkan ke WhatsApp...";
+};
+setGame("gt");
+</script>
 </body>
 </html>
