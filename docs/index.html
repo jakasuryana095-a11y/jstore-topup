@@ -10,10 +10,11 @@ html{scroll-behavior:smooth}
 body{margin:0;color:#fff;font-family:Arial,sans-serif;background:radial-gradient(circle at 15% 0,#2b3fb8,#0a1a4a 45%,#060d2b);background-attachment:fixed}
 .hide{display:none!important}
 .intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 18px}
-.avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #ffd84a;box-shadow:0 0 30px #2b6fff88;background:#16379a}
-.avatar.fb{display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;color:#ffd84a}
+.avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #b36bff;box-shadow:0 0 30px #8a3dff88;background:#16379a}
+.avatar.fb{display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;color:#b36bff}
 .iname{font-size:34px;font-weight:bold;margin:16px 0 6px;letter-spacing:1px}
-.iname span{color:#ffd84a}
+.iname{color:#fff;text-shadow:0 0 18px #2b6fff88}
+.iname .j{color:#b36bff;text-shadow:0 0 18px #8a3dff99}
 .badges{display:inline-flex;gap:10px;background:#ffffff1a;border-radius:99px;padding:8px 16px;font-size:20px;margin-bottom:10px}
 .tag{color:#bcd0ff;font-size:14px;margin:4px 0}
 .pcard{display:flex;align-items:center;gap:14px;width:100%;max-width:420px;background:#ffffff14;border:1px solid #ffffff22;border-radius:22px;padding:14px;margin:18px 0;text-align:left}
@@ -24,38 +25,42 @@ body{margin:0;color:#fff;font-family:Arial,sans-serif;background:radial-gradient
 .soc{display:flex;gap:12px;margin-bottom:18px}
 .soc a{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;border:2px solid #ffffff55;color:#fff}
 .soc .wa{background:#1fa855}
-.soc .dc{background:#5865f2}
+.soc .dc{background:#0c2058;border-color:#5865f2}
+.soc .dc .dcimg{width:36px;height:36px}
 .links{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
 .links a{display:flex;align-items:center;gap:14px;background:#ffffff1a;border:1px solid #ffffff33;border-radius:99px;padding:16px 22px;color:#fff;text-decoration:none;font-weight:bold;font-size:16px}
 .links a span.i{font-size:24px;width:30px;text-align:center;display:flex;justify-content:center}
-.links a.main{background:linear-gradient(90deg,#ffe27a,#ffb82e);color:#2a1b00;border:0}
+.links a.main{background:linear-gradient(90deg,#a855f7,#6d4aff);color:#fff;border:0}
 .dcimg{width:30px;height:30px;object-fit:contain;border-radius:8px}
 .hint{margin-top:22px;color:#9fb6f5;font-size:12px}
 .wrap{max-width:560px;margin:auto;padding:16px;padding-bottom:90px}
 .card{background:#10286e;border:1px solid #2a4ba8;border-radius:20px;padding:18px;margin-bottom:16px}
 h1{font-size:24px;margin:0 0 12px}
-h1 span{color:#ffd84a}
+h1 span{color:#c9a0ff}
 h2{font-size:18px;margin:0 0 12px}
 .status{display:inline-flex;gap:8px;align-items:center;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;border-radius:99px;padding:7px 14px;font-size:13px;margin-bottom:8px}
+.status.closed{background:#3a0d16;border-color:#a32a45;color:#ff8da3}
+.status.closed .dot{background:#ff4d6d}
 .dot{width:9px;height:9px;border-radius:50%;background:#2cff8a}
 .note{font-size:12px;color:#a9bdf5;line-height:1.5}
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pc{background:#16379a;border:1px solid #3b63d6;border-radius:16px;padding:14px}
 .pc.wide{grid-column:1/-1}
-.pc .p{font-size:22px;font-weight:bold;color:#ffd84a;margin:4px 0}
+.pc .p{font-size:22px;font-weight:bold;color:#d2b0ff;margin:4px 0}
 .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:14px}
 .ic{width:38px;height:38px;object-fit:contain;border-radius:8px;flex-shrink:0}
-.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:bold;background:linear-gradient(90deg,#ffe27a,#ffb82e);color:#2a1b00;cursor:pointer;margin-top:10px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:bold;background:linear-gradient(90deg,#a855f7,#6d4aff);color:#fff;cursor:pointer;margin-top:10px}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .menu a{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:14px 6px;text-align:center;color:#fff;text-decoration:none;font-size:14px;font-weight:bold}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
-.tab{flex:1;padding:12px;border-radius:12px;border:1px solid #2a4ba8;background:#0c2058;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
-.tab.on{background:#ffd84a;color:#2a1b00;border-color:#ffd84a}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;padding:12px;border-radius:12px;border:1px solid #2a4ba8;background:#0c2058;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
+.tab img{width:24px;height:24px;border-radius:6px;object-fit:cover}
+.tab.on{background:linear-gradient(90deg,#a855f7,#6d4aff);color:#fff;border-color:#b36bff}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .it{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:#fff}
-.it.on{border:2px solid #ffd84a;background:#16379a}
+.it.on{border:2px solid #b36bff;background:#16379a}
 .it b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:6px}
-.it .pr{color:#ffd84a;font-weight:bold;font-size:14px}
+.it .pr{color:#d2b0ff;font-weight:bold;font-size:14px}
 label{display:block;margin:14px 0 6px;font-size:14px;color:#bcd0ff}
 input{width:100%;padding:13px;border-radius:10px;border:1px solid #3b63d6;background:#081544;color:#fff;font-size:15px}
 .qty{display:flex;gap:8px;align-items:center}
@@ -63,33 +68,13 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #3b63d6;backgr
 .qty input{text-align:center;font-weight:bold}
 .sum{border:1px dashed #5b7be0;border-radius:14px;padding:14px;margin-top:14px}
 .sum div{display:flex;justify-content:space-between;margin:4px 0}
-.sum .t{font-size:22px;font-weight:bold;color:#ffd84a}
+.sum .t{font-size:22px;font-weight:bold;color:#d2b0ff}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.pm{background:#fff;border:3px solid #fff;border-radius:14px;height:60px;display:flex;align-items:center;justify-content:center;padding:6px;cursor:pointer}
+.pm{background:#0c2058;border:2px solid #2a4ba8;border-radius:14px;height:60px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px;cursor:pointer;color:#fff;font-weight:bold;font-size:15px}
 .pm img{max-height:40px;max-width:100%;object-fit:contain}
-.pm.on{border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a}
-.pm.fb{color:#fff;font-weight:bold}
+.pm.on{border-color:#b36bff;background:#16379a;box-shadow:0 0 0 2px #b36bff}
+.pm.fb{color:#fff;font-weight:bold;border-color:transparent}
 .pm.wide{grid-column:1/-1}
-.lbhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.lbhead h2{margin:0}
-.lbtabs{display:flex;background:#081544;border-radius:12px;padding:4px}
-.lbtabs button{border:0;background:none;color:#bcd0ff;font-weight:bold;padding:8px 14px;border-radius:9px;cursor:pointer;font-size:14px}
-.lbtabs button.on{background:#2a4ba8;color:#fff}
-.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;margin:16px 0 10px}
-.pd{text-align:center}
-.pd .nm{font-weight:bold;font-size:14px;word-break:break-word;margin-bottom:2px}
-.pd .tt{color:#ffd84a;font-weight:bold;font-size:16px}
-.pd .od{color:#9fb6f5;font-size:11px;margin-bottom:6px}
-.pd .bar{border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold}
-.pd.p1 .bar{height:90px;background:linear-gradient(#ffe27a,#b88a1c);color:#3a2700}
-.pd.p2 .bar{height:66px;background:linear-gradient(#e4e8f2,#8d97ad);color:#222}
-.pd.p3 .bar{height:50px;background:linear-gradient(#e0a070,#8c5428);color:#2a1300}
-.pd .crown{font-size:22px}
-.lrow{display:flex;align-items:center;gap:12px;background:#0c2058;border-radius:14px;padding:12px;margin-top:8px}
-.lrow .rk{width:26px;text-align:center;font-weight:bold;color:#9fb6f5}
-.lrow .nm{flex:1;font-weight:bold;word-break:break-word}
-.lrow small{display:block;color:#9fb6f5;font-weight:normal;font-size:11px}
-.lrow .tt{color:#ffd84a;font-weight:bold}
 nav.bot{position:fixed;bottom:0;left:0;right:0;background:#081544;border-top:1px solid #2a4ba8;display:none;justify-content:space-around;padding:10px 0}
 nav.bot.show{display:flex}
 nav.bot a{color:#bcd0ff;text-decoration:none;font-size:12px;text-align:center}
@@ -100,7 +85,7 @@ nav.bot a b{display:block;font-size:20px}
 
 <section class="intro" id="top">
  <img class="avatar" id="av" src="JSTORE_logo.jpg" alt="JSTORE">
- <div class="iname">J<span>STORE</span></div>
+ <div class="iname"><span class="j">J</span>STORE</div>
  <div class="badges">⭐ 🚀 💎</div>
  <div class="tag">Growtopia &amp; Roblox Top Up Store</div>
  <div class="tag">📍 Online 09.00 – 24.00 WIB</div>
@@ -127,7 +112,7 @@ nav.bot a b{display:block;font-size:20px}
 <div class="wrap" id="shop">
 
 <div class="card">
- <div class="status"><span class="dot"></span> Toko buka · bisa pesan sekarang</div>
+ <div class="status" id="stat"><span class="dot"></span><span id="stText">Toko buka · bisa pesan sekarang</span></div>
  <div class="note">🕘 Jam operasional: 09.00 – 24.00 WIB</div>
  <div class="menu">
   <a href="#pesan">🛒 Pesan Sekarang</a>
@@ -139,8 +124,8 @@ nav.bot a b{display:block;font-size:20px}
 
 <div class="card" id="harga">
  <div class="tabs">
-  <button class="tab on" id="hgt" type="button" onclick="setGame('gt')">Growtopia</button>
-  <button class="tab" id="hrb" type="button" onclick="setGame('rb')">Roblox</button>
+  <button class="tab on" id="hgt" type="button" onclick="setGame('gt')"><img data-t="gt" alt="">Growtopia</button>
+  <button class="tab" id="hrb" type="button" onclick="setGame('rb')"><img data-t="rb" alt="">Roblox</button>
  </div>
 
  <div id="hargaGT">
@@ -173,8 +158,8 @@ nav.bot a b{display:block;font-size:20px}
 
 <div class="card" id="pesan">
  <div class="tabs">
-  <button class="tab on" id="tgt" type="button" onclick="setGame('gt')">Growtopia</button>
-  <button class="tab" id="trb" type="button" onclick="setGame('rb')">Roblox</button>
+  <button class="tab on" id="tgt" type="button" onclick="setGame('gt')"><img data-t="gt" alt="">Growtopia</button>
+  <button class="tab" id="trb" type="button" onclick="setGame('rb')"><img data-t="rb" alt="">Roblox</button>
  </div>
 
  <form id="form">
@@ -224,18 +209,6 @@ nav.bot a b{display:block;font-size:20px}
  </form>
 </div>
 
-<div class="card" id="leaderboard">
- <div class="lbhead">
-  <h2>🏆 Top Spender</h2>
-  <div class="lbtabs">
-   <button id="lbBGL" class="on" type="button" onclick="setLB('BGL')">BGL</button>
-   <button id="lbRBX" type="button" onclick="setLB('RBX')">Robux</button>
-  </div>
- </div>
- <div class="note" id="lbInfo"></div>
- <div id="lb"></div>
-</div>
-
 <div class="card" id="cara">
  <h2>Cara Beli</h2>
  <p class="note">1. Pilih game dan paket.<br>2. Isi GrowID dan World (Growtopia) atau username (Roblox).<br>3. Pilih metode pembayaran.<br>4. Tekan Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
@@ -247,26 +220,21 @@ nav.bot a b{display:block;font-size:20px}
 <nav class="bot" id="botnav">
  <a href="#top"><b>🏠</b>Beranda</a>
  <a href="#pesan"><b>🛒</b>Pesan</a>
- <a href="#leaderboard"><b>🏆</b>Top</a>
  <a id="waLink2" href="#" target="_blank"><b>💬</b>Admin</a>
 </nav>
 
 <script>
 const WA="6285884020061";
 const DISCORD="https://discord.gg/Wd4m6RdJu2";
-const WEBHOOK="https://discord.com/api/webhooks/1578689528057700464/LV0osHNwQ-FBHLA4pqTMc341-xygZiJC7fVk9rKZkYo1TtEWUHaHWKLDTbvV5aicQNsK";
+// Webhook log pesanan: isi dengan webhook BARU (yang lama sudah bocor). Kosongkan untuk menonaktifkan.
+const WEBHOOK="";
 const TESTI="";
+// STATUS TOKO: true = buka, false = tutup
+const TOKO_BUKA=false;
 // GANTI HARGA DI SINI
-const HARGA={BGL:145000,DL:1450};
+const HARGA={BGL:125000,DL:1250};
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
 const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
-
-// LEADERBOARD: isi manual setelah transaksi selesai. Format: ["nama", total, jumlah pesanan]
-const LB_UPDATE="";
-const LB={
- BGL:[],
- RBX:[]
-};
 
 const FILE={BGL:"1331943409887481856.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
 const FALLBACK={BGL:"💎",DL:"🔒",RBX:"🪙"};
@@ -279,8 +247,7 @@ const PAY=[
 
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let game="gt",item="BGL",rb=null,payName="",lbKey="BGL";
+let game="gt",item="BGL",rb=null,payName="";
 
 const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya");
 ["waLink","waLink2","socWa","lkWa"].forEach(i=>$(i).href=wl);
@@ -320,6 +287,7 @@ PAY.forEach(([file,nama,warna],i)=>{
  img.alt=nama;
  loadImg(img,cands(file),()=>{box.classList.add("fb");box.style.background=warna;box.textContent=nama;});
  box.appendChild(img);
+ if(i>0){const l=document.createElement("span");l.textContent=nama;box.appendChild(l);}
  box.onclick=()=>{
   document.querySelectorAll(".pm").forEach(x=>x.classList.remove("on"));
   box.classList.add("on");payName=nama;$("paySel").textContent=nama;
@@ -327,6 +295,9 @@ PAY.forEach(([file,nama,warna],i)=>{
  $("pay").appendChild(box);
 });
 
+document.querySelectorAll("img[data-t]").forEach(im=>{
+ loadImg(im,cands(im.dataset.t==="gt"?"c8iS_sHw_400x400":"1552107490001289349"),()=>im.remove());
+});
 const DCSVG='<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M5 6c2-1.2 4-1.6 5-1.7l.4.9a12 12 0 0 1 3.200 0l.4-.9c1 .1 3 .5 5 1.700 2 3 3 6.500 2.800 10.500-1.500 1.200-3 2-4.500 2.500l-1-1.600c.5-.2 1-.5 1.400-.8l-.3-.3a11 11 0 0 1-8.400 0l-.3.3c.4.3.9.6 1.400.8l-1 1.600c-1.500-.5-3-1.300-4.500-2.500C2 12.500 3 9 5 6zM9 10.800a1.700 1.900 0 1 0 0 3.800 1.700 1.900 0 1 0 0-3.800zM15 10.800a1.700 1.900 0 1 0 0 3.800 1.700 1.900 0 1 0 0-3.800z"/></svg>';
 document.querySelectorAll(".dcimg").forEach(im=>{
  loadImg(im,cands("1206626954611269692"),()=>{const w=document.createElement("span");w.innerHTML=DCSVG;im.replaceWith(w.firstChild);});
@@ -346,35 +317,6 @@ ROBUX.forEach(([q,p])=>{
  $("rbItems").appendChild(b);
 });
 
-function setLB(k){
- lbKey=k;
- $("lbBGL").classList.toggle("on",k==="BGL");
- $("lbRBX").classList.toggle("on",k==="RBX");
- renderLB();
-}
-function renderLB(){
- const unit=lbKey==="BGL"?"BGL":"Robux";
- const data=(LB[lbKey]||[]).slice().sort((a,b)=>b[1]-a[1]).slice(0,10);
- $("lbInfo").textContent=LB_UPDATE?("Diperbarui: "+LB_UPDATE):"";
- const box=$("lb");
- if(!data.length){
-  box.innerHTML='<p class="note" style="text-align:center;padding:18px 0">Belum ada data Top Spender '+unit+'.<br>Jadilah yang pertama! 🏆</p>';
-  return;
- }
- const fmt=n=>n.toLocaleString("id-ID");
- const pod=[[data[1],"p2",2,""],[data[0],"p1",1,"👑"],[data[2],"p3",3,""]];
- let h='<div class="podium">';
- pod.forEach(([d,c,n,cr])=>{
-  if(!d){h+='<div></div>';return;}
-  h+='<div class="pd '+c+'"><div class="crown">'+cr+'</div><div class="nm">'+esc(d[0])+'</div><div class="tt">'+fmt(d[1])+' '+unit+'</div><div class="od">'+esc(d[2])+' pesanan</div><div class="bar">'+n+'</div></div>';
- });
- h+='</div>';
- data.slice(3).forEach((d,i)=>{
-  h+='<div class="lrow"><div class="rk">'+(i+4)+'</div><div class="nm">'+esc(d[0])+'<small>'+esc(d[2])+' pesanan</small></div><div class="tt">'+fmt(d[1])+' '+unit+'</div></div>';
- });
- box.innerHTML=h;
-}
-
 function setGame(g){
  game=g;
  ["tgt","hgt"].forEach(i=>$(i).classList.toggle("on",g==="gt"));
@@ -384,7 +326,6 @@ function setGame(g){
  $("worldBox").classList.toggle("hide",g!=="gt");
  $("ulabel").textContent=g==="gt"?"GrowID":"Username Roblox";
  $("user").placeholder=g==="gt"?"Masukkan GrowID":"Masukkan username Roblox";
- setLB(g==="gt"?"BGL":"RBX");
  if(g==="gt")updateGT();else updateRB();
 }
 function setItem(i){
@@ -413,10 +354,12 @@ function updateRB(){
  }else{$("sum").textContent="-";$("total").textContent="Rp0";}
 }
 function quick(i){
- if(i==="RBX")setGame("rb");else{setGame("gt");setItem(i);}
+ if(i==="RBX"){setGame("rb");}
+ else{setGame("gt");setItem(i);}
  $("pesan").scrollIntoView({behavior:"smooth"});
 }
 
+// kirim log ke Discord
 function sendLog(d){
  if(!WEBHOOK)return;
  const tgl=new Date().toLocaleString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"}).replace(" pukul"," ")+" WIB";
@@ -449,6 +392,7 @@ function sendLog(d){
 
 $("form").onsubmit=e=>{
  e.preventDefault();
+ if(!TOKO_BUKA){$("msg").textContent="Toko sedang tutup. Pesan lagi saat buka (09.00 – 24.00 WIB) atau chat admin lewat WhatsApp.";return;}
  const user=$("user").value.trim();
  const world=$("world").value.trim();
  const hasItem=game==="gt"?parseInt($("qty").value)>0:(!!rb&&parseInt($("rqty").value)>0);
@@ -462,6 +406,7 @@ $("form").onsubmit=e=>{
  if(game==="gt")t+="\nWorld: "+world;
  t+="\nPesanan: "+$("sum").textContent+"\nTotal: "+$("total").textContent+"\nBayar via: "+payName;
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
+
  sendLog({
   user:user,
   world:game==="gt"?world:"",
@@ -472,6 +417,7 @@ $("form").onsubmit=e=>{
  });
  $("msg").textContent="Mengarahkan ke WhatsApp...";
 };
+if(!TOKO_BUKA){$("stat").classList.add("closed");$("stText").textContent="Toko tutup · pesanan dibuka kembali 09.00 WIB";}
 setGame("gt");
 </script>
 </body>
