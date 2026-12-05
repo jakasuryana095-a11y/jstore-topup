@@ -6,76 +6,88 @@
 <title>JSTORE - Growtopia & Roblox</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0a1a4a;color:#fff;font-family:Arial,sans-serif;padding-bottom:80px}
+html{scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:Arial,sans-serif;padding-bottom:90px;background:radial-gradient(circle at 15% 0,#2b3fb8,#0a1a4a 45%,#060d2b)}
 .wrap{max-width:560px;margin:auto;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 14px}
-.logo{font-size:24px;font-weight:bold;color:#ffd84a}
-.logo span{color:#fff}
+.banner{width:100%;border-radius:18px;display:block;margin-bottom:14px}
 .card{background:#10286e;border:1px solid #2a4ba8;border-radius:20px;padding:18px;margin-bottom:16px}
 h1{font-size:24px;margin:0 0 12px}
 h1 span{color:#ffd84a}
-.status{display:inline-flex;gap:8px;align-items:center;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;border-radius:99px;padding:7px 14px;font-size:13px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 12px}
+.status{display:inline-flex;gap:8px;align-items:center;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;border-radius:99px;padding:7px 14px;font-size:13px;margin-bottom:8px}
 .dot{width:9px;height:9px;border-radius:50%;background:#2cff8a}
+.note{font-size:12px;color:#a9bdf5;line-height:1.5}
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pc{background:#16379a;border:1px solid #3b63d6;border-radius:16px;padding:14px}
-.pc small{color:#bcd0ff}
+.pc.wide{grid-column:1/-1}
 .pc .p{font-size:22px;font-weight:bold;color:#ffd84a;margin:4px 0}
-.pc .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:bold;background:#ffd84a;color:#2a1b00;cursor:pointer;margin-top:10px}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.menu a{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:14px 6px;text-align:center;color:#fff;text-decoration:none;font-size:13px;font-weight:bold}
-.menu a b{display:block;font-size:22px;margin-bottom:4px}
-.rbx{display:inline-flex;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#ffe8a0,#c18a30);align-items:center;justify-content:center;box-shadow:0 0 12px #bd812455;flex-shrink:0}
-.rbx svg{width:22px;height:22px;fill:#241500}
-.ic{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;flex-shrink:0}
-.ic svg{width:32px;height:32px}
-.ic img{width:36px;height:36px;object-fit:contain;border-radius:8px}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:14px}
+.ic{width:38px;height:38px;object-fit:contain;border-radius:8px;flex-shrink:0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:bold;background:linear-gradient(90deg,#ffe27a,#ffb82e);color:#2a1b00;cursor:pointer;margin-top:10px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.menu a{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:14px 6px;text-align:center;color:#fff;text-decoration:none;font-size:14px;font-weight:bold}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{flex:1;padding:12px;border-radius:12px;border:1px solid #2a4ba8;background:#0c2058;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
 .tab.on{background:#ffd84a;color:#2a1b00;border-color:#ffd84a}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.it{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:#fff}
+.it{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:#fff}
 .it.on{border:2px solid #ffd84a;background:#16379a}
-.it b{display:flex;align-items:center;gap:9px;font-size:16px;margin-bottom:8px}
-.it span.pr{color:#ffd84a;font-weight:bold}
+.it b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:6px}
+.it .pr{color:#ffd84a;font-weight:bold;font-size:14px}
 label{display:block;margin:14px 0 6px;font-size:14px;color:#bcd0ff}
 input{width:100%;padding:13px;border-radius:10px;border:1px solid #3b63d6;background:#081544;color:#fff;font-size:15px}
-.note{font-size:12px;color:#9fb6f5;line-height:1.5}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{width:48px;height:48px;border-radius:10px;border:0;background:#2a4ba8;color:#fff;font-size:22px;cursor:pointer}
+.qty input{text-align:center;font-weight:bold}
+.sum{border:1px dashed #5b7be0;border-radius:14px;padding:14px;margin-top:14px}
+.sum div{display:flex;justify-content:space-between;margin:4px 0}
+.sum .t{font-size:22px;font-weight:bold;color:#ffd84a}
 .hide{display:none}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.pm{background:#fff;border-radius:12px;height:56px;display:flex;align-items:center;justify-content:center;padding:6px 12px}
-.pm img{max-height:38px;max-width:100%;object-fit:contain}
-.pm.fb{color:#fff;font-weight:bold;font-size:15px}
+.pm{background:#fff;border:3px solid #fff;border-radius:14px;height:60px;display:flex;align-items:center;justify-content:center;padding:6px;cursor:pointer}
+.pm img{max-height:40px;max-width:100%;object-fit:contain}
+.pm.on{border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a}
+.pm.fb{color:#fff;font-weight:bold}
+.pm.wide{grid-column:1/-1}
 nav.bot{position:fixed;bottom:0;left:0;right:0;background:#081544;border-top:1px solid #2a4ba8;display:flex;justify-content:space-around;padding:10px 0}
 nav.bot a{color:#bcd0ff;text-decoration:none;font-size:12px;text-align:center}
 nav.bot a b{display:block;font-size:20px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="home">
 
-<div class="top"><div class="logo">J<span>STORE</span></div><div class="note">Growtopia & Roblox</div></div>
+<img class="banner" src="JSTORE_logo.jpg" alt="JSTORE" onerror="this.style.display='none'">
 
-<div class="card" id="home">
- <h1>Lengkapi Growtopia <span>Kamu Disini.</span></h1>
+<div class="card">
  <div class="status"><span class="dot"></span> Toko buka · bisa pesan sekarang</div>
- <div class="note">Harga hari ini</div>
+ <div class="note">🕘 Jam operasional: 09.00 – 24.00 WIB</div>
+ <div class="menu">
+  <a href="#pesan">🛒 Pesan Sekarang</a>
+  <a href="#harga">💎 Harga & Stok</a>
+  <a id="waLink" href="#" target="_blank">💬 Chat WhatsApp</a>
+  <a href="#cara">📋 Cara Beli</a>
+ </div>
+</div>
+
+<div class="card" id="harga">
+ <h1>Lengkapi Growtopia <span>Kamu Disini.</span></h1>
  <div class="prices">
   <div class="pc">
-   <div class="hd"><span class="ic" data-ic="BGL"></span><small>Blue Gem Lock</small></div>
-   <div class="p" id="pBGL"></div><small>per BGL</small>
+   <div class="hd"><img class="ic" data-k="BGL" alt="BGL"><span>Blue Gem Lock</span></div>
+   <div class="p" id="pBGL"></div><div class="note">per BGL</div>
    <button class="btn" onclick="quick('BGL')">Beli BGL →</button>
   </div>
   <div class="pc">
-   <div class="hd"><span class="ic" data-ic="DL"></span><small>Diamond Lock</small></div>
-   <div class="p" id="pDL"></div><small>per DL</small>
+   <div class="hd"><img class="ic" data-k="DL" alt="DL"><span>Diamond Lock</span></div>
+   <div class="p" id="pDL"></div><div class="note">per DL</div>
    <button class="btn" onclick="quick('DL')">Beli DL →</button>
   </div>
- </div>
- <div class="menu">
-  <a href="#pesan" onclick="setGame('rb')"><b><span class="rbx"><svg viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 3 L35 12 L35 28 L20 37 L5 28 L5 12 Z M20 12 L27 16.5 L27 23.5 L20 28 L13 23.5 L13 16.5 Z"/></svg></span></b>Beli Robux</a>
-  <a href="#cara"><b>📋</b>Cara beli</a>
-  <a id="waLink" href="#" target="_blank"><b>💬</b>Hubungi admin</a>
+  <div class="pc wide">
+   <div class="hd"><img class="ic" data-k="RBX" alt="Robux"><span>Robux</span></div>
+   <div class="p">Rp16.000</div><div class="note">per 100 Robux</div>
+   <button class="btn" onclick="quick('RBX')">Beli Robux →</button>
+  </div>
  </div>
 </div>
 
@@ -88,11 +100,15 @@ nav.bot a b{display:block;font-size:20px}
  <form id="form">
   <div id="gtBox">
    <div class="items">
-    <button type="button" class="it on" id="iBGL" onclick="setItem('BGL')"><b><span class="ic" data-ic="BGL"></span>BGL</b><span class="pr" id="iBGLp"></span></button>
-    <button type="button" class="it" id="iDL" onclick="setItem('DL')"><b><span class="ic" data-ic="DL"></span>DL</b><span class="pr" id="iDLp"></span></button>
+    <button type="button" class="it on" id="iBGL" onclick="setItem('BGL')"><b><img class="ic" data-k="BGL" alt="">BGL</b><span class="pr" id="iBGLp"></span></button>
+    <button type="button" class="it" id="iDL" onclick="setItem('DL')"><b><img class="ic" data-k="DL" alt="">DL</b><span class="pr" id="iDLp"></span></button>
    </div>
    <label>Jumlah</label>
-   <input id="qty" type="number" min="1" placeholder="Contoh: 5" oninput="updateGT()">
+   <div class="qty">
+    <button type="button" onclick="chg(-1)">−</button>
+    <input id="qty" type="number" min="1" value="1" oninput="updateGT()">
+    <button type="button" onclick="chg(1)">+</button>
+   </div>
   </div>
 
   <div id="rbBox" class="hide"><div class="items" id="rbItems"></div></div>
@@ -105,25 +121,24 @@ nav.bot a b{display:block;font-size:20px}
    <input id="world" placeholder="Masukkan nama world">
   </div>
 
-  <label>Pesanan</label>
-  <input id="sum" readonly placeholder="Belum dipilih">
-  <label>Total bayar</label>
-  <input id="total" readonly placeholder="Rp0">
+  <div class="sum">
+   <div><span>Pesanan</span><b id="sum">-</b></div>
+   <div><span>Total</span><span class="t" id="total">Rp0</span></div>
+   <div><span>Pembayaran</span><b id="paySel">Belum dipilih</b></div>
+  </div>
+
+  <h2 style="margin-top:18px">Metode Pembayaran</h2>
+  <div class="pay" id="pay"></div>
+
   <button class="btn" type="submit">Pesan via WhatsApp</button>
-  <p class="note" id="warn"></p>
+  <p class="note" id="warn">Jangan pernah memberikan password akun. Nomor tujuan pembayaran diberikan admin lewat WhatsApp.</p>
   <p class="note" id="msg"></p>
  </form>
 </div>
 
-<div class="card" id="bayar">
- <h1 style="font-size:18px">Metode Pembayaran</h1>
- <div class="pay" id="pay"></div>
- <p class="note">Nomor tujuan pembayaran diberikan admin lewat WhatsApp setelah kamu memesan.</p>
-</div>
-
 <div class="card" id="cara">
- <h1 style="font-size:18px">Cara beli</h1>
- <p class="note">1. Pilih game dan paket.<br>2. Isi GrowID dan World (Growtopia) atau username (Roblox).<br>3. Tekan Pesan via WhatsApp.<br>4. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
+ <h2>Cara Beli</h2>
+ <p class="note">1. Pilih game dan paket.<br>2. Isi GrowID dan World (Growtopia) atau username (Roblox).<br>3. Pilih metode pembayaran.<br>4. Tekan Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
 </div>
 
 <p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
@@ -132,7 +147,7 @@ nav.bot a b{display:block;font-size:20px}
 <nav class="bot">
  <a href="#home"><b>🏠</b>Beranda</a>
  <a href="#pesan"><b>🛒</b>Pesan</a>
- <a href="#bayar"><b>💳</b>Bayar</a>
+ <a href="#pay"><b>💳</b>Bayar</a>
  <a id="waLink2" href="#" target="_blank"><b>💬</b>Admin</a>
 </nav>
 
@@ -142,46 +157,31 @@ const WA="6285884020061";
 const HARGA={BGL:145000,DL:1450};
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
 
-// Logo pembayaran: [nama file, nama, warna cadangan]
+// Nama file gambar
+const FILE={BGL:"1456178248122896405.webp",DL:"1039532086685618257.webp",RBX:"1037736247910727760.webp"};
+const FALLBACK={BGL:"💎",DL:"🔒",RBX:"🪙"};
+// [file, nama, warna cadangan]
 const PAY=[
- ["images%20(1).jpeg","GoPay","#00aed6"],
- ["dana.png","DANA","#118eea"],
+ ["1030773168572477510.webp","QRIS","#0a8de0"],
+ ["1083967592403841104.webp","GoPay","#00aed6"],
+ ["1331943409887481856.webp","DANA","#118eea"],
  ["af976994ad0ae37fc607fd64bbc195ea.jpg","SeaBank","#f26b21"],
  ["logo-shopeepay.webp","ShopeePay","#ee4d2d"]
 ];
-// Gambar item Growtopia
-const FILE={BGL:"images.jpeg",DL:"miotkm8a31ngq3ohdo04q.jpg"};
-
-const ICON='<span class="rbx"><svg viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 3 L35 12 L35 28 L20 37 L5 28 L5 12 Z M20 12 L27 16.5 L27 23.5 L20 28 L13 23.5 L13 16.5 Z"/></svg></span>';
-
-const GEM={
- BGL:'<svg viewBox="0 0 40 40"><polygon points="8,15 14,6 26,6 32,15 20,35" fill="#2f8fff" stroke="#bfe0ff" stroke-width="1.5" stroke-linejoin="round"/><polygon points="8,15 32,15 20,35" fill="#1f6fe0"/></svg>',
- DL:'<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="6" fill="#c8f4ff" stroke="#6fd0ee" stroke-width="2"/><circle cx="20" cy="18" r="4.5" fill="#2a8fb0"/><rect x="18.5" y="20" width="3" height="9" rx="1" fill="#2a8fb0"/></svg>'
-};
-document.querySelectorAll("[data-ic]").forEach(e=>{
- const k=e.dataset.ic;
- const img=document.createElement("img");
- img.src=FILE[k];img.alt=k;
- img.onerror=()=>{e.innerHTML=GEM[k];};
- e.appendChild(img);
-});
 
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
-let game="gt",item="BGL",rb=null;
+let game="gt",item="BGL",rb=null,payName="";
 
-PAY.forEach(([file,nama,warna])=>{
- const box=document.createElement("div");
- box.className="pm";
- const img=document.createElement("img");
- img.src=file;img.alt=nama;
+// gambar item, ganti emoji kalau file tidak ada
+document.querySelectorAll("img[data-k]").forEach(img=>{
+ const k=img.dataset.k;
+ img.src=FILE[k];
  img.onerror=()=>{
-  box.className="pm fb";
-  box.style.background=warna;
-  box.textContent=nama;
+  const s=document.createElement("span");
+  s.textContent=FALLBACK[k];s.style.fontSize="28px";
+  img.replaceWith(s);
  };
- box.appendChild(img);
- $("pay").appendChild(box);
 });
 
 $("pBGL").textContent=rp(HARGA.BGL);$("pDL").textContent=rp(HARGA.DL);
@@ -189,14 +189,30 @@ $("iBGLp").textContent=rp(HARGA.BGL);$("iDLp").textContent=rp(HARGA.DL);
 const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya");
 $("waLink").href=wl;$("waLink2").href=wl;
 
+// metode bayar
+PAY.forEach(([file,nama,warna],i)=>{
+ const box=document.createElement("div");
+ box.className="pm"+(i===0?" wide":"");
+ const img=document.createElement("img");
+ img.src=file;img.alt=nama;
+ img.onerror=()=>{box.classList.add("fb");box.style.background=warna;box.textContent=nama;};
+ box.appendChild(img);
+ box.onclick=()=>{
+  document.querySelectorAll(".pm").forEach(x=>x.classList.remove("on"));
+  box.classList.add("on");payName=nama;$("paySel").textContent=nama;
+ };
+ $("pay").appendChild(box);
+});
+
+// paket Robux
 ROBUX.forEach(([q,p])=>{
  const b=document.createElement("button");
  b.type="button";b.className="it";
- b.innerHTML="<b>"+ICON+q+" Robux</b><span class='pr'>"+rp(p)+"</span>";
+ b.innerHTML="<b>"+q+" Robux</b><span class='pr'>"+rp(p)+"</span>";
  b.onclick=()=>{
   document.querySelectorAll("#rbItems .it").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");rb={q,p};
-  $("sum").value=q+" Robux";$("total").value=rp(p);
+  $("sum").textContent=q+" Robux";$("total").textContent=rp(p);
  };
  $("rbItems").appendChild(b);
 });
@@ -208,38 +224,45 @@ function setGame(g){
  $("worldBox").classList.toggle("hide",g!=="gt");
  $("ulabel").textContent=g==="gt"?"GrowID":"Username Roblox";
  $("user").placeholder=g==="gt"?"Masukkan GrowID":"Masukkan username Roblox";
- $("warn").textContent="Jangan pernah memberikan password akun. Pesanan dikirim ke WhatsApp admin untuk diproses.";
- $("sum").value="";$("total").value="";
  if(g==="gt")updateGT();
+ else{
+  if(rb){$("sum").textContent=rb.q+" Robux";$("total").textContent=rp(rb.p);}
+  else{$("sum").textContent="-";$("total").textContent="Rp0";}
+ }
 }
 function setItem(i){
  item=i;
  $("iBGL").classList.toggle("on",i==="BGL");$("iDL").classList.toggle("on",i==="DL");
  updateGT();
 }
+function chg(d){
+ const v=Math.max(1,(parseInt($("qty").value)||1)+d);
+ $("qty").value=v;updateGT();
+}
 function updateGT(){
  const q=parseInt($("qty").value);
- if(q>0){$("sum").value=q+" "+item;$("total").value=rp(q*HARGA[item]);}
- else{$("sum").value="";$("total").value="";}
+ if(q>0){$("sum").textContent=q+" "+item;$("total").textContent=rp(q*HARGA[item]);}
+ else{$("sum").textContent="-";$("total").textContent="Rp0";}
 }
 function quick(i){
- setGame("gt");setItem(i);
+ if(i==="RBX")setGame("rb");else{setGame("gt");setItem(i);}
  $("pesan").scrollIntoView({behavior:"smooth"});
- $("qty").focus();
 }
 
 $("form").onsubmit=e=>{
  e.preventDefault();
  const user=$("user").value.trim();
  const world=$("world").value.trim();
- if(!$("sum").value){$("msg").textContent="Pilih paket / isi jumlah dulu.";return;}
+ const hasItem=game==="gt"?parseInt($("qty").value)>0:!!rb;
+ if(!hasItem){$("msg").textContent="Pilih paket dulu.";return;}
  if(!user){$("msg").textContent="Isi data akun dulu.";return;}
  if(game==="gt"&&!world){$("msg").textContent="Isi nama World dulu.";return;}
+ if(!payName){$("msg").textContent="Pilih metode pembayaran dulu.";return;}
  const nama=game==="gt"?"Growtopia":"Roblox";
  const lbl=game==="gt"?"GrowID":"Username";
  let t="Halo JSTORE, saya mau top up "+nama+"\n"+lbl+": "+user;
  if(game==="gt")t+="\nWorld: "+world;
- t+="\nPesanan: "+$("sum").value+"\nTotal: "+$("total").value;
+ t+="\nPesanan: "+$("sum").textContent+"\nTotal: "+$("total").textContent+"\nBayar via: "+payName;
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
  $("msg").textContent="Mengarahkan ke WhatsApp...";
 };
