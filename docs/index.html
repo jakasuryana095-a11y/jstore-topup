@@ -233,7 +233,7 @@ const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96
 const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
 // STOK manual: ubah angka ini setiap kali stok berubah. 0 = habis.
 // BGL dan DL = jumlah item. RBX = total Robux yang tersedia (bukan jumlah paket).
-const STOK={BGL:5,DL:500,RBX:10000};
+const STOK={BGL:50,DL:200,RBX:999};
 /* ===================================================== */
 
 const FILE={BGL:"1331943409887481856.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
@@ -242,8 +242,10 @@ const PAY=[
  ["1083967592403841104.webp","QRIS","#0a8de0"],
  ["1039532086685618257.webp","GoPay","#00aed6"],
  ["1037736247910727760.webp","DANA","#118eea"],
- ["1447480178388242542","ShopeePay","#ee4d2d"]
+ ["1447480178388242542","ShopeePay","#ee4d2d"],
+ ["logo-seabank.webp","SeaBank","#f57c00"]
 ];
+const WA_IMG="33774243261bd5d796a3b6087636cbd0.jpg";
 
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
@@ -254,6 +256,20 @@ const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau 
 ["waLink","waLink2","socWa","lkWa"].forEach(i=>$(i).href=wl);
 if(DISCORD){["socDc","lkDc"].forEach(i=>{$(i).href=DISCORD;$(i).classList.remove("hide");});}
 if(TESTI){$("lkTs").href=TESTI;$("lkTs").classList.remove("hide");}
+
+/* ---------- Logo WhatsApp (ganti emoji 💬) ---------- */
+function waLogo(size){
+ const im=document.createElement("img");
+ im.src=WA_IMG;im.alt="WhatsApp";
+ im.style.cssText="width:"+size+"px;height:"+size+"px;object-fit:cover;border-radius:8px";
+ im.onerror=()=>im.replaceWith(document.createTextNode("💬"));
+ return im;
+}
+(function(){
+ const s=$("socWa");s.innerHTML="";s.appendChild(waLogo(34));
+ const l=$("lkWa").querySelector(".i");l.innerHTML="";l.appendChild(waLogo(26));
+ const b=$("waLink2").querySelector("b");b.innerHTML="";b.appendChild(waLogo(22));
+})();
 
 /* ---------- Logo & avatar ---------- */
 $("av").onerror=()=>{const d=document.createElement("div");d.className="avatar fb";d.textContent="J";$("av").replaceWith(d);};
