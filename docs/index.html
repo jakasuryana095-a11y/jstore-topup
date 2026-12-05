@@ -184,8 +184,8 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
  <div class="menu-dd hide" id="menuDd">
   <a href="#kategori" onclick="toggleMenu()">🧭 Kategori</a>
   <a href="#katalog" onclick="toggleMenu()">🎮 GIF IN GAME 〔GIG〕</a>
-  <a href="#robux" onclick="toggleMenu()">💎 Top Up Robux</a>
-  <a href="#keranjang" onclick="toggleMenu()">🛒 Keranjang</a>
+  <a href="#robux" onclick="$('cari').value='roblox';cari();toggleMenu()">💎 Top Up Robux</a>
+  <a href="#keranjang" onclick="toggleMenu();goKeranjang()">🛒 Keranjang</a>
   <a href="#cara" onclick="toggleMenu()">📋 Cara Beli</a>
   <a id="waMenu" href="#" target="_blank">💬 Chat WhatsApp</a>
  </div>
@@ -199,6 +199,9 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
 <div class="wrap">
 
+ <!-- ===== KOLOM CARI ===== -->
+ <input id="cari" type="search" placeholder="Cari gig, Growtopia, atau Roblox..." oninput="cari()" style="margin:6px 0 14px">
+
  <!-- ===== KATEGORI PILIHAN ===== -->
  <div id="kategori">
   <div class="kat-title">Kategori Pilihan</div>
@@ -206,9 +209,9 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
   <div class="kat-grid" id="katGrid"></div>
  </div>
 
- <!-- ===== TOP UP ROBUX ===== -->
- <div class="sec-title" id="robux" style="margin-top:26px">💎 Top Up Robux</div>
- <div class="card">
+ <!-- ===== TOP UP ROBUX (muncul saat dicari) ===== -->
+ <div class="sec-title hide" id="robux" style="margin-top:26px">💎 Top Up Robux</div>
+ <div class="card hide" id="robuxCard">
   <h1 class="sm">Top Up <span>Robux.</span></h1>
   <div class="prices">
    <div class="pc wide rbshow">
@@ -225,12 +228,13 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
  <!-- ===== GIF IN GAME 〔GIG〕 ===== -->
  <div id="katalog">
-  <div class="sec-title">🎮 GIF IN GAME 〔GIG〕 <small>Geser ke samping untuk lihat semua</small></div>
+  <div class="sec-title" style="margin-bottom:2px">🎮 GIF IN GAME 〔GIG〕</div>
+  <div class="kat-sub">Geser ke samping untuk lihat semua</div>
  </div>
  <div class="grid" id="grid"></div>
 
- <!-- ===== KERANJANG ===== -->
- <div class="card" id="keranjang" style="margin-top:6px">
+ <!-- ===== KERANJANG (muncul saat ada isi) ===== -->
+ <div class="card hide" id="keranjang" style="margin-top:6px">
   <h2>🛒 Keranjang</h2>
   <div id="cartList"></div>
   <div class="ctotal"><span>Total (<span id="cartQty">0</span> item)</span><b id="cartTotal">Rp0</b></div>
@@ -238,8 +242,8 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
   <p class="note" id="msgKatalog" role="status" style="margin-top:10px"></p>
  </div>
 
- <!-- ===== PESAN ===== -->
- <div class="card" id="pesan">
+ <!-- ===== PESAN (muncul saat dicari) ===== -->
+ <div class="card hide" id="pesan">
   <div class="tabs">
    <button class="tab on" id="tgt" type="button" onclick="setGame('gt')"><img data-t="gt" alt="">Growtopia</button>
    <button class="tab" id="trb" type="button" onclick="setGame('rb')"><img data-t="rb" alt="">Roblox</button>
@@ -436,7 +440,27 @@ document.querySelectorAll("img[data-t]").forEach(im=>{
 
 /* ---------- Menu header ---------- */
 function toggleMenu(){$("menuDd").classList.toggle("hide");}
-function goKeranjang(){$("keranjang").scrollIntoView({behavior:"smooth"});}
+function goKeranjang(){$("keranjang").classList.remove("hide");$("keranjang").scrollIntoView({behavior:"smooth"});}
+
+/* ---------- Pencarian ---------- */
+function cari(){
+ const q=$("cari").value.trim().toLowerCase();
+ // filter gig sesuai nama
+ document.querySelectorAll("#grid .prod").forEach(c=>{
+  const nama=c.querySelector("h3").textContent.toLowerCase();
+  c.classList.toggle("hide",q!==""&&!nama.includes(q));
+ });
+ // munculkan Growtopia / Roblox hanya jika dicari
+ const gt=q.length>=2&&("growtopia".includes(q)||q==="bgl"||q==="dl");
+ const rbx=q.length>=2&&("roblox".includes(q)||"robux".includes(q));
+ $("robux").classList.toggle("hide",!rbx);
+ $("robuxCard").classList.toggle("hide",!rbx);
+ $("pesan").classList.toggle("hide",!(gt||rbx));
+ // sembunyikan katalog GIG saat mencari Growtopia / Roblox
+ $("katalog").classList.toggle("hide",gt||rbx);
+ $("grid").classList.toggle("hide",gt||rbx);
+ if(gt)setGame("gt");else if(rbx)setGame("rb");
+}
 
 /* ---------- Kategori Pilihan ---------- */
 function renderKategori(){
@@ -453,8 +477,13 @@ function renderKategori(){
   b.append(promo,nm,ik);
   if(k.aksi==="soon"){b.disabled=true;}
   b.onclick=()=>{
-   if(k.aksi==="robux")quick("RBX");
-   else if(k.aksi==="katalog")$("katalog").scrollIntoView({behavior:"smooth"});
+   if(k.aksi==="robux"){
+    $("cari").value="roblox";cari();
+    $("robux").scrollIntoView({behavior:"smooth"});
+   }else if(k.aksi==="katalog"){
+    $("cari").value="";cari();
+    $("katalog").scrollIntoView({behavior:"smooth"});
+   }
   };
   g.appendChild(b);
  });
@@ -605,6 +634,7 @@ function renderCart(){
   row.append(cn,minus,qv,plus,del);
   list.appendChild(row);
  });
+ $("keranjang").classList.toggle("hide",totalQty===0);
  $("cartQty").textContent=totalQty;
  $("cartTotal").textContent=rp(totalRp);
  ["badgeTop","badgeFab"].forEach(id=>{
