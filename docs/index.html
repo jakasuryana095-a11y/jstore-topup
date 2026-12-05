@@ -27,8 +27,9 @@ h1 span{color:#ffd84a}
 .menu a b{display:block;font-size:22px;margin-bottom:4px}
 .rbx{display:inline-flex;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#ffe8a0,#c18a30);align-items:center;justify-content:center;box-shadow:0 0 12px #bd812455;flex-shrink:0}
 .rbx svg{width:22px;height:22px;fill:#241500}
-.ic{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;flex-shrink:0}
+.ic{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;flex-shrink:0}
 .ic svg{width:32px;height:32px}
+.ic img{width:36px;height:36px;object-fit:contain;border-radius:8px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{flex:1;padding:12px;border-radius:12px;border:1px solid #2a4ba8;background:#0c2058;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
 .tab.on{background:#ffd84a;color:#2a1b00;border-color:#ffd84a}
@@ -41,12 +42,10 @@ label{display:block;margin:14px 0 6px;font-size:14px;color:#bcd0ff}
 input{width:100%;padding:13px;border-radius:10px;border:1px solid #3b63d6;background:#081544;color:#fff;font-size:15px}
 .note{font-size:12px;color:#9fb6f5;line-height:1.5}
 .hide{display:none}
-.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pay span{padding:9px 14px;border-radius:10px;font-weight:bold;font-size:14px;color:#fff;letter-spacing:.3px}
-.gopay{background:#00aed6}
-.dana{background:#118eea}
-.seabank{background:#f26b21}
-.shopee{background:#ee4d2d}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pm{background:#fff;border-radius:12px;height:56px;display:flex;align-items:center;justify-content:center;padding:6px 12px}
+.pm img{max-height:38px;max-width:100%;object-fit:contain}
+.pm.fb{color:#fff;font-weight:bold;font-size:15px}
 nav.bot{position:fixed;bottom:0;left:0;right:0;background:#081544;border-top:1px solid #2a4ba8;display:flex;justify-content:space-around;padding:10px 0}
 nav.bot a{color:#bcd0ff;text-decoration:none;font-size:12px;text-align:center}
 nav.bot a b{display:block;font-size:20px}
@@ -118,12 +117,7 @@ nav.bot a b{display:block;font-size:20px}
 
 <div class="card" id="bayar">
  <h1 style="font-size:18px">Metode Pembayaran</h1>
- <div class="pay">
-  <span class="gopay">GoPay</span>
-  <span class="dana">DANA</span>
-  <span class="seabank">SeaBank</span>
-  <span class="shopee">ShopeePay</span>
- </div>
+ <div class="pay" id="pay"></div>
  <p class="note">Nomor tujuan pembayaran diberikan admin lewat WhatsApp setelah kamu memesan.</p>
 </div>
 
@@ -147,17 +141,48 @@ const WA="6285884020061";
 // GANTI HARGA DI SINI
 const HARGA={BGL:145000,DL:1450};
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
+
+// Logo pembayaran: [nama file, nama, warna cadangan]
+const PAY=[
+ ["images%20(1).jpeg","GoPay","#00aed6"],
+ ["dana.png","DANA","#118eea"],
+ ["af976994ad0ae37fc607fd64bbc195ea.jpg","SeaBank","#f26b21"],
+ ["logo-shopeepay.webp","ShopeePay","#ee4d2d"]
+];
+// Gambar item Growtopia
+const FILE={BGL:"images.jpeg",DL:"miotkm8a31ngq3ohdo04q.jpg"};
+
 const ICON='<span class="rbx"><svg viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 3 L35 12 L35 28 L20 37 L5 28 L5 12 Z M20 12 L27 16.5 L27 23.5 L20 28 L13 23.5 L13 16.5 Z"/></svg></span>';
 
 const GEM={
- BGL:'<svg viewBox="0 0 40 40"><polygon points="8,15 14,6 26,6 32,15 20,35" fill="#2f8fff" stroke="#bfe0ff" stroke-width="1.5" stroke-linejoin="round"/><polygon points="8,15 32,15 20,35" fill="#1f6fe0"/><polyline points="14,6 17,15 20,35 23,15 26,6" fill="none" stroke="#bfe0ff" stroke-width="1"/><line x1="8" y1="15" x2="32" y2="15" stroke="#bfe0ff" stroke-width="1"/></svg>',
+ BGL:'<svg viewBox="0 0 40 40"><polygon points="8,15 14,6 26,6 32,15 20,35" fill="#2f8fff" stroke="#bfe0ff" stroke-width="1.5" stroke-linejoin="round"/><polygon points="8,15 32,15 20,35" fill="#1f6fe0"/></svg>',
  DL:'<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="6" fill="#c8f4ff" stroke="#6fd0ee" stroke-width="2"/><circle cx="20" cy="18" r="4.5" fill="#2a8fb0"/><rect x="18.5" y="20" width="3" height="9" rx="1" fill="#2a8fb0"/></svg>'
 };
-document.querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=GEM[e.dataset.ic];});
+document.querySelectorAll("[data-ic]").forEach(e=>{
+ const k=e.dataset.ic;
+ const img=document.createElement("img");
+ img.src=FILE[k];img.alt=k;
+ img.onerror=()=>{e.innerHTML=GEM[k];};
+ e.appendChild(img);
+});
 
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
 let game="gt",item="BGL",rb=null;
+
+PAY.forEach(([file,nama,warna])=>{
+ const box=document.createElement("div");
+ box.className="pm";
+ const img=document.createElement("img");
+ img.src=file;img.alt=nama;
+ img.onerror=()=>{
+  box.className="pm fb";
+  box.style.background=warna;
+  box.textContent=nama;
+ };
+ box.appendChild(img);
+ $("pay").appendChild(box);
+});
 
 $("pBGL").textContent=rp(HARGA.BGL);$("pDL").textContent=rp(HARGA.DL);
 $("iBGLp").textContent=rp(HARGA.BGL);$("iDLp").textContent=rp(HARGA.DL);
