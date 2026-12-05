@@ -28,7 +28,7 @@ header.top{position:sticky;top:0;z-index:40;background:#0b1a4ae6;backdrop-filter
 .brand b span{color:var(--accent)}
 .iconbtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;cursor:pointer;position:relative;flex-shrink:0}
 .iconbtn .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ff4d6d;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.menu-dd{position:absolute;right:16px;top:70px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 14px 34px #00000070}
+.menu-dd{position:absolute;right:16px;top:70px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 14px 34px #00000070}
 .menu-dd a{color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
 .menu-dd a:hover{background:var(--card-2)}
 
@@ -59,11 +59,12 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .thumb{position:relative;aspect-ratio:1/1;border-radius:16px;background:#0a1640;border:1px solid #ffffff14;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .thumb img{width:82%;height:82%;object-fit:contain}
 .thumb.fb{background:radial-gradient(circle at 50% 40%,#ff3b5c,#7a0f25 75%)}
-.thumb.fb::after{content:attr(data-label);color:#fff;font-weight:800;font-size:18px;letter-spacing:1px}
+.thumb.fb::after{content:attr(data-label);color:#fff;font-weight:800;font-size:18px;letter-spacing:1px;text-align:center;padding:0 10px}
 .badge{position:absolute;top:10px;right:10px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0}
 .badge.bad{background:#3a0d16;border-color:#a32a45;color:#ff8da3}
 .prod h3{margin:14px 0 4px;font-size:17px;font-weight:800;letter-spacing:.3px}
 .sold{font-size:13px;color:var(--muted);font-weight:600}
+.pilihan{font-size:13px;color:var(--accent);font-weight:700;margin-top:2px}
 .dash{border-top:1px dashed #3b63d680;margin:12px 0}
 .from{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.8px}
 .harga{font-size:22px;font-weight:800;color:var(--blue);margin:2px 0 12px}
@@ -71,6 +72,19 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .pilih{flex:1;border:0;border-radius:14px;padding:12px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));cursor:pointer;box-shadow:0 8px 18px #2b6fff40}
 .cartbtn{width:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);color:#fff;font-size:16px;cursor:pointer}
 .prod button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* ---------- Sheet pilihan varian ---------- */
+.overlay{position:fixed;inset:0;background:#00000099;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:80vh;background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet-head b{font-size:18px}
+.sheet-head button{background:var(--bg-2);border:1px solid var(--line);color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:16px}
+.sheet-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:#fff;cursor:pointer;text-align:left;width:100%}
+.opt:hover{border-color:var(--blue)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt .on-nama{font-weight:700;font-size:15px}
+.opt .on-harga{font-weight:800;color:var(--accent);font-size:14px;white-space:nowrap}
 
 /* ---------- Keranjang ---------- */
 .kosong{text-align:center;color:var(--muted);font-size:14px;padding:18px 0}
@@ -83,6 +97,7 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .del{background:none;border:0;color:#ff8da3;cursor:pointer;font-size:18px;padding:4px}
 .ctotal{display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;font-size:14px;color:var(--soft)}
 .ctotal b{font-size:22px;color:var(--accent)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;cursor:pointer;margin-top:12px;box-shadow:0 8px 20px #2b6fff40}
 
 /* ---------- Top up ---------- */
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
@@ -94,7 +109,6 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .rbshow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .rbshow .gif{width:130px;height:130px;object-fit:cover;border-radius:16px;border:2px solid var(--blue);box-shadow:0 8px 22px #2b6fff40;flex-shrink:0}
 .rbshow .rbtxt{flex:1;min-width:180px}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;cursor:pointer;margin-top:12px;box-shadow:0 8px 20px #2b6fff40}
 .tabs{display:flex;gap:6px;margin-bottom:18px;background:var(--bg-2);padding:5px;border-radius:16px;border:1px solid var(--line)}
 .tab{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;padding:12px;border-radius:12px;border:0;background:transparent;color:var(--soft);font-weight:700;font-size:15px;cursor:pointer}
 .tab img{width:24px;height:24px;border-radius:6px;object-fit:cover}
@@ -277,10 +291,18 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
  <div class="card" id="cara">
   <h2>Cara Beli</h2>
-  <p class="note">1. Pilih produk lalu tambahkan ke keranjang, atau pilih Top Up.<br>2. Isi GrowID dan World (Growtopia) atau username (Roblox).<br>3. Pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
+  <p class="note">1. Pilih produk lalu pilih varian yang diinginkan, atau pilih Top Up.<br>2. Tambahkan ke keranjang, lalu isi data akun.<br>3. Pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
  </div>
 
  <p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
+</div>
+
+<!-- Sheet pilihan varian -->
+<div class="overlay hide" id="overlay" onclick="if(event.target===this)closeSheet()">
+ <div class="sheet">
+  <div class="sheet-head"><b id="sheetTitle">Pilih</b><button type="button" onclick="closeSheet()" aria-label="Tutup">✕</button></div>
+  <div class="sheet-list" id="sheetList"></div>
+ </div>
 </div>
 
 <!-- Tombol melayang -->
@@ -298,12 +320,19 @@ const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96
 const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
 // STOK top up: 0 = habis. RBX = total Robux yang tersedia.
 const STOK={BGL:50,DL:200,RBX:999};
-// PRODUK katalog. stok 0 = habis. img = nama file gambar di folder yang sama dengan halaman.
+
+// Helper: membuat daftar varian. Ganti nama di sini dengan daftar asli kalau sudah ada.
+// buat(jumlah, awalan, harga)
+function buat(n,awalan,harga){
+ return Array.from({length:n},(_,i)=>({nama:awalan+" "+(i+1),harga}));
+}
+
+// PRODUK katalog. stok = total stok produk (0 = habis). img = nama file gambar di folder yang sama.
 const PRODUK=[
- {id:"discord",nama:"DISCORD",harga:5000, stok:145,   terjual:4108,img:"produk-discord.png"},
- {id:"youtube",nama:"YOUTUBE",harga:5000, stok:19998, terjual:32,  img:"produk-youtube.png"},
- {id:"canva",  nama:"CANVA",  harga:1000, stok:73,    terjual:126, img:"produk-canva.png"},
- {id:"netflix",nama:"NETFLIX",harga:25000,stok:0,     terjual:42,  img:"produk-netflix.png"}
+ {id:"fishit",     nama:"Fish It",              stok:145,   terjual:4108, img:"produk-fishit.png",     varian:buat(25,"Fish It",5000)},
+ {id:"dragdriver", nama:"Drag Driver Simulator",stok:19998, terjual:32,   img:"produk-dragdriver.png", varian:buat(18,"Drag Driver",5000)},
+ {id:"evade",      nama:"Evade",                stok:73,    terjual:126,  img:"produk-evade.png",      varian:buat(23,"Evade",1000)},
+ {id:"bloxfruit",  nama:"Blox Fruit",           stok:999,   terjual:42,   img:"produk-bloxfruit.png",  varian:buat(53,"Blox Fruit",25000)}
 ];
 /* ===================================================== */
 
@@ -321,7 +350,7 @@ const WA_IMG="33774243261bd5d796a3b6087636cbd0.jpg";
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
 let game="gt",item="BGL",rb=null,payName="";
-const cart={}; // {id: qty}
+const cart={}; // key "idProduk|indexVarian" => qty
 
 /* ---------- Tautan WhatsApp ---------- */
 const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya");
@@ -374,6 +403,9 @@ $("pDL").textContent=rp(HARGA.DL);
 renderStok();
 
 /* ---------- Katalog ---------- */
+function produkById(id){return PRODUK.find(p=>p.id===id);}
+function hargaTermurah(p){return Math.min(...p.varian.map(v=>v.harga));}
+
 function renderKatalog(){
  const g=$("grid");
  PRODUK.forEach(p=>{
@@ -392,89 +424,121 @@ function renderKatalog(){
 
   const h=document.createElement("h3");h.textContent=p.nama;
   const sold=document.createElement("div");sold.className="sold";sold.textContent="Terjual: "+p.terjual;
+  const pil=document.createElement("div");pil.className="pilihan";pil.textContent=p.varian.length+" pilihan";
   const dash=document.createElement("div");dash.className="dash";
   const from=document.createElement("div");from.className="from";from.textContent="MULAI DARI";
-  const price=document.createElement("div");price.className="harga";price.textContent=rp(p.harga);
+  const price=document.createElement("div");price.className="harga";price.textContent=rp(hargaTermurah(p));
 
   const row=document.createElement("div");row.className="row";
   const pilih=document.createElement("button");pilih.type="button";pilih.className="pilih";pilih.textContent="🛒 Pilih";
   pilih.disabled=habis;
-  pilih.onclick=()=>{addCart(p.id);goKeranjang();};
+  pilih.onclick=()=>openSheet(p.id);
   const plus=document.createElement("button");plus.type="button";plus.className="cartbtn";plus.textContent="🛒+";
   plus.setAttribute("aria-label","Tambah ke keranjang");
   plus.disabled=habis;
-  plus.onclick=()=>addCart(p.id);
+  plus.onclick=()=>openSheet(p.id);
   row.appendChild(pilih);row.appendChild(plus);
 
-  card.append(thumb,h,sold,dash,from,price,row);
+  card.append(thumb,h,sold,pil,dash,from,price,row);
   g.appendChild(card);
  });
 }
 renderKatalog();
 
+/* ---------- Sheet pilihan varian ---------- */
+let sheetPid=null;
+function totalQtyProduk(pid){
+ return Object.keys(cart).filter(k=>k.split("|")[0]===pid).reduce((a,k)=>a+cart[k],0);
+}
+function openSheet(pid){
+ const p=produkById(pid);if(!p)return;
+ sheetPid=pid;
+ $("sheetTitle").textContent=p.nama+" · pilih varian";
+ const list=$("sheetList");list.innerHTML="";
+ const sisa=p.stok-totalQtyProduk(pid);
+ p.varian.forEach((v,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="opt";
+  b.disabled=sisa<=0;
+  const n=document.createElement("span");n.className="on-nama";n.textContent=v.nama;
+  const h=document.createElement("span");h.className="on-harga";h.textContent=rp(v.harga);
+  b.append(n,h);
+  b.onclick=()=>{addCart(pid,i);closeSheet();goKeranjang();};
+  list.appendChild(b);
+ });
+ $("overlay").classList.remove("hide");
+}
+function closeSheet(){$("overlay").classList.add("hide");sheetPid=null;}
+
 /* ---------- Keranjang ---------- */
-function produkById(id){return PRODUK.find(p=>p.id===id);}
-function addCart(id){
- const p=produkById(id);if(!p||p.stok<=0)return;
- const now=cart[id]||0;
- if(now>=p.stok){setMsgKatalog("Stok "+p.nama+" tinggal "+p.stok+".");return;}
- cart[id]=now+1;
+function setMsgKatalog(t){$("msgKatalog").textContent=t;}
+function addCart(pid,vi){
+ const p=produkById(pid);if(!p||p.stok<=0)return;
+ if(totalQtyProduk(pid)>=p.stok){setMsgKatalog("Stok "+p.nama+" tinggal "+p.stok+".");return;}
+ const key=pid+"|"+vi;
+ cart[key]=(cart[key]||0)+1;
  setMsgKatalog("");
  renderCart();
 }
-function changeCart(id,d){
- const p=produkById(id);if(!p)return;
- const n=(cart[id]||0)+d;
- if(n<=0)delete cart[id];
- else cart[id]=Math.min(n,p.stok);
+function changeCart(key,d){
+ const [pid]=key.split("|");const p=produkById(pid);if(!p)return;
+ const n=(cart[key]||0)+d;
+ if(n<=0){delete cart[key];renderCart();return;}
+ if(d>0&&totalQtyProduk(pid)>=p.stok){setMsgKatalog("Stok "+p.nama+" tinggal "+p.stok+".");return;}
+ cart[key]=n;
+ setMsgKatalog("");
  renderCart();
 }
-function removeCart(id){delete cart[id];renderCart();}
-function setMsgKatalog(t){$("msgKatalog").textContent=t;}
+function removeCart(key){delete cart[key];renderCart();}
+function parseKey(key){
+ const [pid,vi]=key.split("|");
+ const p=produkById(pid);
+ return {p,v:p.varian[parseInt(vi)]};
+}
 function renderCart(){
  const list=$("cartList");list.innerHTML="";
- const ids=Object.keys(cart);
+ const keys=Object.keys(cart);
  let totalQty=0,totalRp=0;
- if(ids.length===0){
+ if(keys.length===0){
   const k=document.createElement("div");k.className="kosong";k.textContent="Keranjang masih kosong. Pilih produk di katalog.";
   list.appendChild(k);
  }
- ids.forEach(id=>{
-  const p=produkById(id);const q=cart[id];
-  totalQty+=q;totalRp+=q*p.harga;
+ keys.forEach(key=>{
+  const {p,v}=parseKey(key);const q=cart[key];
+  totalQty+=q;totalRp+=q*v.harga;
   const row=document.createElement("div");row.className="citem";
   const cn=document.createElement("div");cn.className="cn";
-  cn.innerHTML="<b></b><small></small>";
-  cn.querySelector("b").textContent=p.nama;
-  cn.querySelector("small").textContent=rp(p.harga)+" · subtotal "+rp(p.harga*q);
+  const b=document.createElement("b");b.textContent=p.nama;
+  const s=document.createElement("small");s.textContent=v.nama+" · "+rp(v.harga)+" · subtotal "+rp(v.harga*q);
+  cn.append(b,s);
   const minus=document.createElement("button");minus.type="button";minus.className="qbtn";minus.textContent="−";
-  minus.onclick=()=>changeCart(id,-1);
+  minus.onclick=()=>changeCart(key,-1);
   const qv=document.createElement("span");qv.className="qv";qv.textContent=q;
   const plus=document.createElement("button");plus.type="button";plus.className="qbtn";plus.textContent="+";
-  plus.onclick=()=>changeCart(id,1);
+  plus.onclick=()=>changeCart(key,1);
   const del=document.createElement("button");del.type="button";del.className="del";del.textContent="✕";
   del.setAttribute("aria-label","Hapus");
-  del.onclick=()=>removeCart(id);
+  del.onclick=()=>removeCart(key);
   row.append(cn,minus,qv,plus,del);
   list.appendChild(row);
  });
  $("cartQty").textContent=totalQty;
  $("cartTotal").textContent=rp(totalRp);
- [["badgeTop"],["badgeFab"]].forEach(([id])=>{
+ ["badgeTop","badgeFab"].forEach(id=>{
   const b=$(id);b.textContent=totalQty;b.classList.toggle("hide",totalQty===0);
  });
 }
 renderCart();
 
 function checkoutKatalog(){
- const ids=Object.keys(cart);
+ const keys=Object.keys(cart);
  if(!TOKO_BUKA){setMsgKatalog("Toko sedang tutup. Pesan lagi saat buka (09.00 – 24.00 WIB).");return;}
- if(ids.length===0){setMsgKatalog("Keranjang masih kosong.");return;}
+ if(keys.length===0){setMsgKatalog("Keranjang masih kosong.");return;}
  let total=0,qty=0,baris=[];
- ids.forEach(id=>{
-  const p=produkById(id);const q=cart[id];
-  total+=q*p.harga;qty+=q;
-  baris.push("- "+p.nama+" x"+q+" = "+rp(p.harga*q));
+ keys.forEach(key=>{
+  const {p,v}=parseKey(key);const q=cart[key];
+  total+=q*v.harga;qty+=q;
+  baris.push("- "+p.nama+" · "+v.nama+" x"+q+" = "+rp(v.harga*q));
  });
  const t="Halo JSTORE, saya mau pesan:\n"+baris.join("\n")+"\nTotal: "+rp(total);
  const w=window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
@@ -532,7 +596,6 @@ function updateRB(){
  $("sum").textContent=(rb.q*n)+" Robux"+(n>1?" ("+n+"×"+rb.q+")":"");
  $("total").textContent=rp(rb.p*n);
 }
-const rbList=$("rbItems")||null;
 ROBUX.forEach(([q,p])=>{
  const b=document.createElement("button");
  b.type="button";b.className="it";
