@@ -8,6 +8,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:#fff;font-family:Arial,sans-serif;background:radial-gradient(circle at 15% 0,#2b3fb8,#0a1a4a 45%,#060d2b);background-attachment:fixed}
+.hide{display:none!important}
 .intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 18px}
 .avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #ffd84a;box-shadow:0 0 30px #2b6fff88;background:#16379a}
 .avatar.fb{display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;color:#ffd84a}
@@ -30,7 +31,6 @@ body{margin:0;color:#fff;font-family:Arial,sans-serif;background:radial-gradient
 .links a.main{background:linear-gradient(90deg,#ffe27a,#ffb82e);color:#2a1b00;border:0}
 .hint{margin-top:22px;color:#9fb6f5;font-size:12px}
 .wrap{max-width:560px;margin:auto;padding:16px;padding-bottom:90px}
-.banner{width:100%;border-radius:18px;display:block;margin-bottom:14px}
 .card{background:#10286e;border:1px solid #2a4ba8;border-radius:20px;padding:18px;margin-bottom:16px}
 h1{font-size:24px;margin:0 0 12px}
 h1 span{color:#ffd84a}
@@ -63,7 +63,6 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #3b63d6;backgr
 .sum{border:1px dashed #5b7be0;border-radius:14px;padding:14px;margin-top:14px}
 .sum div{display:flex;justify-content:space-between;margin:4px 0}
 .sum .t{font-size:22px;font-weight:bold;color:#ffd84a}
-.hide{display:none}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .pm{background:#fff;border:3px solid #fff;border-radius:14px;height:60px;display:flex;align-items:center;justify-content:center;padding:6px;cursor:pointer}
 .pm img{max-height:40px;max-width:100%;object-fit:contain}
@@ -105,8 +104,6 @@ nav.bot a b{display:block;font-size:20px}
 </section>
 
 <div class="wrap" id="shop">
-
-<img class="banner" src="JSTORE_logo.jpg" alt="JSTORE" onerror="this.style.display='none'">
 
 <div class="card">
  <div class="status"><span class="dot"></span> Toko buka · bisa pesan sekarang</div>
@@ -210,8 +207,8 @@ nav.bot a b{display:block;font-size:20px}
 
 <script>
 const WA="6285884020061";
-// Isi link kalau punya (kosongkan "" kalau belum ada, tombolnya otomatis hilang)
-const DISCORD="";
+const DISCORD="https://discord.gg/Wd4m6RdJu2";
+// Link testimoni (boleh dikosongkan)
 const TESTI="";
 // GANTI HARGA DI SINI
 const HARGA={BGL:145000,DL:1450};
@@ -229,7 +226,6 @@ const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
 let game="gt",item="BGL",rb=null,payName="";
 
-// halaman pembuka
 const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya");
 ["waLink","waLink2","socWa","lkWa"].forEach(i=>$(i).href=wl);
 if(DISCORD){["socDc","lkDc"].forEach(i=>{$(i).href=DISCORD;$(i).classList.remove("hide");});}
@@ -342,4 +338,4 @@ $("form").onsubmit=e=>{
 setGame("gt");
 </script>
 </body>
-</html
+</html>
