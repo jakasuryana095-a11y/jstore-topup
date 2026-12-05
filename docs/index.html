@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JSTORE - Katalog Produk, Growtopia & Roblox</title>
+<title>JSTORE - Katalog Gig, Growtopia & Roblox</title>
 <style>
 :root{
  --bg-2:#071238;--bg-3:#040a24;--card:#0f2668;--card-2:#13307a;
@@ -44,41 +44,43 @@ header.top{position:sticky;top:0;z-index:40;background:#0b1a4ae6;backdrop-filter
 
 /* ---------- Layout ---------- */
 .wrap{max-width:960px;margin:0 auto;padding:10px 16px 120px}
-.sec-title{font-size:20px;font-weight:800;margin:26px 4px 14px;display:flex;align-items:center;gap:10px}
+.sec-title{font-size:20px;font-weight:800;margin:26px 4px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sec-title small{font-size:13px;color:var(--muted);font-weight:500}
-.card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:0 12px 32px #00000033}
-h1.sm{font-size:24px;margin:0 0 14px;font-weight:800;line-height:1.25}
+.card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 12px 32px #00000033}
+h1.sm{font-size:22px;margin:0 0 14px;font-weight:800;line-height:1.25}
 h1.sm span{color:var(--accent)}
 h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .note{font-size:12.5px;color:var(--muted);line-height:1.55}
 
-/* ---------- Katalog ---------- */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.prod{background:linear-gradient(180deg,#14307c,#0c1f55);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+/* ---------- Katalog Gig (geser ke samping, ringkas) ---------- */
+.grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.grid::-webkit-scrollbar{height:6px}
+.grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.prod{flex:0 0 150px;scroll-snap-align:start;background:linear-gradient(180deg,#14307c,#0c1f55);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 .prod:hover{transform:translateY(-2px);border-color:var(--blue)}
-.thumb{position:relative;aspect-ratio:1/1;border-radius:16px;background:#0a1640;border:1px solid #ffffff14;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.thumb img{width:82%;height:82%;object-fit:contain}
+.thumb{position:relative;aspect-ratio:1/1;border-radius:12px;background:#0a1640;border:1px solid #ffffff14;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:86%;height:86%;object-fit:contain}
 .thumb.fb{background:radial-gradient(circle at 50% 40%,#ff3b5c,#7a0f25 75%)}
-.thumb.fb::after{content:attr(data-label);color:#fff;font-weight:800;font-size:18px;letter-spacing:1px;text-align:center;padding:0 10px}
-.badge{position:absolute;top:10px;right:10px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0}
+.thumb.fb::after{content:attr(data-label);color:#fff;font-weight:800;font-size:12px;letter-spacing:.5px;text-align:center;padding:0 8px;line-height:1.2}
+.badge{position:absolute;top:6px;right:6px;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:700;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;white-space:nowrap}
 .badge.bad{background:#3a0d16;border-color:#a32a45;color:#ff8da3}
-.prod h3{margin:14px 0 4px;font-size:17px;font-weight:800;letter-spacing:.3px}
-.sold{font-size:13px;color:var(--muted);font-weight:600}
-.pilihan{font-size:13px;color:var(--accent);font-weight:700;margin-top:2px}
-.dash{border-top:1px dashed #3b63d680;margin:12px 0}
-.from{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.8px}
-.harga{font-size:22px;font-weight:800;color:var(--blue);margin:2px 0 12px}
-.row{display:flex;gap:8px;margin-top:auto}
-.pilih{flex:1;border:0;border-radius:14px;padding:12px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));cursor:pointer;box-shadow:0 8px 18px #2b6fff40}
-.cartbtn{width:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);color:#fff;font-size:16px;cursor:pointer}
+.prod h3{margin:10px 0 2px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sold{font-size:11px;color:var(--muted);font-weight:600}
+.pilihan{font-size:11px;color:var(--accent);font-weight:700;margin-top:1px}
+.dash{border-top:1px dashed #3b63d680;margin:8px 0}
+.from{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.8px}
+.harga{font-size:16px;font-weight:800;color:var(--blue);margin:1px 0 8px}
+.row{display:flex;gap:6px;margin-top:auto}
+.pilih{flex:1;border:0;border-radius:11px;padding:9px 6px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));cursor:pointer;box-shadow:0 6px 14px #2b6fff40}
+.cartbtn{width:38px;border-radius:11px;border:1px solid var(--line);background:var(--bg-2);color:#fff;font-size:13px;cursor:pointer}
 .prod button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 
 /* ---------- Sheet pilihan varian ---------- */
 .overlay{position:fixed;inset:0;background:#00000099;z-index:70;display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:560px;max-height:80vh;background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.sheet-head b{font-size:18px}
-.sheet-head button{background:var(--bg-2);border:1px solid var(--line);color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:16px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+.sheet-head b{font-size:17px}
+.sheet-head button{background:var(--bg-2);border:1px solid var(--line);color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:16px;flex-shrink:0}
 .sheet-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:#fff;cursor:pointer;text-align:left;width:100%}
 .opt:hover{border-color:var(--blue)}
@@ -106,8 +108,8 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .pc .p{font-size:24px;font-weight:800;color:var(--accent);margin:8px 0 2px}
 .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:15px;font-weight:600}
 .ic{width:38px;height:38px;object-fit:contain;border-radius:10px;flex-shrink:0}
-.rbshow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.rbshow .gif{width:130px;height:130px;object-fit:cover;border-radius:16px;border:2px solid var(--blue);box-shadow:0 8px 22px #2b6fff40;flex-shrink:0}
+.rbshow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rbshow .gif{width:96px;height:96px;object-fit:cover;border-radius:14px;border:2px solid var(--blue);box-shadow:0 6px 16px #2b6fff40;flex-shrink:0}
 .rbshow .rbtxt{flex:1;min-width:180px}
 .tabs{display:flex;gap:6px;margin-bottom:18px;background:var(--bg-2);padding:5px;border-radius:16px;border:1px solid var(--line)}
 .tab{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;padding:12px;border-radius:12px;border:0;background:transparent;color:var(--soft);font-weight:700;font-size:15px;cursor:pointer}
@@ -143,13 +145,10 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 .fab .badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#ff4d6d;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .fab img{width:100%;height:100%;object-fit:cover}
 
-@media (min-width:720px){.grid{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:480px){
  .hero h1{font-size:26px}
- .card{padding:18px}
- .prod h3{font-size:15px}
- .harga{font-size:19px}
- .pilih{font-size:14px;padding:11px}
+ .card{padding:16px}
+ .prod{flex-basis:140px}
 }
 </style>
 </head>
@@ -165,8 +164,8 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
   <button class="iconbtn" type="button" aria-label="Menu" onclick="toggleMenu()">☰</button>
  </div>
  <div class="menu-dd hide" id="menuDd">
-  <a href="#katalog" onclick="toggleMenu()">📦 Katalog Produk</a>
-  <a href="#topup" onclick="toggleMenu()">💎 Top Up Growtopia & Roblox</a>
+  <a href="#katalog" onclick="toggleMenu()">🎮 Katalog Gig</a>
+  <a href="#harga" onclick="toggleMenu()">💎 Top Up Growtopia & Roblox</a>
   <a href="#keranjang" onclick="toggleMenu()">🛒 Keranjang</a>
   <a href="#cara" onclick="toggleMenu()">📋 Cara Beli</a>
   <a id="waMenu" href="#" target="_blank">💬 Chat WhatsApp</a>
@@ -181,14 +180,34 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
 <div class="wrap">
 
- <!-- ===== KATALOG PRODUK ===== -->
- <div id="katalog">
-  <div class="sec-title">📦 Katalog Produk <small>Pilih lalu tambahkan ke keranjang</small></div>
-  <div class="grid" id="grid"></div>
+ <!-- ===== TOP UP GROWTOPIA ===== -->
+ <div class="sec-title">💎 Top Up Growtopia</div>
+ <div class="card" id="harga">
+  <h1 class="sm">Lengkapi Growtopia-mu <span>di sini.</span></h1>
+  <div class="prices">
+   <div class="pc">
+    <div class="hd"><img class="ic" data-k="BGL" alt="BGL"><span>Blue Gem Lock</span></div>
+    <div class="p" id="pBGL"></div><div class="note">per BGL</div>
+    <div class="note" id="sBGL"></div>
+    <button class="btn" type="button" onclick="quick('BGL')">Beli BGL →</button>
+   </div>
+   <div class="pc">
+    <div class="hd"><img class="ic" data-k="DL" alt="DL"><span>Diamond Lock</span></div>
+    <div class="p" id="pDL"></div><div class="note">per DL</div>
+    <div class="note" id="sDL"></div>
+    <button class="btn" type="button" onclick="quick('DL')">Beli DL →</button>
+   </div>
+  </div>
  </div>
 
+ <!-- ===== KATALOG GIG ===== -->
+ <div id="katalog">
+  <div class="sec-title">🎮 Katalog Gig <small>Geser ke samping untuk lihat semua</small></div>
+ </div>
+ <div class="grid" id="grid"></div>
+
  <!-- ===== KERANJANG ===== -->
- <div class="card" id="keranjang" style="margin-top:22px">
+ <div class="card" id="keranjang" style="margin-top:6px">
   <h2>🛒 Keranjang</h2>
   <div id="cartList"></div>
   <div class="ctotal"><span>Total (<span id="cartQty">0</span> item)</span><b id="cartTotal">Rp0</b></div>
@@ -196,46 +215,24 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
   <p class="note" id="msgKatalog" role="status" style="margin-top:10px"></p>
  </div>
 
- <!-- ===== TOP UP ===== -->
- <div id="topup">
-  <div class="sec-title">💎 Top Up Growtopia & Roblox</div>
- </div>
-
- <div class="card" id="harga">
-  <div id="hargaGT">
-   <h1 class="sm">Lengkapi Growtopia-mu <span>di sini.</span></h1>
-   <div class="prices">
-    <div class="pc">
-     <div class="hd"><img class="ic" data-k="BGL" alt="BGL"><span>Blue Gem Lock</span></div>
-     <div class="p" id="pBGL"></div><div class="note">per BGL</div>
-     <div class="note" id="sBGL"></div>
-     <button class="btn" type="button" onclick="quick('BGL')">Beli BGL →</button>
-    </div>
-    <div class="pc">
-     <div class="hd"><img class="ic" data-k="DL" alt="DL"><span>Diamond Lock</span></div>
-     <div class="p" id="pDL"></div><div class="note">per DL</div>
-     <div class="note" id="sDL"></div>
-     <button class="btn" type="button" onclick="quick('DL')">Beli DL →</button>
-    </div>
-   </div>
-  </div>
-
-  <div id="hargaRB" class="hide">
-   <h1 class="sm">Top Up <span>Robux.</span></h1>
-   <div class="prices">
-    <div class="pc wide rbshow">
-     <img class="gif" src="roblox-ingame.gif" alt="Gameplay Roblox" onerror="this.remove()">
-     <div class="rbtxt">
-      <div class="hd"><img class="ic" data-k="RBX" alt="Robux"><span>Robux</span></div>
-      <div class="p" id="pRBX"></div><div class="note" id="nRBX"></div>
-      <div class="note" id="sRBX"></div>
-      <button class="btn" type="button" onclick="quick('RBX')">Pilih Paket Robux →</button>
-     </div>
+ <!-- ===== TOP UP ROBLOX ===== -->
+ <div class="sec-title">💎 Top Up Roblox</div>
+ <div class="card" id="hargaRBcard">
+  <h1 class="sm">Top Up <span>Robux.</span></h1>
+  <div class="prices">
+   <div class="pc wide rbshow">
+    <img class="gif" src="roblox-ingame.gif" alt="Gameplay Roblox" onerror="this.remove()">
+    <div class="rbtxt">
+     <div class="hd"><img class="ic" data-k="RBX" alt="Robux"><span>Robux</span></div>
+     <div class="p" id="pRBX"></div><div class="note" id="nRBX"></div>
+     <div class="note" id="sRBX"></div>
+     <button class="btn" type="button" onclick="quick('RBX')">Pilih Paket Robux →</button>
     </div>
    </div>
   </div>
  </div>
 
+ <!-- ===== PESAN ===== -->
  <div class="card" id="pesan">
   <div class="tabs">
    <button class="tab on" id="tgt" type="button" onclick="setGame('gt')"><img data-t="gt" alt="">Growtopia</button>
@@ -291,7 +288,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
  <div class="card" id="cara">
   <h2>Cara Beli</h2>
-  <p class="note">1. Pilih produk lalu pilih varian yang diinginkan, atau pilih Top Up.<br>2. Tambahkan ke keranjang, lalu isi data akun.<br>3. Pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
+  <p class="note">1. Pilih gig lalu pilih varian yang diinginkan, atau pilih Top Up.<br>2. Tambahkan ke keranjang, lalu isi data akun.<br>3. Pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
  </div>
 
  <p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
@@ -321,18 +318,55 @@ const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
 // STOK top up: 0 = habis. RBX = total Robux yang tersedia.
 const STOK={BGL:50,DL:200,RBX:999};
 
-// Helper: membuat daftar varian. Ganti nama di sini dengan daftar asli kalau sudah ada.
-// buat(jumlah, awalan, harga)
+// Membuat daftar varian otomatis: buat(jumlah, awalan, harga)
 function buat(n,awalan,harga){
  return Array.from({length:n},(_,i)=>({nama:awalan+" "+(i+1),harga}));
 }
 
-// PRODUK katalog. stok = total stok produk (0 = habis). img = nama file gambar di folder yang sama.
-const PRODUK=[
+// Gig yang sudah punya harga & stok
+const PRODUK_UTAMA=[
  {id:"fishit",     nama:"Fish It",              stok:145,   terjual:4108, img:"produk-fishit.png",     varian:buat(25,"Fish It",5000)},
  {id:"dragdriver", nama:"Drag Driver Simulator",stok:19998, terjual:32,   img:"produk-dragdriver.png", varian:buat(18,"Drag Driver",5000)},
  {id:"evade",      nama:"Evade",                stok:73,    terjual:126,  img:"produk-evade.png",      varian:buat(23,"Evade",1000)},
  {id:"bloxfruit",  nama:"Blox Fruit",           stok:999,   terjual:42,   img:"produk-bloxfruit.png",  varian:buat(53,"Blox Fruit",25000)}
+];
+
+// Gig baru: [nama, jumlah pilihan, kode file gambar]
+// Stok dan harga sengaja 0 dulu. Isi nanti di bagian harga & stok.
+const GIG_BARU=[
+ ["99 Night the Forest",4,"99night"],
+ ["Blade Ball",10,"bladeball"],
+ ["Blue Lock",30,"bluelock"],
+ ["Break and Steal Egg",19,"breaksteal"],
+ ["Brookhaven",15,"brookhaven"],
+ ["Bus Explorer Indonesia",3,"busexplorer"],
+ ["CDID",10,"cdid"],
+ ["Dandys World",4,"dandys"],
+ ["Doors",15,"doors"],
+ ["Dress To Impress",14,"dresstoimpress"],
+ ["Edriving Empire",31,"edriving"],
+ ["Xpedition Antartica",13,"xpedition"],
+ ["Fisch",10,"fisch"],
+ ["Forest Market",29,"forestmarket"],
+ ["Forsaken",16,"forsaken"],
+ ["Heroes Battleground",7,"heroes"],
+ ["Hypershot",17,"hypershot"],
+ ["Jailbreak",7,"jailbreak"],
+ ["Jujutsu Shenanigans",17,"jujutsu"],
+ ["King Legacy",32,"kinglegacy"],
+ ["Rivasl",40,"rivasl"],
+ ["Ride a Pet",9,"rideapet"],
+ ["Ride Strom",15,"ridestrom"],
+ ["Sniper Arena",14,"sniper"],
+ ["The Forge",19,"theforge"]
+];
+
+// Gabungan semua gig katalog
+const PRODUK=[
+ ...PRODUK_UTAMA,
+ ...GIG_BARU.map(([nama,n,kode])=>({
+  id:kode,nama,stok:0,terjual:0,img:"produk-"+kode+".png",varian:buat(n,nama,0)
+ }))
 ];
 /* ===================================================== */
 
@@ -419,10 +453,10 @@ function renderKatalog(){
   thumb.appendChild(img);
   const badge=document.createElement("span");
   badge.className="badge"+(habis?" bad":"");
-  badge.textContent=habis?"● Habis":"● Stok: "+p.stok;
+  badge.textContent=habis?"Habis":"Stok: "+p.stok;
   thumb.appendChild(badge);
 
-  const h=document.createElement("h3");h.textContent=p.nama;
+  const h=document.createElement("h3");h.textContent=p.nama;h.title=p.nama;
   const sold=document.createElement("div");sold.className="sold";sold.textContent="Terjual: "+p.terjual;
   const pil=document.createElement("div");pil.className="pilihan";pil.textContent=p.varian.length+" pilihan";
   const dash=document.createElement("div");dash.className="dash";
@@ -430,10 +464,10 @@ function renderKatalog(){
   const price=document.createElement("div");price.className="harga";price.textContent=rp(hargaTermurah(p));
 
   const row=document.createElement("div");row.className="row";
-  const pilih=document.createElement("button");pilih.type="button";pilih.className="pilih";pilih.textContent="🛒 Pilih";
+  const pilih=document.createElement("button");pilih.type="button";pilih.className="pilih";pilih.textContent="Pilih";
   pilih.disabled=habis;
   pilih.onclick=()=>openSheet(p.id);
-  const plus=document.createElement("button");plus.type="button";plus.className="cartbtn";plus.textContent="🛒+";
+  const plus=document.createElement("button");plus.type="button";plus.className="cartbtn";plus.textContent="🛒";
   plus.setAttribute("aria-label","Tambah ke keranjang");
   plus.disabled=habis;
   plus.onclick=()=>openSheet(p.id);
@@ -446,13 +480,11 @@ function renderKatalog(){
 renderKatalog();
 
 /* ---------- Sheet pilihan varian ---------- */
-let sheetPid=null;
 function totalQtyProduk(pid){
  return Object.keys(cart).filter(k=>k.split("|")[0]===pid).reduce((a,k)=>a+cart[k],0);
 }
 function openSheet(pid){
  const p=produkById(pid);if(!p)return;
- sheetPid=pid;
  $("sheetTitle").textContent=p.nama+" · pilih varian";
  const list=$("sheetList");list.innerHTML="";
  const sisa=p.stok-totalQtyProduk(pid);
@@ -468,7 +500,7 @@ function openSheet(pid){
  });
  $("overlay").classList.remove("hide");
 }
-function closeSheet(){$("overlay").classList.add("hide");sheetPid=null;}
+function closeSheet(){$("overlay").classList.add("hide");}
 
 /* ---------- Keranjang ---------- */
 function setMsgKatalog(t){$("msgKatalog").textContent=t;}
@@ -500,7 +532,7 @@ function renderCart(){
  const keys=Object.keys(cart);
  let totalQty=0,totalRp=0;
  if(keys.length===0){
-  const k=document.createElement("div");k.className="kosong";k.textContent="Keranjang masih kosong. Pilih produk di katalog.";
+  const k=document.createElement("div");k.className="kosong";k.textContent="Keranjang masih kosong. Pilih gig di katalog.";
   list.appendChild(k);
  }
  keys.forEach(key=>{
@@ -547,13 +579,11 @@ function checkoutKatalog(){
  setMsgKatalog("Mengarahkan ke WhatsApp...");
 }
 
-/* ---------- Pengaturan top up ---------- */
+/* ---------- Pengaturan top up (form pesanan) ---------- */
 function setGame(g){
  game=g;
  $("tgt").classList.toggle("on",g==="gt");
  $("trb").classList.toggle("on",g==="rb");
- $("hargaGT").classList.toggle("hide",g!=="gt");
- $("hargaRB").classList.toggle("hide",g!=="rb");
  $("gtBox").classList.toggle("hide",g!=="gt");
  $("rbBox").classList.toggle("hide",g!=="rb");
  $("worldBox").classList.toggle("hide",g!=="gt");
