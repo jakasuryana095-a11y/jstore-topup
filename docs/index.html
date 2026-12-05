@@ -111,7 +111,15 @@ nav.bot a b{display:block;font-size:20px}
    </div>
   </div>
 
-  <div id="rbBox" class="hide"><div class="items" id="rbItems"></div></div>
+  <div id="rbBox" class="hide">
+   <div class="items" id="rbItems"></div>
+   <label>Jumlah paket</label>
+   <div class="qty">
+    <button type="button" onclick="chgR(-1)">−</button>
+    <input id="rqty" type="number" min="1" value="1" oninput="updateRB()">
+    <button type="button" onclick="chgR(1)">+</button>
+   </div>
+  </div>
 
   <label id="ulabel">GrowID</label>
   <input id="user" placeholder="Masukkan GrowID" required>
@@ -157,31 +165,27 @@ const WA="6285884020061";
 const HARGA={BGL:145000,DL:1450};
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
 
-// Nama file gambar (sudah dikoreksi)
 const FILE={BGL:"1331943409887481856.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
 const FALLBACK={BGL:"💎",DL:"🔒",RBX:"🪙"};
-// [file, nama, warna cadangan]
 const PAY=[
  ["1083967592403841104.webp","QRIS","#0a8de0"],
  ["1039532086685618257.webp","GoPay","#00aed6"],
- ["1037736247910727760.webp","DANA","#118eea"],
- ["af976994ad0ae37fc607fd64bbc195ea.jpg","SeaBank","#f26b21"],
- ["logo-shopeepay.webp","ShopeePay","#ee4d2d"]
+ ["1037736247910727760.webp","DANA","#118eea"]
 ];
 
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
 let game="gt",item="BGL",rb=null,payName="";
 
-document.querySelectorAll("img[data-k]").forEach(img=>{
- const k=img.dataset.k;
+function setImg(img,k){
  img.src=FILE[k];
  img.onerror=()=>{
   const s=document.createElement("span");
   s.textContent=FALLBACK[k];s.style.fontSize="28px";
   img.replaceWith(s);
  };
-});
+}
+document.querySelectorAll("img[data-k]").forEach(img=>setImg(img,img.dataset.k));
 
 $("pBGL").textContent=rp(HARGA.BGL);$("pDL").textContent=rp(HARGA.DL);
 $("iBGLp").textContent=rp(HARGA.BGL);$("iDLp").textContent=rp(HARGA.DL);
@@ -205,11 +209,14 @@ PAY.forEach(([file,nama,warna],i)=>{
 ROBUX.forEach(([q,p])=>{
  const b=document.createElement("button");
  b.type="button";b.className="it";
- b.innerHTML="<b>"+q+" Robux</b><span class='pr'>"+rp(p)+"</span>";
+ const t=document.createElement("b");
+ const im=document.createElement("img");im.className="ic";im.alt="";setImg(im,"RBX");
+ t.appendChild(im);t.appendChild(document.createTextNode(q+" Robux"));
+ const s=document.createElement("span");s.className="pr";s.textContent=rp(p);
+ b.appendChild(t);b.appendChild(s);
  b.onclick=()=>{
   document.querySelectorAll("#rbItems .it").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");rb={q,p};
-  $("sum").textContent=q+" Robux";$("total").textContent=rp(p);
+  b.classList.add("on");rb={q,p};updateRB();
  };
  $("rbItems").appendChild(b);
 });
@@ -221,11 +228,7 @@ function setGame(g){
  $("worldBox").classList.toggle("hide",g!=="gt");
  $("ulabel").textContent=g==="gt"?"GrowID":"Username Roblox";
  $("user").placeholder=g==="gt"?"Masukkan GrowID":"Masukkan username Roblox";
- if(g==="gt")updateGT();
- else{
-  if(rb){$("sum").textContent=rb.q+" Robux";$("total").textContent=rp(rb.p);}
-  else{$("sum").textContent="-";$("total").textContent="Rp0";}
- }
+ if(g==="gt")updateGT();else updateRB();
 }
 function setItem(i){
  item=i;
@@ -236,10 +239,21 @@ function chg(d){
  const v=Math.max(1,(parseInt($("qty").value)||1)+d);
  $("qty").value=v;updateGT();
 }
+function chgR(d){
+ const v=Math.max(1,(parseInt($("rqty").value)||1)+d);
+ $("rqty").value=v;updateRB();
+}
 function updateGT(){
  const q=parseInt($("qty").value);
  if(q>0){$("sum").textContent=q+" "+item;$("total").textContent=rp(q*HARGA[item]);}
  else{$("sum").textContent="-";$("total").textContent="Rp0";}
+}
+function updateRB(){
+ const n=parseInt($("rqty").value);
+ if(rb&&n>0){
+  $("sum").textContent=(rb.q*n)+" Robux"+(n>1?" ("+n+"×"+rb.q+")":"");
+  $("total").textContent=rp(rb.p*n);
+ }else{$("sum").textContent="-";$("total").textContent="Rp0";}
 }
 function quick(i){
  if(i==="RBX")setGame("rb");else{setGame("gt");setItem(i);}
@@ -250,7 +264,7 @@ $("form").onsubmit=e=>{
  e.preventDefault();
  const user=$("user").value.trim();
  const world=$("world").value.trim();
- const hasItem=game==="gt"?parseInt($("qty").value)>0:!!rb;
+ const hasItem=game==="gt"?parseInt($("qty").value)>0:(!!rb&&parseInt($("rqty").value)>0);
  if(!hasItem){$("msg").textContent="Pilih paket dulu.";return;}
  if(!user){$("msg").textContent="Isi data akun dulu.";return;}
  if(game==="gt"&&!world){$("msg").textContent="Isi nama World dulu.";return;}
