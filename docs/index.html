@@ -59,7 +59,7 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .prod{flex:0 0 150px;scroll-snap-align:start;background:linear-gradient(180deg,#14307c,#0c1f55);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 .prod:hover{transform:translateY(-2px);border-color:var(--blue)}
 .thumb{position:relative;aspect-ratio:1/1;border-radius:12px;background:#0a1640;border:1px solid #ffffff14;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.thumb img{width:86%;height:86%;object-fit:contain}
+.thumb img{width:100%;height:100%;object-fit:cover}
 .thumb.fb{background:radial-gradient(circle at 50% 40%,#ff3b5c,#7a0f25 75%)}
 .thumb.fb::after{content:attr(data-label);color:#fff;font-weight:800;font-size:12px;letter-spacing:.5px;text-align:center;padding:0 8px;line-height:1.2}
 .badge{position:absolute;top:6px;right:6px;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:700;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;white-space:nowrap}
@@ -303,49 +303,50 @@ function buat(n,awalan,harga){
  return Array.from({length:n},(_,i)=>({nama:awalan+" "+(i+1),harga}));
 }
 
-// Gig yang sudah punya harga (stok 0 = habis dulu)
+// Gig utama (sudah punya harga, stok 0 = habis dulu)
+// img = nama file gambar persis seperti di folder (termasuk huruf besar/kecil dan spasi)
 const PRODUK_UTAMA=[
- {id:"fishit",     nama:"Fish It",        stok:0, terjual:4108, img:"produk-fishit.png",     varian:buat(25,"Fish It",5000)},
- {id:"dragdriver", nama:"Drag Simulator", stok:0, terjual:32,   img:"produk-dragdriver.png", varian:buat(18,"Drag Simulator",5000)},
- {id:"evade",      nama:"Evade",          stok:0, terjual:126,  img:"produk-evade.png",      varian:buat(23,"Evade",1000)},
- {id:"bloxfruit",  nama:"Blox Fruit",     stok:0, terjual:42,   img:"produk-bloxfruit.png",  varian:buat(53,"Blox Fruit",25000)}
+ {id:"fishit",     nama:"Fish It",        stok:0, terjual:4108, img:"noFilter.webp",         varian:buat(25,"Fish It",5000)},
+ {id:"dragdriver", nama:"Drag Simulator", stok:0, terjual:32,   img:"images (1).jpg",        varian:buat(18,"Drag Simulator",5000)},
+ {id:"evade",      nama:"Evade",          stok:0, terjual:126,  img:"noFilter (1).webp",     varian:buat(23,"Evade",1000)},
+ {id:"bloxfruit",  nama:"Blox Fruit",     stok:0, terjual:42,   img:"noFilter.jpg",          varian:buat(53,"Blox Fruit",25000)}
 ];
 
-// Gig baru: [nama, jumlah pilihan, kode file gambar]
+// Gig baru: [nama, jumlah pilihan, nama file gambar]
 // Stok dan harga sengaja 0 dulu. Isi nanti di bagian harga & stok.
 const GIG_BARU=[
- ["99 Night the Forest",4,"99night"],
- ["Blade Ball",10,"bladeball"],
- ["Blue Lock",30,"bluelock"],
- ["Break and Steal Egg",19,"breaksteal"],
- ["Brookhaven",15,"brookhaven"],
- ["Bus Explorer Indonesia",3,"busexplorer"],
- ["CDID",10,"cdid"],
- ["Dandys World",4,"dandys"],
- ["Doors",15,"doors"],
- ["Dress To Impress",14,"dresstoimpress"],
- ["Edriving Empire",31,"edriving"],
- ["Xpedition Antartica",13,"xpedition"],
- ["Fisch",10,"fisch"],
- ["Forest Market",29,"forestmarket"],
- ["Forsaken",16,"forsaken"],
- ["Heroes Battleground",7,"heroes"],
- ["Hypershot",17,"hypershot"],
- ["Jailbreak",7,"jailbreak"],
- ["Jujutsu Shenanigans",17,"jujutsu"],
- ["King Legacy",32,"kinglegacy"],
- ["Rivasl",40,"rivasl"],
- ["Ride a Pet",9,"rideapet"],
- ["Ride Strom",15,"ridestrom"],
- ["Sniper Arena",14,"sniper"],
- ["The Forge",19,"theforge"]
+ ["99 Night the Forest",4,"images (2).jpg"],
+ ["Blade Ball",10,"noFilter (1).jpg"],
+ ["Blue Lock",30,"noFilter (2).webp"],
+ ["Break and Steal Egg",19,"noFilter (2).jpg"],
+ ["Brookhaven",15,"images (3).jpg"],
+ ["Bus Explorer Indonesia",3,"noFilter (4).webp"],
+ ["CDID",10,"noFilter (5).webp"],
+ ["Dandys World",4,"noFilter (6).webp"],
+ ["Doors",15,"noFilter (7).webp"],
+ ["Dress To Impress",14,"noFilter (3).jpg"],
+ ["Edriving Empire",31,"noFilter (3).jpg"],
+ ["Xpedition Antartica",13,"images (4).jpg"],
+ ["Fisch",10,"noFilter (9).webp"],
+ ["Forest Market",29,"noFilter (10).webp"],
+ ["Forsaken",16,"images (5).jpg"],
+ ["Heroes Battleground",7,"noFilter (4).jpg"],
+ ["Hypershot",17,"noFilter (5).jpg"],
+ ["Jailbreak",7,"images (6).jpg"],
+ ["Jujutsu Shenanigans",17,"noFilter (6).jpg"],
+ ["King Legacy",32,"images (7).jpg"],
+ ["Rivasl",40,"Ride_A_Pet_3_7a52e95d2e.png"],
+ ["Ride a Pet",9,"noFilter (11).webp"],
+ ["Ride Strom",15,"noFilter (7).jpg"],
+ ["Sniper Arena",14,""],
+ ["The Forge",19,"The-Forge.htm"]
 ];
 
 // Gabungan semua gig katalog
 const PRODUK=[
  ...PRODUK_UTAMA,
- ...GIG_BARU.map(([nama,n,kode])=>({
-  id:kode,nama,stok:0,terjual:0,img:"produk-"+kode+".png",varian:buat(n,nama,0)
+ ...GIG_BARU.map(([nama,n,file],i)=>({
+  id:"gig"+i,nama,stok:0,terjual:0,img:file,varian:buat(n,nama,0)
  }))
 ];
 /* ===================================================== */
@@ -423,10 +424,14 @@ function renderKatalog(){
   const card=document.createElement("div");card.className="prod";
 
   const thumb=document.createElement("div");thumb.className="thumb";thumb.dataset.label=p.nama;
-  const img=document.createElement("img");img.alt=p.nama;
-  img.onerror=()=>{img.remove();thumb.classList.add("fb");};
-  img.src=p.img;
-  thumb.appendChild(img);
+  if(p.img){
+   const img=document.createElement("img");img.alt=p.nama;
+   img.onerror=()=>{img.remove();thumb.classList.add("fb");};
+   img.src=p.img;
+   thumb.appendChild(img);
+  }else{
+   thumb.classList.add("fb");
+  }
   const badge=document.createElement("span");
   badge.className="badge"+(habis?" bad":"");
   badge.textContent=habis?"Habis":"Stok: "+p.stok;
