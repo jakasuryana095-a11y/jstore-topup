@@ -1,0 +1,15 @@
+{
+  "name": "jstore-topup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JSTORE QRIS top-up storefront starter",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
