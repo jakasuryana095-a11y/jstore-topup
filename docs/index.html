@@ -157,14 +157,14 @@ const WA="6285884020061";
 const HARGA={BGL:145000,DL:1450};
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
 
-// Nama file gambar
-const FILE={BGL:"1456178248122896405.webp",DL:"1039532086685618257.webp",RBX:"1037736247910727760.webp"};
+// Nama file gambar (sudah dikoreksi)
+const FILE={BGL:"1331943409887481856.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
 const FALLBACK={BGL:"💎",DL:"🔒",RBX:"🪙"};
 // [file, nama, warna cadangan]
 const PAY=[
- ["1030773168572477510.webp","QRIS","#0a8de0"],
- ["1083967592403841104.webp","GoPay","#00aed6"],
- ["1331943409887481856.webp","DANA","#118eea"],
+ ["1083967592403841104.webp","QRIS","#0a8de0"],
+ ["1039532086685618257.webp","GoPay","#00aed6"],
+ ["1037736247910727760.webp","DANA","#118eea"],
  ["af976994ad0ae37fc607fd64bbc195ea.jpg","SeaBank","#f26b21"],
  ["logo-shopeepay.webp","ShopeePay","#ee4d2d"]
 ];
@@ -173,7 +173,6 @@ const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
 let game="gt",item="BGL",rb=null,payName="";
 
-// gambar item, ganti emoji kalau file tidak ada
 document.querySelectorAll("img[data-k]").forEach(img=>{
  const k=img.dataset.k;
  img.src=FILE[k];
@@ -189,7 +188,6 @@ $("iBGLp").textContent=rp(HARGA.BGL);$("iDLp").textContent=rp(HARGA.DL);
 const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya");
 $("waLink").href=wl;$("waLink2").href=wl;
 
-// metode bayar
 PAY.forEach(([file,nama,warna],i)=>{
  const box=document.createElement("div");
  box.className="pm"+(i===0?" wide":"");
@@ -204,7 +202,6 @@ PAY.forEach(([file,nama,warna],i)=>{
  $("pay").appendChild(box);
 });
 
-// paket Robux
 ROBUX.forEach(([q,p])=>{
  const b=document.createElement("button");
  b.type="button";b.className="it";
