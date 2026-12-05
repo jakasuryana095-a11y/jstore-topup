@@ -20,22 +20,33 @@ h1 span{color:#ffd84a}
 .pc{background:#16379a;border:1px solid #3b63d6;border-radius:16px;padding:14px}
 .pc small{color:#bcd0ff}
 .pc .p{font-size:22px;font-weight:bold;color:#ffd84a;margin:4px 0}
+.pc .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:bold;background:#ffd84a;color:#2a1b00;cursor:pointer;margin-top:10px}
 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .menu a{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:14px 6px;text-align:center;color:#fff;text-decoration:none;font-size:13px;font-weight:bold}
 .menu a b{display:block;font-size:22px;margin-bottom:4px}
+.rbx{display:inline-flex;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#ffe8a0,#c18a30);align-items:center;justify-content:center;box-shadow:0 0 12px #bd812455;flex-shrink:0}
+.rbx svg{width:22px;height:22px;fill:#241500}
+.ic{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;flex-shrink:0}
+.ic svg{width:32px;height:32px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{flex:1;padding:12px;border-radius:12px;border:1px solid #2a4ba8;background:#0c2058;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
 .tab.on{background:#ffd84a;color:#2a1b00;border-color:#ffd84a}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .it{background:#0c2058;border:1px solid #2a4ba8;border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:#fff}
 .it.on{border:2px solid #ffd84a;background:#16379a}
-.it b{display:block;font-size:16px}
-.it span{color:#ffd84a;font-weight:bold}
+.it b{display:flex;align-items:center;gap:9px;font-size:16px;margin-bottom:8px}
+.it span.pr{color:#ffd84a;font-weight:bold}
 label{display:block;margin:14px 0 6px;font-size:14px;color:#bcd0ff}
 input{width:100%;padding:13px;border-radius:10px;border:1px solid #3b63d6;background:#081544;color:#fff;font-size:15px}
 .note{font-size:12px;color:#9fb6f5;line-height:1.5}
 .hide{display:none}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pay span{padding:9px 14px;border-radius:10px;font-weight:bold;font-size:14px;color:#fff;letter-spacing:.3px}
+.gopay{background:#00aed6}
+.dana{background:#118eea}
+.seabank{background:#f26b21}
+.shopee{background:#ee4d2d}
 nav.bot{position:fixed;bottom:0;left:0;right:0;background:#081544;border-top:1px solid #2a4ba8;display:flex;justify-content:space-around;padding:10px 0}
 nav.bot a{color:#bcd0ff;text-decoration:none;font-size:12px;text-align:center}
 nav.bot a b{display:block;font-size:20px}
@@ -51,13 +62,19 @@ nav.bot a b{display:block;font-size:20px}
  <div class="status"><span class="dot"></span> Toko buka · bisa pesan sekarang</div>
  <div class="note">Harga hari ini</div>
  <div class="prices">
-  <div class="pc"><small>Blue Gem Lock</small><div class="p" id="pBGL"></div><small>per BGL</small>
-   <button class="btn" onclick="quick('BGL')">Beli BGL →</button></div>
-  <div class="pc"><small>Diamond Lock</small><div class="p" id="pDL"></div><small>per DL</small>
-   <button class="btn" onclick="quick('DL')">Beli DL →</button></div>
+  <div class="pc">
+   <div class="hd"><span class="ic" data-ic="BGL"></span><small>Blue Gem Lock</small></div>
+   <div class="p" id="pBGL"></div><small>per BGL</small>
+   <button class="btn" onclick="quick('BGL')">Beli BGL →</button>
+  </div>
+  <div class="pc">
+   <div class="hd"><span class="ic" data-ic="DL"></span><small>Diamond Lock</small></div>
+   <div class="p" id="pDL"></div><small>per DL</small>
+   <button class="btn" onclick="quick('DL')">Beli DL →</button>
+  </div>
  </div>
  <div class="menu">
-  <a href="#pesan" onclick="setGame('rb')"><b>🎮</b>Beli Robux</a>
+  <a href="#pesan" onclick="setGame('rb')"><b><span class="rbx"><svg viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 3 L35 12 L35 28 L20 37 L5 28 L5 12 Z M20 12 L27 16.5 L27 23.5 L20 28 L13 23.5 L13 16.5 Z"/></svg></span></b>Beli Robux</a>
   <a href="#cara"><b>📋</b>Cara beli</a>
   <a id="waLink" href="#" target="_blank"><b>💬</b>Hubungi admin</a>
  </div>
@@ -72,8 +89,8 @@ nav.bot a b{display:block;font-size:20px}
  <form id="form">
   <div id="gtBox">
    <div class="items">
-    <button type="button" class="it on" id="iBGL" onclick="setItem('BGL')"><b>BGL</b><span id="iBGLp"></span></button>
-    <button type="button" class="it" id="iDL" onclick="setItem('DL')"><b>DL</b><span id="iDLp"></span></button>
+    <button type="button" class="it on" id="iBGL" onclick="setItem('BGL')"><b><span class="ic" data-ic="BGL"></span>BGL</b><span class="pr" id="iBGLp"></span></button>
+    <button type="button" class="it" id="iDL" onclick="setItem('DL')"><b><span class="ic" data-ic="DL"></span>DL</b><span class="pr" id="iDLp"></span></button>
    </div>
    <label>Jumlah</label>
    <input id="qty" type="number" min="1" placeholder="Contoh: 5" oninput="updateGT()">
@@ -81,8 +98,14 @@ nav.bot a b{display:block;font-size:20px}
 
   <div id="rbBox" class="hide"><div class="items" id="rbItems"></div></div>
 
-  <label id="ulabel">GrowID Growtopia</label>
+  <label id="ulabel">GrowID</label>
   <input id="user" placeholder="Masukkan GrowID" required>
+
+  <div id="worldBox">
+   <label>World</label>
+   <input id="world" placeholder="Masukkan nama world">
+  </div>
+
   <label>Pesanan</label>
   <input id="sum" readonly placeholder="Belum dipilih">
   <label>Total bayar</label>
@@ -93,9 +116,20 @@ nav.bot a b{display:block;font-size:20px}
  </form>
 </div>
 
+<div class="card" id="bayar">
+ <h1 style="font-size:18px">Metode Pembayaran</h1>
+ <div class="pay">
+  <span class="gopay">GoPay</span>
+  <span class="dana">DANA</span>
+  <span class="seabank">SeaBank</span>
+  <span class="shopee">ShopeePay</span>
+ </div>
+ <p class="note">Nomor tujuan pembayaran diberikan admin lewat WhatsApp setelah kamu memesan.</p>
+</div>
+
 <div class="card" id="cara">
  <h1 style="font-size:18px">Cara beli</h1>
- <p class="note">1. Pilih game dan paket.<br>2. Isi GrowID / username.<br>3. Tekan Pesan via WhatsApp.<br>4. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
+ <p class="note">1. Pilih game dan paket.<br>2. Isi GrowID dan World (Growtopia) atau username (Roblox).<br>3. Tekan Pesan via WhatsApp.<br>4. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
 </div>
 
 <p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
@@ -104,7 +138,7 @@ nav.bot a b{display:block;font-size:20px}
 <nav class="bot">
  <a href="#home"><b>🏠</b>Beranda</a>
  <a href="#pesan"><b>🛒</b>Pesan</a>
- <a href="#cara"><b>📋</b>Cara beli</a>
+ <a href="#bayar"><b>💳</b>Bayar</a>
  <a id="waLink2" href="#" target="_blank"><b>💬</b>Admin</a>
 </nav>
 
@@ -113,6 +147,13 @@ const WA="6285884020061";
 // GANTI HARGA DI SINI
 const HARGA={BGL:145000,DL:1450};
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
+const ICON='<span class="rbx"><svg viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 3 L35 12 L35 28 L20 37 L5 28 L5 12 Z M20 12 L27 16.5 L27 23.5 L20 28 L13 23.5 L13 16.5 Z"/></svg></span>';
+
+const GEM={
+ BGL:'<svg viewBox="0 0 40 40"><polygon points="8,15 14,6 26,6 32,15 20,35" fill="#2f8fff" stroke="#bfe0ff" stroke-width="1.5" stroke-linejoin="round"/><polygon points="8,15 32,15 20,35" fill="#1f6fe0"/><polyline points="14,6 17,15 20,35 23,15 26,6" fill="none" stroke="#bfe0ff" stroke-width="1"/><line x1="8" y1="15" x2="32" y2="15" stroke="#bfe0ff" stroke-width="1"/></svg>',
+ DL:'<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="6" fill="#c8f4ff" stroke="#6fd0ee" stroke-width="2"/><circle cx="20" cy="18" r="4.5" fill="#2a8fb0"/><rect x="18.5" y="20" width="3" height="9" rx="1" fill="#2a8fb0"/></svg>'
+};
+document.querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=GEM[e.dataset.ic];});
 
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
@@ -126,7 +167,7 @@ $("waLink").href=wl;$("waLink2").href=wl;
 ROBUX.forEach(([q,p])=>{
  const b=document.createElement("button");
  b.type="button";b.className="it";
- b.innerHTML="<b>"+q+" Robux</b><span>"+rp(p)+"</span>";
+ b.innerHTML="<b>"+ICON+q+" Robux</b><span class='pr'>"+rp(p)+"</span>";
  b.onclick=()=>{
   document.querySelectorAll("#rbItems .it").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");rb={q,p};
@@ -139,7 +180,8 @@ function setGame(g){
  game=g;
  $("tgt").classList.toggle("on",g==="gt");$("trb").classList.toggle("on",g==="rb");
  $("gtBox").classList.toggle("hide",g!=="gt");$("rbBox").classList.toggle("hide",g!=="rb");
- $("ulabel").textContent=g==="gt"?"GrowID Growtopia":"Username Roblox";
+ $("worldBox").classList.toggle("hide",g!=="gt");
+ $("ulabel").textContent=g==="gt"?"GrowID":"Username Roblox";
  $("user").placeholder=g==="gt"?"Masukkan GrowID":"Masukkan username Roblox";
  $("warn").textContent="Jangan pernah memberikan password akun. Pesanan dikirim ke WhatsApp admin untuk diproses.";
  $("sum").value="";$("total").value="";
@@ -164,11 +206,15 @@ function quick(i){
 $("form").onsubmit=e=>{
  e.preventDefault();
  const user=$("user").value.trim();
+ const world=$("world").value.trim();
  if(!$("sum").value){$("msg").textContent="Pilih paket / isi jumlah dulu.";return;}
  if(!user){$("msg").textContent="Isi data akun dulu.";return;}
+ if(game==="gt"&&!world){$("msg").textContent="Isi nama World dulu.";return;}
  const nama=game==="gt"?"Growtopia":"Roblox";
  const lbl=game==="gt"?"GrowID":"Username";
- const t="Halo JSTORE, saya mau top up "+nama+"\n"+lbl+": "+user+"\nPesanan: "+$("sum").value+"\nTotal: "+$("total").value;
+ let t="Halo JSTORE, saya mau top up "+nama+"\n"+lbl+": "+user;
+ if(game==="gt")t+="\nWorld: "+world;
+ t+="\nPesanan: "+$("sum").value+"\nTotal: "+$("total").value;
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
  $("msg").textContent="Mengarahkan ke WhatsApp...";
 };
