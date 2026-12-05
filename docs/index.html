@@ -52,6 +52,19 @@ h1.sm span{color:var(--accent)}
 h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .note{font-size:12.5px;color:var(--muted);line-height:1.55}
 
+/* ---------- Kategori Pilihan ---------- */
+.kat-title{font-size:18px;font-weight:800;margin:8px 4px 2px}
+.kat-sub{font-size:12px;color:var(--muted);margin:0 4px 12px}
+.kat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kat{position:relative;background:linear-gradient(180deg,#14307c,#0c1f55);border:1px solid var(--line);border-radius:16px;padding:14px 12px 12px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff;text-align:left;transition:transform .15s,border-color .15s;overflow:hidden}
+.kat:hover{transform:translateY(-2px);border-color:var(--blue)}
+.kat:disabled{opacity:.6;cursor:not-allowed;transform:none;border-color:var(--line)}
+.kat .kn{font-size:13px;font-weight:700}
+.kat .ki{font-size:30px;margin-top:6px;line-height:1}
+.kat .kpromo{position:absolute;top:8px;right:8px;font-size:9px;font-weight:800;padding:3px 7px;border-radius:99px;background:#e5393a;color:#fff;white-space:nowrap}
+.kat .kpromo.soon{background:#5b6b9a}
+.kat .kpromo.ok{background:#1f8f6a}
+
 /* ---------- Katalog GIF IN GAME (geser ke samping) ---------- */
 .grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
 .grid::-webkit-scrollbar{height:6px}
@@ -64,6 +77,8 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .thumb.fb::after{content:attr(data-label);color:#fff;font-weight:800;font-size:12px;letter-spacing:.5px;text-align:center;padding:0 8px;line-height:1.2}
 .badge{position:absolute;top:6px;right:6px;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:700;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;white-space:nowrap}
 .badge.bad{background:#3a0d16;border-color:#a32a45;color:#ff8da3}
+.hot{position:absolute;top:6px;left:6px;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.5px;background:#e5393a;color:#fff;box-shadow:0 2px 6px #00000066;z-index:2}
+.trend{position:absolute;bottom:6px;left:6px;padding:3px 8px;border-radius:6px;font-size:9px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#2b6fff,#1a4fd6);color:#fff;box-shadow:0 2px 6px #00000066;z-index:2}
 .prod h3{margin:10px 0 2px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sold{font-size:11px;color:var(--muted);font-weight:600}
 .pilihan{font-size:11px;color:var(--accent);font-weight:700;margin-top:1px}
@@ -149,6 +164,9 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
  .hero h1{font-size:26px}
  .card{padding:16px}
  .prod{flex-basis:140px}
+ .kat{min-height:96px;padding:12px 10px}
+ .kat .ki{font-size:26px}
+ .kat .kn{font-size:12px}
 }
 </style>
 </head>
@@ -164,6 +182,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
   <button class="iconbtn" type="button" aria-label="Menu" onclick="toggleMenu()">☰</button>
  </div>
  <div class="menu-dd hide" id="menuDd">
+  <a href="#kategori" onclick="toggleMenu()">🧭 Kategori</a>
   <a href="#katalog" onclick="toggleMenu()">🎮 GIF IN GAME 〔GIG〕</a>
   <a href="#robux" onclick="toggleMenu()">💎 Top Up Robux</a>
   <a href="#keranjang" onclick="toggleMenu()">🛒 Keranjang</a>
@@ -180,8 +199,15 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
 <div class="wrap">
 
- <!-- ===== TOP UP ROBUX (paling atas) ===== -->
- <div class="sec-title" id="robux">💎 Top Up Robux</div>
+ <!-- ===== KATEGORI PILIHAN ===== -->
+ <div id="kategori">
+  <div class="kat-title">Kategori Pilihan</div>
+  <div class="kat-sub">Nyari apa nih? Pilih yang kamu suka!</div>
+  <div class="kat-grid" id="katGrid"></div>
+ </div>
+
+ <!-- ===== TOP UP ROBUX ===== -->
+ <div class="sec-title" id="robux" style="margin-top:26px">💎 Top Up Robux</div>
  <div class="card">
   <h1 class="sm">Top Up <span>Robux.</span></h1>
   <div class="prices">
@@ -268,7 +294,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
  <div class="card" id="cara">
   <h2>Cara Beli</h2>
-  <p class="note">1. Pilih gig lalu pilih varian yang diinginkan, atau pilih Top Up Robux.<br>2. Tambahkan ke keranjang, lalu isi data akun.<br>3. Pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
+  <p class="note">1. Pilih kategori, gig, atau Top Up Robux.<br>2. Pilih varian yang diinginkan lalu tambahkan ke keranjang.<br>3. Isi data akun dan pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
  </div>
 
  <p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
@@ -298,12 +324,24 @@ const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
 // STOK top up: 0 = habis. RBX = total Robux yang tersedia.
 const STOK={BGL:5,DL:500,RBX:10000};
 
+// Label HOT dan TRENDING. Isi sesuai nama gig di katalog (harus persis sama).
+const HOT_LIST=["Blox Fruit","CDID","Drag Simulator","Fish It","Evade"];
+const TREND_LIST=["Drag Simulator"];
+
+// KATEGORI PILIHAN. aksi: "robux" | "katalog" | "soon"
+// promo: teks badge di pojok kanan atas (kosongkan "" untuk menyembunyikan)
+const KATEGORI=[
+ {nama:"Robux",   ikon:"💎", aksi:"robux",  promo:"Hemat 50%!",    tone:"ok"},
+ {nama:"Gamepass",ikon:"🎫", aksi:"katalog",promo:"Game Jadi Ez!", tone:""},
+ {nama:"Item",    ikon:"💠", aksi:"soon",   promo:"Segera Hadir",  tone:"soon"}
+];
+
 // Membuat daftar varian otomatis: buat(jumlah, awalan, harga)
 function buat(n,awalan,harga){
  return Array.from({length:n},(_,i)=>({nama:awalan+" "+(i+1),harga}));
 }
 
-// Gig utama (sudah punya harga, stok 0 = habis dulu)
+// Gig utama (stok 0 = habis dulu)
 // img = nama file gambar persis seperti di folder (termasuk huruf besar/kecil dan spasi)
 const PRODUK_UTAMA=[
  {id:"fishit",     nama:"Fish It",        stok:0, terjual:4108, img:"noFilter.webp",         varian:buat(25,"Fish It",5000)},
@@ -313,7 +351,6 @@ const PRODUK_UTAMA=[
 ];
 
 // Gig baru: [nama, jumlah pilihan, nama file gambar]
-// Stok dan harga sengaja 0 dulu. Isi nanti di bagian harga & stok.
 const GIG_BARU=[
  ["99 Night the Forest",4,"images (2).jpg"],
  ["Blade Ball",10,"noFilter (1).jpg"],
@@ -401,6 +438,29 @@ document.querySelectorAll("img[data-t]").forEach(im=>{
 function toggleMenu(){$("menuDd").classList.toggle("hide");}
 function goKeranjang(){$("keranjang").scrollIntoView({behavior:"smooth"});}
 
+/* ---------- Kategori Pilihan ---------- */
+function renderKategori(){
+ const g=$("katGrid");
+ KATEGORI.forEach(k=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="kat";
+  const promo=document.createElement("span");
+  promo.className="kpromo"+(k.tone?" "+k.tone:"");
+  promo.textContent=k.promo;
+  if(!k.promo)promo.classList.add("hide");
+  const nm=document.createElement("div");nm.className="kn";nm.textContent=k.nama;
+  const ik=document.createElement("div");ik.className="ki";ik.textContent=k.ikon;
+  b.append(promo,nm,ik);
+  if(k.aksi==="soon"){b.disabled=true;}
+  b.onclick=()=>{
+   if(k.aksi==="robux")quick("RBX");
+   else if(k.aksi==="katalog")$("katalog").scrollIntoView({behavior:"smooth"});
+  };
+  g.appendChild(b);
+ });
+}
+renderKategori();
+
 /* ---------- Stok top up ---------- */
 function stokOf(k){const n=parseInt(STOK[k]);return Number.isFinite(n)&&n>0?n:0;}
 function renderStok(){
@@ -432,6 +492,16 @@ function renderKatalog(){
   }else{
    thumb.classList.add("fb");
   }
+
+  if(HOT_LIST.includes(p.nama)){
+   const hb=document.createElement("span");hb.className="hot";hb.textContent="HOT";
+   thumb.appendChild(hb);
+  }
+  if(TREND_LIST.includes(p.nama)){
+   const tb=document.createElement("span");tb.className="trend";tb.textContent="TRENDING";
+   thumb.appendChild(tb);
+  }
+
   const badge=document.createElement("span");
   badge.className="badge"+(habis?" bad":"");
   badge.textContent=habis?"Habis":"Stok: "+p.stok;
