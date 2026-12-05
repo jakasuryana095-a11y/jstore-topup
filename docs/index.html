@@ -3,365 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JSTORE - Growtopia & Roblox</title>
+<title>JSTORE - Katalog Produk, Growtopia & Roblox</title>
 <style>
 :root{
- --bg-1:#0b1f5c;--bg-2:#071238;--bg-3:#040a24;
- --card:#0f2668;--card-2:#13307a;--line:#2a4ba8;--line-soft:#ffffff1a;
- --blue:#4d8dff;--blue-2:#2b6fff;--blue-3:#1a4fd6;
- --text:#ffffff;--muted:#a9bdf5;--soft:#d6e3ff;--accent:#8fbcff;
- --ok:#5dffb0;--bad:#ff8da3;
- --radius:20px;
+ --bg-2:#071238;--bg-3:#040a24;--card:#0f2668;--card-2:#13307a;
+ --line:#2a4ba8;--blue:#4d8dff;--blue-2:#2b6fff;--blue-3:#1a4fd6;
+ --muted:#a9bdf5;--soft:#d6e3ff;--accent:#8fbcff;--radius:20px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;color:var(--text);
- font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
- background:
-  radial-gradient(900px 500px at 50% -10%,#2b6fff55,transparent 70%),
-  radial-gradient(circle at 15% 0,#2b3fb8,#0a1a4a 45%,var(--bg-3));
- background-attachment:fixed;min-height:100vh;
- -webkit-font-smoothing:antialiased;
-}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:#fff;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+ background:radial-gradient(900px 500px at 50% -10%,#2b6fff55,transparent 70%),radial-gradient(circle at 15% 0,#2b3fb8,#0a1a4a 45%,var(--bg-3));
+ background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
 .hide{display:none!important}
 
+/* ---------- Header ---------- */
+header.top{position:sticky;top:0;z-index:40;background:#0b1a4ae6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.brand img,.brand .fb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.brand .fb{display:flex;align-items:center;justify-content:center;background:var(--card-2);font-weight:800;color:var(--blue)}
+.brand b{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b span{color:var(--accent)}
+.iconbtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;cursor:pointer;position:relative;flex-shrink:0}
+.iconbtn .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ff4d6d;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.menu-dd{position:absolute;right:16px;top:70px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 14px 34px #00000070}
+.menu-dd a{color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.menu-dd a:hover{background:var(--card-2)}
+
 /* ---------- Hero ---------- */
-.intro{
- min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
- text-align:center;padding:40px 20px 30px;
-}
-.avatar{
- width:148px;height:148px;border-radius:50%;object-fit:cover;
- border:3px solid var(--blue);
- box-shadow:0 0 0 8px #2b6fff1f,0 0 50px #2b6fff66;
- background:var(--card-2);
-}
-.avatar.fb{display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:800;color:var(--blue)}
-.iname{font-size:40px;font-weight:800;margin:20px 0 4px;letter-spacing:3px;text-shadow:0 0 24px #2b6fff99}
-.iname .j{color:var(--blue)}
-.badges{
- display:inline-flex;gap:12px;background:var(--line-soft);border:1px solid #ffffff22;
- border-radius:99px;padding:8px 18px;font-size:20px;margin:6px 0 12px;
-}
-.tag{color:var(--muted);font-size:14px;margin:3px 0}
-
-.pcard{
- display:flex;align-items:center;gap:14px;width:100%;max-width:520px;
- background:linear-gradient(180deg,#ffffff1c,#ffffff0a);
- border:1px solid #ffffff26;border-radius:var(--radius);padding:14px 16px;margin:22px 0 18px;text-align:left;
- box-shadow:0 10px 30px #00000033;
-}
-.pcard .pa{
- width:56px;height:56px;border-radius:50%;background:var(--card-2);
- display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden;
- border:2px solid #ffffff22;
-}
-.pcard .pa img{width:100%;height:100%;object-fit:cover}
-.pcard b{display:block;font-size:18px}
-.pcard small{color:var(--muted);font-size:13px}
-
-.soc{display:flex;gap:12px;margin-bottom:22px}
-.soc a{
- width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;
- font-size:24px;text-decoration:none;color:#fff;border:1px solid #ffffff33;
- background:var(--card);transition:transform .15s,box-shadow .15s;
-}
-.soc a:hover{transform:translateY(-2px);box-shadow:0 8px 20px #00000055}
-.soc .wa{background:linear-gradient(180deg,#25c765,#1a9e4f);border-color:#ffffff33}
-.soc .dc{background:var(--card);border-color:#5865f2}
-
-.links{width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px}
-.links a{
- display:flex;align-items:center;gap:14px;background:#ffffff14;border:1px solid #ffffff2a;
- border-radius:16px;padding:16px 20px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;
- transition:background .15s,transform .15s;
-}
-.links a:hover{background:#ffffff22;transform:translateY(-1px)}
-.links a span.i{font-size:22px;width:30px;text-align:center;display:flex;justify-content:center}
-.links a.main{
- background:linear-gradient(90deg,var(--blue-2),var(--blue-3));border:0;
- box-shadow:0 10px 26px #2b6fff55;
-}
-.dcimg{width:30px;height:30px;object-fit:contain;border-radius:8px}
-.hint{margin-top:24px;color:var(--muted);font-size:12px}
-
-/* ---------- Konten ---------- */
-.wrap{max-width:760px;margin:0 auto;padding:10px 16px 110px}
-.card{
- background:linear-gradient(180deg,var(--card-2),var(--card));
- border:1px solid var(--line);border-radius:var(--radius);
- padding:22px;margin-bottom:18px;box-shadow:0 12px 32px #00000033;
-}
-h1{font-size:26px;margin:0 0 14px;font-weight:800;line-height:1.25}
-h1 span{color:var(--accent)}
-h2{font-size:18px;margin:0 0 12px;font-weight:700}
-
-.status{
- display:inline-flex;gap:8px;align-items:center;background:#0d3a3a;border:1px solid #1f8f6a;
- color:var(--ok);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;margin-bottom:10px;
-}
-.status.closed{background:#3a0d16;border-color:#a32a45;color:var(--bad)}
+.hero{text-align:center;padding:34px 18px 10px}
+.hero h1{font-size:30px;margin:0 0 6px;font-weight:800}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);margin:0;font-size:14px}
+.status{display:inline-flex;gap:8px;align-items:center;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;margin-top:14px}
+.status.closed{background:#3a0d16;border-color:#a32a45;color:#ff8da3}
 .status.closed .dot{background:#ff4d6d}
-.dot{width:9px;height:9px;border-radius:50%;background:#2cff8a;box-shadow:0 0 8px currentColor}
+.dot{width:9px;height:9px;border-radius:50%;background:#2cff8a}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:960px;margin:0 auto;padding:10px 16px 120px}
+.sec-title{font-size:20px;font-weight:800;margin:26px 4px 14px;display:flex;align-items:center;gap:10px}
+.sec-title small{font-size:13px;color:var(--muted);font-weight:500}
+.card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:0 12px 32px #00000033}
+h1.sm{font-size:24px;margin:0 0 14px;font-weight:800;line-height:1.25}
+h1.sm span{color:var(--accent)}
+h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .note{font-size:12.5px;color:var(--muted);line-height:1.55}
 
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.menu a{
- background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:15px 8px;
- text-align:center;color:#fff;text-decoration:none;font-size:14px;font-weight:700;transition:border-color .15s,transform .15s;
-}
-.menu a:hover{border-color:var(--blue);transform:translateY(-1px)}
+/* ---------- Katalog ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prod{background:linear-gradient(180deg,#14307c,#0c1f55);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.prod:hover{transform:translateY(-2px);border-color:var(--blue)}
+.thumb{position:relative;aspect-ratio:1/1;border-radius:16px;background:#0a1640;border:1px solid #ffffff14;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:82%;height:82%;object-fit:contain}
+.thumb.fb{background:radial-gradient(circle at 50% 40%,#ff3b5c,#7a0f25 75%)}
+.thumb.fb::after{content:attr(data-label);color:#fff;font-weight:800;font-size:18px;letter-spacing:1px}
+.badge{position:absolute;top:10px;right:10px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0}
+.badge.bad{background:#3a0d16;border-color:#a32a45;color:#ff8da3}
+.prod h3{margin:14px 0 4px;font-size:17px;font-weight:800;letter-spacing:.3px}
+.sold{font-size:13px;color:var(--muted);font-weight:600}
+.dash{border-top:1px dashed #3b63d680;margin:12px 0}
+.from{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.8px}
+.harga{font-size:22px;font-weight:800;color:var(--blue);margin:2px 0 12px}
+.row{display:flex;gap:8px;margin-top:auto}
+.pilih{flex:1;border:0;border-radius:14px;padding:12px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));cursor:pointer;box-shadow:0 8px 18px #2b6fff40}
+.cartbtn{width:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);color:#fff;font-size:16px;cursor:pointer}
+.prod button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 
-/* ---------- Harga ---------- */
+/* ---------- Keranjang ---------- */
+.kosong{text-align:center;color:var(--muted);font-size:14px;padding:18px 0}
+.citem{display:flex;align-items:center;gap:10px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.citem .cn{flex:1;min-width:0}
+.citem .cn b{display:block;font-size:14px}
+.citem .cn small{color:var(--accent);font-size:12px}
+.qbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:#fff;font-size:18px;cursor:pointer}
+.qv{min-width:26px;text-align:center;font-weight:800}
+.del{background:none;border:0;color:#ff8da3;cursor:pointer;font-size:18px;padding:4px}
+.ctotal{display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;font-size:14px;color:var(--soft)}
+.ctotal b{font-size:22px;color:var(--accent)}
+
+/* ---------- Top up ---------- */
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
-.pc{
- background:linear-gradient(180deg,#1b3fa0,#16379a);border:1px solid #3b63d6;border-radius:16px;padding:16px;
-}
+.pc{background:linear-gradient(180deg,#1b3fa0,#16379a);border:1px solid #3b63d6;border-radius:16px;padding:16px}
 .pc.wide{grid-column:1/-1}
 .pc .p{font-size:24px;font-weight:800;color:var(--accent);margin:8px 0 2px}
 .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:15px;font-weight:600}
 .ic{width:38px;height:38px;object-fit:contain;border-radius:10px;flex-shrink:0}
-
-.btn{
- display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;
- background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;cursor:pointer;margin-top:12px;
- box-shadow:0 8px 20px #2b6fff40;transition:transform .15s,filter .15s;
-}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.btn:active{transform:translateY(0)}
-
-/* ---------- Tab (segmented) ---------- */
+.rbshow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rbshow .gif{width:130px;height:130px;object-fit:cover;border-radius:16px;border:2px solid var(--blue);box-shadow:0 8px 22px #2b6fff40;flex-shrink:0}
+.rbshow .rbtxt{flex:1;min-width:180px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;cursor:pointer;margin-top:12px;box-shadow:0 8px 20px #2b6fff40}
 .tabs{display:flex;gap:6px;margin-bottom:18px;background:var(--bg-2);padding:5px;border-radius:16px;border:1px solid var(--line)}
-.tab{
- display:flex;align-items:center;justify-content:center;gap:8px;flex:1;padding:12px;border-radius:12px;
- border:0;background:transparent;color:var(--soft);font-weight:700;font-size:15px;cursor:pointer;transition:background .15s,color .15s;
-}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;padding:12px;border-radius:12px;border:0;background:transparent;color:var(--soft);font-weight:700;font-size:15px;cursor:pointer}
 .tab img{width:24px;height:24px;border-radius:6px;object-fit:cover}
 .tab.on{background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;box-shadow:0 6px 16px #2b6fff50}
-
-/* ---------- Pilihan item ---------- */
 .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.it{
- background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;
- text-align:left;color:#fff;transition:border-color .15s,background .15s;
-}
-.it:hover{border-color:var(--blue)}
-.it.on{border:2px solid var(--blue);background:var(--card-2);box-shadow:0 0 0 3px #2b6fff22}
+.it{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;color:#fff}
+.it.on{border:2px solid var(--blue);background:var(--card-2)}
 .it b{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:6px;font-weight:700}
 .it .pr{color:var(--accent);font-weight:700;font-size:14px;display:block}
-
-/* ---------- Form ---------- */
-label{display:block;margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.2px}
-input{
- width:100%;padding:14px 16px;border-radius:12px;border:1px solid #3b63d6;background:var(--bg-3);
- color:#fff;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s;
-}
-input::placeholder{color:#6f86c7}
+label{display:block;margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--soft)}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #3b63d6;background:var(--bg-3);color:#fff;font-size:15px;outline:none}
 input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
-
 .qty{display:flex;gap:10px;align-items:center}
-.qty button{
- width:50px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);
- color:#fff;font-size:22px;cursor:pointer;flex-shrink:0;transition:background .15s;
-}
-.qty button:hover{background:var(--blue-3)}
+.qty button{width:50px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:#fff;font-size:22px;cursor:pointer;flex-shrink:0}
 .qty input{text-align:center;font-weight:700;font-size:17px}
-
-.sum{
- border:1px dashed #5b7be0;border-radius:16px;padding:16px;margin-top:18px;background:#ffffff08;
-}
+.sum{border:1px dashed #5b7be0;border-radius:16px;padding:16px;margin-top:18px}
 .sum div{display:flex;justify-content:space-between;align-items:center;margin:6px 0;font-size:14px;color:var(--soft)}
 .sum .t{font-size:24px;font-weight:800;color:var(--accent)}
 .sum b{color:#fff}
-
-h2.bayar{margin-top:22px}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.pm{
- background:var(--bg-2);border:2px solid var(--line);border-radius:14px;height:62px;display:flex;align-items:center;
- justify-content:center;gap:10px;padding:6px;cursor:pointer;color:#fff;font-weight:700;font-size:15px;transition:border-color .15s,transform .15s;
-}
-.pm:hover{border-color:var(--blue);transform:translateY(-1px)}
+.pm{background:var(--bg-2);border:2px solid var(--line);border-radius:14px;height:62px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px;cursor:pointer;color:#fff;font-weight:700;font-size:15px}
 .pm img{max-height:40px;max-width:100%;object-fit:contain}
 .pm.on{border-color:var(--blue);background:var(--card-2);box-shadow:0 0 0 3px #2b6fff33}
 .pm.fb{border-color:transparent}
 .pm.wide{grid-column:1/-1}
-
 #msg{min-height:18px;color:var(--accent);font-weight:600}
 
-/* ---------- Navigasi bawah ---------- */
-nav.bot{
- position:fixed;bottom:0;left:0;right:0;background:#081544ee;backdrop-filter:blur(10px);
- border-top:1px solid var(--line);display:none;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
- z-index:50;
-}
-nav.bot.show{display:flex}
-nav.bot a{color:var(--soft);text-decoration:none;font-size:12px;text-align:center;font-weight:600}
-nav.bot a b{display:block;font-size:20px;margin-bottom:2px}
+/* ---------- Tombol melayang ---------- */
+.fab{position:fixed;right:18px;width:58px;height:58px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:60;box-shadow:0 10px 26px #00000066;text-decoration:none;color:#fff;font-size:24px}
+.fab-cart{bottom:96px;background:linear-gradient(180deg,var(--blue),var(--blue-3))}
+.fab-wa{bottom:24px;background:linear-gradient(180deg,#25c765,#1a9e4f);overflow:hidden}
+.fab .badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#ff4d6d;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fab img{width:100%;height:100%;object-fit:cover}
 
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:480px){
- .iname{font-size:34px}
- .menu{grid-template-columns:1fr 1fr}
- .wrap{padding:8px 12px 110px}
+ .hero h1{font-size:26px}
  .card{padding:18px}
+ .prod h3{font-size:15px}
+ .harga{font-size:19px}
+ .pilih{font-size:14px;padding:11px}
 }
 </style>
 </head>
 <body>
 
-<section class="intro" id="top">
- <img class="avatar" id="av" src="JSTORE_logo.jpg" alt="Logo JSTORE">
- <div class="iname"><span class="j">J</span>STORE</div>
- <div class="badges">⭐ 🚀 💎</div>
- <div class="tag">Growtopia &amp; Roblox Top Up Store</div>
- <div class="tag">📍 Online 09.00 – 24.00 WIB</div>
-
- <div class="pcard">
-  <div class="pa" id="pa">🛒</div>
-  <div><b>JSTORE</b><small>Proses cepat · Aman · Terpercaya</small></div>
+<header class="top">
+ <div class="in">
+  <div class="brand">
+   <img id="av" src="JSTORE_logo.jpg" alt="Logo JSTORE">
+   <b>J<span>STORE</span></b>
+  </div>
+  <button class="iconbtn" id="btnKeranjang" type="button" aria-label="Keranjang" onclick="goKeranjang()">🛒<span class="badge hide" id="badgeTop">0</span></button>
+  <button class="iconbtn" type="button" aria-label="Menu" onclick="toggleMenu()">☰</button>
  </div>
-
- <div class="soc">
-  <a class="wa" id="socWa" href="#" target="_blank" aria-label="WhatsApp">💬</a>
-  <a class="dc hide" id="socDc" href="#" target="_blank" aria-label="Discord"><img class="dcimg" alt="Discord"></a>
+ <div class="menu-dd hide" id="menuDd">
+  <a href="#katalog" onclick="toggleMenu()">📦 Katalog Produk</a>
+  <a href="#topup" onclick="toggleMenu()">💎 Top Up Growtopia & Roblox</a>
+  <a href="#keranjang" onclick="toggleMenu()">🛒 Keranjang</a>
+  <a href="#cara" onclick="toggleMenu()">📋 Cara Beli</a>
+  <a id="waMenu" href="#" target="_blank">💬 Chat WhatsApp</a>
  </div>
+</header>
 
- <div class="links">
-  <a class="main" href="#shop"><span class="i">🛒</span>Auto Order Website</a>
-  <a id="lkWa" href="#" target="_blank"><span class="i">💬</span>Chat WhatsApp</a>
-  <a id="lkDc" class="hide" href="#" target="_blank"><span class="i"><img class="dcimg" alt="Discord"></span>My Store (Discord)</a>
-  <a id="lkTs" class="hide" href="#" target="_blank"><span class="i">⭐</span>Testimoni &amp; Feedback</a>
- </div>
- <div class="hint">Geser ke bawah atau ketuk Auto Order ↓</div>
+<section class="hero">
+ <h1>Selamat datang di <span>JSTORE</span></h1>
+ <p>Proses cepat · Aman · Terpercaya · Online 09.00 – 24.00 WIB</p>
+ <div class="status" id="stat"><span class="dot"></span><span id="stText">Toko buka · bisa pesan sekarang</span></div>
 </section>
 
-<div class="wrap" id="shop">
+<div class="wrap">
 
-<div class="card">
- <div class="status" id="stat"><span class="dot"></span><span id="stText">Toko buka · bisa pesan sekarang</span></div>
- <div class="note">🕘 Jam operasional: 09.00 – 24.00 WIB</div>
- <div class="menu">
-  <a href="#pesan">🛒 Pesan Sekarang</a>
-  <a href="#harga">💎 Harga &amp; Stok</a>
-  <a id="waLink" href="#" target="_blank">💬 Chat WhatsApp</a>
-  <a href="#cara">📋 Cara Beli</a>
- </div>
-</div>
-
-<div class="card" id="harga">
- <div id="hargaGT">
-  <h1>Lengkapi Growtopia-mu <span>di sini.</span></h1>
-  <div class="prices">
-   <div class="pc">
-    <div class="hd"><img class="ic" data-k="BGL" alt="BGL"><span>Blue Gem Lock</span></div>
-    <div class="p" id="pBGL"></div><div class="note">per BGL</div>
-    <div class="note" id="sBGL"></div>
-    <button class="btn" type="button" onclick="quick('BGL')">Beli BGL →</button>
-   </div>
-   <div class="pc">
-    <div class="hd"><img class="ic" data-k="DL" alt="DL"><span>Diamond Lock</span></div>
-    <div class="p" id="pDL"></div><div class="note">per DL</div>
-    <div class="note" id="sDL"></div>
-    <button class="btn" type="button" onclick="quick('DL')">Beli DL →</button>
-   </div>
-  </div>
+ <!-- ===== KATALOG PRODUK ===== -->
+ <div id="katalog">
+  <div class="sec-title">📦 Katalog Produk <small>Pilih lalu tambahkan ke keranjang</small></div>
+  <div class="grid" id="grid"></div>
  </div>
 
- <div id="hargaRB" class="hide">
-  <h1>Top Up <span>Robux.</span></h1>
-  <div class="prices">
-   <div class="pc wide">
-    <div class="hd"><img class="ic" data-k="RBX" alt="Robux"><span>Robux</span></div>
-    <div class="p" id="pRBX"></div><div class="note" id="nRBX"></div>
-    <div class="note" id="sRBX"></div>
-    <button class="btn" type="button" onclick="quick('RBX')">Pilih Paket Robux →</button>
+ <!-- ===== KERANJANG ===== -->
+ <div class="card" id="keranjang" style="margin-top:22px">
+  <h2>🛒 Keranjang</h2>
+  <div id="cartList"></div>
+  <div class="ctotal"><span>Total (<span id="cartQty">0</span> item)</span><b id="cartTotal">Rp0</b></div>
+  <button class="btn" type="button" onclick="checkoutKatalog()">Checkout via WhatsApp</button>
+  <p class="note" id="msgKatalog" role="status" style="margin-top:10px"></p>
+ </div>
+
+ <!-- ===== TOP UP ===== -->
+ <div id="topup">
+  <div class="sec-title">💎 Top Up Growtopia & Roblox</div>
+ </div>
+
+ <div class="card" id="harga">
+  <div id="hargaGT">
+   <h1 class="sm">Lengkapi Growtopia-mu <span>di sini.</span></h1>
+   <div class="prices">
+    <div class="pc">
+     <div class="hd"><img class="ic" data-k="BGL" alt="BGL"><span>Blue Gem Lock</span></div>
+     <div class="p" id="pBGL"></div><div class="note">per BGL</div>
+     <div class="note" id="sBGL"></div>
+     <button class="btn" type="button" onclick="quick('BGL')">Beli BGL →</button>
+    </div>
+    <div class="pc">
+     <div class="hd"><img class="ic" data-k="DL" alt="DL"><span>Diamond Lock</span></div>
+     <div class="p" id="pDL"></div><div class="note">per DL</div>
+     <div class="note" id="sDL"></div>
+     <button class="btn" type="button" onclick="quick('DL')">Beli DL →</button>
+    </div>
+   </div>
+  </div>
+
+  <div id="hargaRB" class="hide">
+   <h1 class="sm">Top Up <span>Robux.</span></h1>
+   <div class="prices">
+    <div class="pc wide rbshow">
+     <img class="gif" src="roblox-ingame.gif" alt="Gameplay Roblox" onerror="this.remove()">
+     <div class="rbtxt">
+      <div class="hd"><img class="ic" data-k="RBX" alt="Robux"><span>Robux</span></div>
+      <div class="p" id="pRBX"></div><div class="note" id="nRBX"></div>
+      <div class="note" id="sRBX"></div>
+      <button class="btn" type="button" onclick="quick('RBX')">Pilih Paket Robux →</button>
+     </div>
+    </div>
    </div>
   </div>
  </div>
-</div>
 
-<div class="card" id="pesan">
- <div class="tabs">
-  <button class="tab on" id="tgt" type="button" onclick="setGame('gt')"><img data-t="gt" alt="">Growtopia</button>
-  <button class="tab" id="trb" type="button" onclick="setGame('rb')"><img data-t="rb" alt="">Roblox</button>
+ <div class="card" id="pesan">
+  <div class="tabs">
+   <button class="tab on" id="tgt" type="button" onclick="setGame('gt')"><img data-t="gt" alt="">Growtopia</button>
+   <button class="tab" id="trb" type="button" onclick="setGame('rb')"><img data-t="rb" alt="">Roblox</button>
+  </div>
+
+  <form id="form">
+   <div id="gtBox">
+    <div class="items">
+     <button type="button" class="it on" id="iBGL" onclick="setItem('BGL')"><b><img class="ic" data-k="BGL" alt="">BGL</b><span class="pr" id="iBGLp"></span></button>
+     <button type="button" class="it" id="iDL" onclick="setItem('DL')"><b><img class="ic" data-k="DL" alt="">DL</b><span class="pr" id="iDLp"></span></button>
+    </div>
+    <label for="qty">Jumlah</label>
+    <div class="qty">
+     <button type="button" onclick="chg(-1)" aria-label="Kurangi">−</button>
+     <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric" oninput="updateGT()" onblur="normQty('qty')">
+     <button type="button" onclick="chg(1)" aria-label="Tambah">+</button>
+    </div>
+   </div>
+
+   <div id="rbBox" class="hide">
+    <div class="items" id="rbItems"></div>
+    <label for="rqty">Jumlah paket</label>
+    <div class="qty">
+     <button type="button" onclick="chgR(-1)" aria-label="Kurangi">−</button>
+     <input id="rqty" type="number" min="1" step="1" value="1" inputmode="numeric" oninput="updateRB()" onblur="normQty('rqty')">
+     <button type="button" onclick="chgR(1)" aria-label="Tambah">+</button>
+    </div>
+   </div>
+
+   <label id="ulabel" for="user">GrowID</label>
+   <input id="user" placeholder="Masukkan GrowID" required autocomplete="off">
+
+   <div id="worldBox">
+    <label for="world">World</label>
+    <input id="world" placeholder="Masukkan nama world" autocomplete="off">
+   </div>
+
+   <div class="sum">
+    <div><span>Pesanan</span><b id="sum">-</b></div>
+    <div><span>Total</span><span class="t" id="total">Rp0</span></div>
+    <div><span>Pembayaran</span><b id="paySel">Belum dipilih</b></div>
+   </div>
+
+   <h2 style="margin-top:22px">Metode Pembayaran</h2>
+   <div class="pay" id="pay"></div>
+
+   <button class="btn" type="submit">Pesan via WhatsApp</button>
+   <p class="note">Jangan pernah memberikan password akun. Nomor tujuan pembayaran diberikan admin lewat WhatsApp.</p>
+   <p class="note" id="msg" role="status"></p>
+  </form>
  </div>
 
- <form id="form">
-  <div id="gtBox">
-   <div class="items">
-    <button type="button" class="it on" id="iBGL" onclick="setItem('BGL')"><b><img class="ic" data-k="BGL" alt="">BGL</b><span class="pr" id="iBGLp"></span></button>
-    <button type="button" class="it" id="iDL" onclick="setItem('DL')"><b><img class="ic" data-k="DL" alt="">DL</b><span class="pr" id="iDLp"></span></button>
-   </div>
-   <label for="qty">Jumlah</label>
-   <div class="qty">
-    <button type="button" onclick="chg(-1)" aria-label="Kurangi">−</button>
-    <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric" oninput="updateGT()" onblur="normQty('qty')">
-    <button type="button" onclick="chg(1)" aria-label="Tambah">+</button>
-   </div>
-  </div>
+ <div class="card" id="cara">
+  <h2>Cara Beli</h2>
+  <p class="note">1. Pilih produk lalu tambahkan ke keranjang, atau pilih Top Up.<br>2. Isi GrowID dan World (Growtopia) atau username (Roblox).<br>3. Pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
+ </div>
 
-  <div id="rbBox" class="hide">
-   <div class="items" id="rbItems"></div>
-   <label for="rqty">Jumlah paket</label>
-   <div class="qty">
-    <button type="button" onclick="chgR(-1)" aria-label="Kurangi">−</button>
-    <input id="rqty" type="number" min="1" step="1" value="1" inputmode="numeric" oninput="updateRB()" onblur="normQty('rqty')">
-    <button type="button" onclick="chgR(1)" aria-label="Tambah">+</button>
-   </div>
-  </div>
-
-  <label id="ulabel" for="user">GrowID</label>
-  <input id="user" placeholder="Masukkan GrowID" required autocomplete="off">
-
-  <div id="worldBox">
-   <label for="world">World</label>
-   <input id="world" placeholder="Masukkan nama world" autocomplete="off">
-  </div>
-
-  <div class="sum">
-   <div><span>Pesanan</span><b id="sum">-</b></div>
-   <div><span>Total</span><span class="t" id="total">Rp0</span></div>
-   <div><span>Pembayaran</span><b id="paySel">Belum dipilih</b></div>
-  </div>
-
-  <h2 class="bayar" id="bayar">Metode Pembayaran</h2>
-  <div class="pay" id="pay"></div>
-
-  <button class="btn" type="submit">Pesan via WhatsApp</button>
-  <p class="note">Jangan pernah memberikan password akun. Nomor tujuan pembayaran diberikan admin lewat WhatsApp.</p>
-  <p class="note" id="msg" role="status"></p>
- </form>
+ <p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
 </div>
 
-<div class="card" id="cara">
- <h2>Cara Beli</h2>
- <p class="note">1. Pilih game dan paket.<br>2. Isi GrowID dan World (Growtopia) atau username (Roblox).<br>3. Pilih metode pembayaran.<br>4. Tekan Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
-</div>
-
-<p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
-</div>
-
-<nav class="bot" id="botnav">
- <a href="#top"><b>🏠</b>Beranda</a>
- <a href="#pesan"><b>🛒</b>Pesan</a>
- <a id="waLink2" href="#" target="_blank"><b>💬</b>Admin</a>
-</nav>
+<!-- Tombol melayang -->
+<button class="fab fab-cart" type="button" aria-label="Keranjang" onclick="goKeranjang()">🛒<span class="badge hide" id="badgeFab">0</span></button>
+<a class="fab fab-wa" id="waFab" href="#" target="_blank" aria-label="Chat WhatsApp"></a>
 
 <script>
 /* ==================== KONFIGURASI ==================== */
 const WA="6285884020061";                        // nomor WhatsApp admin, format 62 tanpa +
-const DISCORD="https://discord.gg/Wd4m6RdJu2";   // link Discord, "" untuk menyembunyikan
-// Webhook log pesanan. JANGAN isi di sini (terlihat publik).
-// Pindahkan ke serverless function, lalu panggil endpoint-nya di sini.
-const LOG_ENDPOINT="";                           // contoh: "/api/log", kosongkan untuk mematikan
-const TESTI="";                                  // link testimoni, "" untuk menyembunyikan
+const DISCORD="https://discord.gg/Wd4m6RdJu2";   // dipakai hanya jika nanti ingin ditampilkan
+const LOG_ENDPOINT="";                           // endpoint log pesanan, kosongkan untuk mematikan
 const TOKO_BUKA=false;                           // true = buka, false = tutup
-const HARGA={BGL:125000,DL:1250};                // harga per BGL dan per DL
+const HARGA={BGL:125000,DL:1250};                // harga top up per BGL dan per DL
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
 const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
-// STOK manual: ubah angka ini setiap kali stok berubah. 0 = habis.
-// BGL dan DL = jumlah item. RBX = total Robux yang tersedia (bukan jumlah paket).
+// STOK top up: 0 = habis. RBX = total Robux yang tersedia.
 const STOK={BGL:50,DL:200,RBX:999};
+// PRODUK katalog. stok 0 = habis. img = nama file gambar di folder yang sama dengan halaman.
+const PRODUK=[
+ {id:"discord",nama:"DISCORD",harga:5000, stok:145,   terjual:4108,img:"produk-discord.png"},
+ {id:"youtube",nama:"YOUTUBE",harga:5000, stok:19998, terjual:32,  img:"produk-youtube.png"},
+ {id:"canva",  nama:"CANVA",  harga:1000, stok:73,    terjual:126, img:"produk-canva.png"},
+ {id:"netflix",nama:"NETFLIX",harga:25000,stok:0,     terjual:42,  img:"produk-netflix.png"}
+];
 /* ===================================================== */
 
 const FILE={BGL:"1331943409887481856.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
@@ -378,46 +321,26 @@ const WA_IMG="33774243261bd5d796a3b6087636cbd0.jpg";
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
 let game="gt",item="BGL",rb=null,payName="";
+const cart={}; // {id: qty}
 
-/* ---------- Tautan WhatsApp & Discord ---------- */
+/* ---------- Tautan WhatsApp ---------- */
 const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya");
-["waLink","waLink2","socWa","lkWa"].forEach(i=>$(i).href=wl);
-if(DISCORD){["socDc","lkDc"].forEach(i=>{$(i).href=DISCORD;$(i).classList.remove("hide");});}
-if(TESTI){$("lkTs").href=TESTI;$("lkTs").classList.remove("hide");}
-
-/* ---------- Logo WhatsApp (ganti emoji 💬) ---------- */
-function waLogo(size){
- const im=document.createElement("img");
- im.src=WA_IMG;im.alt="WhatsApp";
- im.style.cssText="width:"+size+"px;height:"+size+"px;object-fit:cover;border-radius:8px";
- im.onerror=()=>im.replaceWith(document.createTextNode("💬"));
- return im;
-}
+["waMenu","waFab"].forEach(i=>$(i).href=wl);
 (function(){
- const s=$("socWa");s.innerHTML="";s.appendChild(waLogo(30));
- const l=$("lkWa").querySelector(".i");l.innerHTML="";l.appendChild(waLogo(24));
- const b=$("waLink2").querySelector("b");b.innerHTML="";b.appendChild(waLogo(22));
+ const im=document.createElement("img");im.src=WA_IMG;im.alt="WhatsApp";
+ im.onerror=()=>{$("waFab").textContent="💬";im.remove();};
+ $("waFab").appendChild(im);
 })();
 
-/* ---------- Logo & avatar ---------- */
-$("av").onerror=()=>{const d=document.createElement("div");d.className="avatar fb";d.textContent="J";$("av").replaceWith(d);};
-(function(){
- const im=document.createElement("img");im.src="JSTORE_logo.jpg";im.alt="Logo JSTORE";
- im.onload=()=>{$("pa").textContent="";$("pa").appendChild(im);};
-})();
-addEventListener("scroll",()=>{$("botnav").classList.toggle("show",scrollY>innerHeight*0.5);});
+/* ---------- Logo ---------- */
+$("av").onerror=()=>{const d=document.createElement("div");d.className="fb";d.textContent="J";$("av").replaceWith(d);};
 
-/* ---------- Gambar ---------- */
+/* ---------- Gambar umum ---------- */
 function setImg(img,k){
  img.src=FILE[k];
- img.onerror=()=>{
-  const s=document.createElement("span");
-  s.textContent=FALLBACK[k];s.style.fontSize="28px";
-  img.replaceWith(s);
- };
+ img.onerror=()=>{const s=document.createElement("span");s.textContent=FALLBACK[k];s.style.fontSize="28px";img.replaceWith(s);};
 }
 document.querySelectorAll("img[data-k]").forEach(img=>setImg(img,img.dataset.k));
-
 const EXT=["webp","png","jpg","jpeg"];
 const cands=f=>f.indexOf(".")>-1?[f]:EXT.map(e=>f+"."+e);
 function loadImg(img,list,fail){
@@ -426,71 +349,141 @@ function loadImg(img,list,fail){
  img.src=list[0];
 }
 document.querySelectorAll("img[data-t]").forEach(im=>{
- const alt=im.dataset.t==="gt"?"Growtopia":"Roblox";
- im.alt=alt;
+ im.alt=im.dataset.t==="gt"?"Growtopia":"Roblox";
  loadImg(im,cands(im.dataset.t==="gt"?"c8iS_sHw_400x400":"1552107490001289349"),()=>im.remove());
 });
-const DCSVG='<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M5 6c2-1.2 4-1.6 5-1.7l.4.9a12 12 0 0 1 3.2 0l.4-.9c1 .1 3 .5 5 1.7 2 3 3 6.5 2.8 10.5-1.5 1.2-3 2-4.5 2.5l-1-1.6c.5-.2 1-.5 1.4-.8l-.3-.3a11 11 0 0 1-8.4 0l-.3.3c.4.3.9.6 1.4.8l-1 1.6c-1.5-.5-3-1.3-4.5-2.5C2 12.5 3 9 5 6zM9 10.8a1.7 1.9 0 1 0 0 3.8 1.7 1.9 0 1 0 0-3.8zM15 10.8a1.7 1.9 0 1 0 0 3.8 1.7 1.9 0 1 0 0-3.8z"/></svg>';
-document.querySelectorAll(".dcimg").forEach(im=>{
- loadImg(im,cands("1206626954611269692"),()=>{const w=document.createElement("span");w.innerHTML=DCSVG;im.replaceWith(w.firstChild);});
-});
 
-/* ---------- Stok ---------- */
+/* ---------- Menu header ---------- */
+function toggleMenu(){$("menuDd").classList.toggle("hide");}
+function goKeranjang(){$("keranjang").scrollIntoView({behavior:"smooth"});}
+
+/* ---------- Stok top up ---------- */
 function stokOf(k){const n=parseInt(STOK[k]);return Number.isFinite(n)&&n>0?n:0;}
 function renderStok(){
  [["sBGL","BGL"],["sDL","DL"],["sRBX","RBX"]].forEach(([id,k])=>{
   const n=stokOf(k);
-  const teks=k==="RBX"?" Robux":"";
-  $(id).textContent=n>0?"Stok: "+n+teks:"Stok habis";
+  $(id).textContent=n>0?"Stok: "+n+(k==="RBX"?" Robux":""):"Stok habis";
   $(id).style.color=n>0?"#8fbcff":"#ff8da3";
  });
  $("iBGLp").textContent=rp(HARGA.BGL)+(stokOf("BGL")>0?" · stok "+stokOf("BGL"):" · habis");
  $("iDLp").textContent=rp(HARGA.DL)+(stokOf("DL")>0?" · stok "+stokOf("DL"):" · habis");
 }
-
-/* ---------- Tampilan harga dari konfigurasi ---------- */
 $("pBGL").textContent=rp(HARGA.BGL);
 $("pDL").textContent=rp(HARGA.DL);
-(function(){
- const [q,p]=ROBUX[0];
- $("pRBX").textContent=rp(p);
- $("nRBX").textContent="per "+q+" Robux (mulai dari)";
-})();
+(function(){const [q,p]=ROBUX[0];$("pRBX").textContent=rp(p);$("nRBX").textContent="per "+q+" Robux (mulai dari)";})();
 renderStok();
 
-/* ---------- Metode pembayaran ---------- */
-PAY.forEach(([file,nama,warna],i)=>{
- const box=document.createElement("div");
- box.className="pm"+(i===0?" wide":"");
- const img=document.createElement("img");
- img.alt=nama;
- loadImg(img,cands(file),()=>{box.classList.add("fb");box.style.background=warna;box.textContent=nama;});
- box.appendChild(img);
- if(i>0){const l=document.createElement("span");l.textContent=nama;box.appendChild(l);}
- box.onclick=()=>{
-  document.querySelectorAll(".pm").forEach(x=>x.classList.remove("on"));
-  box.classList.add("on");payName=nama;$("paySel").textContent=nama;
- };
- $("pay").appendChild(box);
-});
+/* ---------- Katalog ---------- */
+function renderKatalog(){
+ const g=$("grid");
+ PRODUK.forEach(p=>{
+  const habis=p.stok<=0;
+  const card=document.createElement("div");card.className="prod";
 
-/* ---------- Paket Robux ---------- */
-ROBUX.forEach(([q,p])=>{
- const b=document.createElement("button");
- b.type="button";b.className="it";
- const t=document.createElement("b");
- const im=document.createElement("img");im.className="ic";im.alt="";setImg(im,"RBX");
- t.appendChild(im);t.appendChild(document.createTextNode(q+" Robux"));
- const s=document.createElement("span");s.className="pr";s.textContent=rp(p);
- b.appendChild(t);b.appendChild(s);
- b.onclick=()=>{
-  document.querySelectorAll("#rbItems .it").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");rb={q,p};updateRB();
- };
- $("rbItems").appendChild(b);
-});
+  const thumb=document.createElement("div");thumb.className="thumb";thumb.dataset.label=p.nama;
+  const img=document.createElement("img");img.alt=p.nama;
+  img.onerror=()=>{img.remove();thumb.classList.add("fb");};
+  img.src=p.img;
+  thumb.appendChild(img);
+  const badge=document.createElement("span");
+  badge.className="badge"+(habis?" bad":"");
+  badge.textContent=habis?"● Habis":"● Stok: "+p.stok;
+  thumb.appendChild(badge);
 
-/* ---------- Pengaturan tampilan ---------- */
+  const h=document.createElement("h3");h.textContent=p.nama;
+  const sold=document.createElement("div");sold.className="sold";sold.textContent="Terjual: "+p.terjual;
+  const dash=document.createElement("div");dash.className="dash";
+  const from=document.createElement("div");from.className="from";from.textContent="MULAI DARI";
+  const price=document.createElement("div");price.className="harga";price.textContent=rp(p.harga);
+
+  const row=document.createElement("div");row.className="row";
+  const pilih=document.createElement("button");pilih.type="button";pilih.className="pilih";pilih.textContent="🛒 Pilih";
+  pilih.disabled=habis;
+  pilih.onclick=()=>{addCart(p.id);goKeranjang();};
+  const plus=document.createElement("button");plus.type="button";plus.className="cartbtn";plus.textContent="🛒+";
+  plus.setAttribute("aria-label","Tambah ke keranjang");
+  plus.disabled=habis;
+  plus.onclick=()=>addCart(p.id);
+  row.appendChild(pilih);row.appendChild(plus);
+
+  card.append(thumb,h,sold,dash,from,price,row);
+  g.appendChild(card);
+ });
+}
+renderKatalog();
+
+/* ---------- Keranjang ---------- */
+function produkById(id){return PRODUK.find(p=>p.id===id);}
+function addCart(id){
+ const p=produkById(id);if(!p||p.stok<=0)return;
+ const now=cart[id]||0;
+ if(now>=p.stok){setMsgKatalog("Stok "+p.nama+" tinggal "+p.stok+".");return;}
+ cart[id]=now+1;
+ setMsgKatalog("");
+ renderCart();
+}
+function changeCart(id,d){
+ const p=produkById(id);if(!p)return;
+ const n=(cart[id]||0)+d;
+ if(n<=0)delete cart[id];
+ else cart[id]=Math.min(n,p.stok);
+ renderCart();
+}
+function removeCart(id){delete cart[id];renderCart();}
+function setMsgKatalog(t){$("msgKatalog").textContent=t;}
+function renderCart(){
+ const list=$("cartList");list.innerHTML="";
+ const ids=Object.keys(cart);
+ let totalQty=0,totalRp=0;
+ if(ids.length===0){
+  const k=document.createElement("div");k.className="kosong";k.textContent="Keranjang masih kosong. Pilih produk di katalog.";
+  list.appendChild(k);
+ }
+ ids.forEach(id=>{
+  const p=produkById(id);const q=cart[id];
+  totalQty+=q;totalRp+=q*p.harga;
+  const row=document.createElement("div");row.className="citem";
+  const cn=document.createElement("div");cn.className="cn";
+  cn.innerHTML="<b></b><small></small>";
+  cn.querySelector("b").textContent=p.nama;
+  cn.querySelector("small").textContent=rp(p.harga)+" · subtotal "+rp(p.harga*q);
+  const minus=document.createElement("button");minus.type="button";minus.className="qbtn";minus.textContent="−";
+  minus.onclick=()=>changeCart(id,-1);
+  const qv=document.createElement("span");qv.className="qv";qv.textContent=q;
+  const plus=document.createElement("button");plus.type="button";plus.className="qbtn";plus.textContent="+";
+  plus.onclick=()=>changeCart(id,1);
+  const del=document.createElement("button");del.type="button";del.className="del";del.textContent="✕";
+  del.setAttribute("aria-label","Hapus");
+  del.onclick=()=>removeCart(id);
+  row.append(cn,minus,qv,plus,del);
+  list.appendChild(row);
+ });
+ $("cartQty").textContent=totalQty;
+ $("cartTotal").textContent=rp(totalRp);
+ [["badgeTop"],["badgeFab"]].forEach(([id])=>{
+  const b=$(id);b.textContent=totalQty;b.classList.toggle("hide",totalQty===0);
+ });
+}
+renderCart();
+
+function checkoutKatalog(){
+ const ids=Object.keys(cart);
+ if(!TOKO_BUKA){setMsgKatalog("Toko sedang tutup. Pesan lagi saat buka (09.00 – 24.00 WIB).");return;}
+ if(ids.length===0){setMsgKatalog("Keranjang masih kosong.");return;}
+ let total=0,qty=0,baris=[];
+ ids.forEach(id=>{
+  const p=produkById(id);const q=cart[id];
+  total+=q*p.harga;qty+=q;
+  baris.push("- "+p.nama+" x"+q+" = "+rp(p.harga*q));
+ });
+ const t="Halo JSTORE, saya mau pesan:\n"+baris.join("\n")+"\nTotal: "+rp(total);
+ const w=window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
+ if(!w){setMsgKatalog("Popup diblokir browser. Izinkan popup lalu coba lagi.");return;}
+ sendLog({user:"Katalog",world:"",produk:baris.join(", "),jumlah:qty,paket:"-",bayar:"-",harga:rp(total)});
+ setMsgKatalog("Mengarahkan ke WhatsApp...");
+}
+
+/* ---------- Pengaturan top up ---------- */
 function setGame(g){
  game=g;
  $("tgt").classList.toggle("on",g==="gt");
@@ -511,28 +504,19 @@ function setItem(i){
  updateGT();
 }
 
-/* ---------- Jumlah (minimum 1, bilangan bulat, dibatasi stok) ---------- */
+/* ---------- Jumlah top up ---------- */
 function clampQty(v,max){
  if(max<=0)return 0;
  const n=Math.floor(Number(v));
  return Math.min(Number.isFinite(n)&&n>=1?n:1,max);
 }
-// Paket Robux yang bisa dipesan = stok Robux dibagi harga per paket
 function rbMax(){return rb?Math.floor(stokOf("RBX")/rb.q):0;}
-
 function normQty(id){
  if(id==="qty"){$("qty").value=clampQty($("qty").value,stokOf(item));updateGT();}
  else{$("rqty").value=clampQty($("rqty").value,rbMax());updateRB();}
 }
-function chg(d){
- $("qty").value=clampQty((parseInt($("qty").value)||1)+d,stokOf(item));
- updateGT();
-}
-function chgR(d){
- $("rqty").value=clampQty((parseInt($("rqty").value)||1)+d,rbMax());
- updateRB();
-}
-
+function chg(d){$("qty").value=clampQty((parseInt($("qty").value)||1)+d,stokOf(item));updateGT();}
+function chgR(d){$("rqty").value=clampQty((parseInt($("rqty").value)||1)+d,rbMax());updateRB();}
 function updateGT(){
  const max=stokOf(item);
  if(max===0){$("sum").textContent="Stok habis";$("total").textContent="Rp0";return;}
@@ -548,33 +532,55 @@ function updateRB(){
  $("sum").textContent=(rb.q*n)+" Robux"+(n>1?" ("+n+"×"+rb.q+")":"");
  $("total").textContent=rp(rb.p*n);
 }
+const rbList=$("rbItems")||null;
+ROBUX.forEach(([q,p])=>{
+ const b=document.createElement("button");
+ b.type="button";b.className="it";
+ const t=document.createElement("b");
+ const im=document.createElement("img");im.className="ic";im.alt="";setImg(im,"RBX");
+ t.appendChild(im);t.appendChild(document.createTextNode(q+" Robux"));
+ const s=document.createElement("span");s.className="pr";s.textContent=rp(p);
+ b.appendChild(t);b.appendChild(s);
+ b.onclick=()=>{
+  document.querySelectorAll("#rbItems .it").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");rb={q,p};updateRB();
+ };
+ $("rbItems").appendChild(b);
+});
 function quick(i){
  if(i==="RBX"){setGame("rb");}
  else{setGame("gt");setItem(i);}
  $("pesan").scrollIntoView({behavior:"smooth"});
 }
 
-/* ---------- Log pesanan (lewat endpoint server, bukan webhook langsung) ---------- */
+/* ---------- Metode pembayaran ---------- */
+PAY.forEach(([file,nama,warna],i)=>{
+ const box=document.createElement("div");
+ box.className="pm"+(i===0?" wide":"");
+ const img=document.createElement("img");img.alt=nama;
+ loadImg(img,cands(file),()=>{box.classList.add("fb");box.style.background=warna;box.textContent=nama;});
+ box.appendChild(img);
+ if(i>0){const l=document.createElement("span");l.textContent=nama;box.appendChild(l);}
+ box.onclick=()=>{
+  document.querySelectorAll(".pm").forEach(x=>x.classList.remove("on"));
+  box.classList.add("on");payName=nama;$("paySel").textContent=nama;
+ };
+ $("pay").appendChild(box);
+});
+
+/* ---------- Log pesanan ---------- */
 function sendLog(d){
  if(!LOG_ENDPOINT)return;
- fetch(LOG_ENDPOINT,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  keepalive:true,
-  body:JSON.stringify({
-   ...d,
-   tanggal:new Date().toISOString()
-  })
- }).catch(()=>{});
+ fetch(LOG_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+  body:JSON.stringify({...d,tanggal:new Date().toISOString()})}).catch(()=>{});
 }
 
-/* ---------- Kirim pesanan ---------- */
+/* ---------- Kirim pesanan top up ---------- */
 $("form").onsubmit=e=>{
  e.preventDefault();
  if(!TOKO_BUKA){$("msg").textContent="Toko sedang tutup. Pesan lagi saat buka (09.00 – 24.00 WIB) atau chat admin lewat WhatsApp.";return;}
  const user=$("user").value.trim();
  const world=$("world").value.trim();
-
  if(game==="gt"){
   if(stokOf(item)===0){$("msg").textContent="Stok "+NAMA[item]+" sedang habis.";return;}
  }else{
