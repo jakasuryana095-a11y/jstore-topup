@@ -127,11 +127,13 @@ nav.bot a b{display:block;font-size:20px}
    <div class="pc">
     <div class="hd"><img class="ic" data-k="BGL" alt="BGL"><span>Blue Gem Lock</span></div>
     <div class="p" id="pBGL"></div><div class="note">per BGL</div>
+    <div class="note" id="sBGL"></div>
     <button class="btn" type="button" onclick="quick('BGL')">Beli BGL →</button>
    </div>
    <div class="pc">
     <div class="hd"><img class="ic" data-k="DL" alt="DL"><span>Diamond Lock</span></div>
     <div class="p" id="pDL"></div><div class="note">per DL</div>
+    <div class="note" id="sDL"></div>
     <button class="btn" type="button" onclick="quick('DL')">Beli DL →</button>
    </div>
   </div>
@@ -143,6 +145,7 @@ nav.bot a b{display:block;font-size:20px}
    <div class="pc wide">
     <div class="hd"><img class="ic" data-k="RBX" alt="Robux"><span>Robux</span></div>
     <div class="p" id="pRBX"></div><div class="note" id="nRBX"></div>
+    <div class="note" id="sRBX"></div>
     <button class="btn" type="button" onclick="quick('RBX')">Pilih Paket Robux →</button>
    </div>
   </div>
@@ -228,6 +231,9 @@ const TOKO_BUKA=false;                           // true = buka, false = tutup
 const HARGA={BGL:125000,DL:1250};                // harga per BGL dan per DL
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
 const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
+// STOK manual: ubah angka ini setiap kali stok berubah. 0 = habis.
+// BGL dan DL = jumlah item. RBX = total Robux yang tersedia (bukan jumlah paket).
+const STOK={BGL:5,DL:500,RBX:10000};
 /* ===================================================== */
 
 const FILE={BGL:"1331943409887481856.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
@@ -285,16 +291,28 @@ document.querySelectorAll(".dcimg").forEach(im=>{
  loadImg(im,cands("1206626954611269692"),()=>{const w=document.createElement("span");w.innerHTML=DCSVG;im.replaceWith(w.firstChild);});
 });
 
+/* ---------- Stok ---------- */
+function stokOf(k){const n=parseInt(STOK[k]);return Number.isFinite(n)&&n>0?n:0;}
+function renderStok(){
+ [["sBGL","BGL"],["sDL","DL"],["sRBX","RBX"]].forEach(([id,k])=>{
+  const n=stokOf(k);
+  const teks=k==="RBX"?" Robux":"";
+  $(id).textContent=n>0?"Stok: "+n+teks:"Stok habis";
+  $(id).style.color=n>0?"#8fbcff":"#ff8da3";
+ });
+ $("iBGLp").textContent=rp(HARGA.BGL)+(stokOf("BGL")>0?" · stok "+stokOf("BGL"):" · habis");
+ $("iDLp").textContent=rp(HARGA.DL)+(stokOf("DL")>0?" · stok "+stokOf("DL"):" · habis");
+}
+
 /* ---------- Tampilan harga dari konfigurasi ---------- */
 $("pBGL").textContent=rp(HARGA.BGL);
 $("pDL").textContent=rp(HARGA.DL);
-$("iBGLp").textContent=rp(HARGA.BGL);
-$("iDLp").textContent=rp(HARGA.DL);
 (function(){
  const [q,p]=ROBUX[0];
  $("pRBX").textContent=rp(p);
  $("nRBX").textContent="per "+q+" Robux (mulai dari)";
 })();
+renderStok();
 
 /* ---------- Metode pembayaran ---------- */
 PAY.forEach(([file,nama,warna],i)=>{
@@ -349,23 +367,40 @@ function setItem(i){
  updateGT();
 }
 
-/* ---------- Jumlah (dibatasi minimum 1 dan bilangan bulat) ---------- */
-function cleanQty(v){
+/* ---------- Jumlah (minimum 1, bilangan bulat, dibatasi stok) ---------- */
+function clampQty(v,max){
+ if(max<=0)return 0;
  const n=Math.floor(Number(v));
- return Number.isFinite(n)&&n>=1?n:1;
+ return Math.min(Number.isFinite(n)&&n>=1?n:1,max);
 }
-function normQty(id){$(id).value=cleanQty($(id).value);updateGT();updateRB();}
-function chg(d){$("qty").value=cleanQty((parseInt($("qty").value)||1)+d);updateGT();}
-function chgR(d){$("rqty").value=cleanQty((parseInt($("rqty").value)||1)+d);updateRB();}
+// Paket Robux yang bisa dipesan = stok Robux dibagi harga per paket
+function rbMax(){return rb?Math.floor(stokOf("RBX")/rb.q):0;}
+
+function normQty(id){
+ if(id==="qty"){$("qty").value=clampQty($("qty").value,stokOf(item));updateGT();}
+ else{$("rqty").value=clampQty($("rqty").value,rbMax());updateRB();}
+}
+function chg(d){
+ $("qty").value=clampQty((parseInt($("qty").value)||1)+d,stokOf(item));
+ updateGT();
+}
+function chgR(d){
+ $("rqty").value=clampQty((parseInt($("rqty").value)||1)+d,rbMax());
+ updateRB();
+}
 
 function updateGT(){
- const q=cleanQty($("qty").value);
+ const max=stokOf(item);
+ if(max===0){$("sum").textContent="Stok habis";$("total").textContent="Rp0";return;}
+ const q=clampQty($("qty").value,max);
  $("sum").textContent=q+" "+item;
  $("total").textContent=rp(q*HARGA[item]);
 }
 function updateRB(){
  if(!rb){$("sum").textContent="-";$("total").textContent="Rp0";return;}
- const n=cleanQty($("rqty").value);
+ const max=rbMax();
+ if(max===0){$("sum").textContent="Stok habis";$("total").textContent="Rp0";return;}
+ const n=clampQty($("rqty").value,max);
  $("sum").textContent=(rb.q*n)+" Robux"+(n>1?" ("+n+"×"+rb.q+")":"");
  $("total").textContent=rp(rb.p*n);
 }
@@ -395,16 +430,21 @@ $("form").onsubmit=e=>{
  if(!TOKO_BUKA){$("msg").textContent="Toko sedang tutup. Pesan lagi saat buka (09.00 – 24.00 WIB) atau chat admin lewat WhatsApp.";return;}
  const user=$("user").value.trim();
  const world=$("world").value.trim();
- const hasItem=game==="gt"?cleanQty($("qty").value)>0:(!!rb);
- if(!hasItem){$("msg").textContent="Pilih paket dulu.";return;}
+
+ if(game==="gt"){
+  if(stokOf(item)===0){$("msg").textContent="Stok "+NAMA[item]+" sedang habis.";return;}
+ }else{
+  if(!rb){$("msg").textContent="Pilih paket dulu.";return;}
+  if(rbMax()===0){$("msg").textContent="Stok Robux sedang habis.";return;}
+ }
  if(!user){$("msg").textContent="Isi data akun dulu.";return;}
  if(game==="gt"&&!world){$("msg").textContent="Isi nama World dulu.";return;}
  if(!payName){$("msg").textContent="Pilih metode pembayaran dulu.";return;}
 
  const nama=game==="gt"?"Growtopia":"Roblox";
  const lbl=game==="gt"?"GrowID":"Username";
- const jumlahGT=cleanQty($("qty").value);
- const jumlahRB=cleanQty($("rqty").value);
+ const jumlahGT=clampQty($("qty").value,stokOf(item));
+ const jumlahRB=game==="rb"?clampQty($("rqty").value,rbMax()):0;
  const sumTxt=$("sum").textContent;
  const totalTxt=$("total").textContent;
 
