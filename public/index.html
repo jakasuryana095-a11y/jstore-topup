@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSTORE - Top Up Roblox</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#090711;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:22px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#100c1d;
+ border-bottom:1px solid #33234e;
+}
+
+.logo{
+ font-size:26px;
+ font-weight:bold;
+ color:#bd75ff;
+}
+.logo span{color:white}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-left:15px;
+}
+
+.hero{
+ text-align:center;
+ padding:65px 20px 40px;
+}
+
+.hero h1{font-size:38px;margin:0}
+.hero h1 span{color:#bd75ff}
+.hero p{color:#aaa}
+
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:20px;
+}
+
+.section-title{
+ font-size:23px;
+ margin:25px 0;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+
+.product{
+ background:#171225;
+ border:1px solid #39264f;
+ padding:20px;
+ border-radius:14px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.product:hover,.product.active{
+ border:2px solid #b56aff;
+ background:#261638;
+}
+
+.product h3{
+ margin:0 0 10px;
+ display:flex;
+ align-items:center;
+ gap:9px;
+}
+
+.robux-icon{
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#ffe8a0,#c18a30);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 12px #bd812455;
+ flex-shrink:0;
+}
+
+.robux-icon svg{
+ width:23px;
+ height:23px;
+ fill:#241500;
+}
+
+.price{
+ color:#c58aff;
+ font-weight:bold;
+ font-size:19px;
+}
+
+form{
+ background:#171225;
+ padding:22px;
+ border-radius:15px;
+ margin-top:30px;
+ border:1px solid #39264f;
+}
+
+label{
+ display:block;
+ margin:15px 0 8px;
+}
+
+input{
+ width:100%;
+ padding:14px;
+ border-radius:9px;
+ border:1px solid #55436a;
+ background:#0e0a17;
+ color:white;
+ font-size:15px;
+}
+
+button{
+ width:100%;
+ padding:15px;
+ margin-top:20px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(90deg,#8b36d9,#bd70ff);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.notice{
+ color:#aaa;
+ font-size:13px;
+ line-height:1.6;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#888;
+ margin-top:40px;
+ border-top:1px solid #30243c;
+}
+
+@media(min-width:650px){
+ .products{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">J<span>STORE</span></div>
+ <nav>
+  <a href="#produk">Produk</a>
+  <a href="#pesan">Pesan</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>WELCOME TO <span>JSTORE</span></h1>
+ <p>Tempat Top Up Roblox terpercaya</p>
+ <p>Harga hemat • Proses mudah • Pelayanan cepat</p>
+</section>
+
+<main class="container">
+
+<h2 class="section-title" id="produk">
+ Pilih Paket Robux
+</h2>
+
+<div class="products" id="products"></div>
+
+<form id="pesan">
+
+ <h2>Detail Pesanan</h2>
+
+ <label>Username Roblox</label>
+ <input id="username"
+ placeholder="Masukkan username Roblox"
+ required>
+
+ <label>Paket pilihan</label>
+ <input id="selected"
+ placeholder="Pilih paket di atas"
+ readonly required>
+
+ <label>Harga</label>
+ <input id="price"
+ placeholder="Harga paket"
+ readonly>
+
+ <button type="submit">Lanjut Checkout</button>
+
+ <p class="notice">
+ Jangan pernah memberikan password akun Roblox.
+ Pembayaran dan pengiriman akan diaktifkan setelah
+ integrasi server selesai.
+ </p>
+
+ <p id="message" class="notice"></p>
+
+</form>
+</main>
+
+<footer>
+ <h3>JSTORE</h3>
+ Roblox & Growtopia Top Up Store
+ <p>© 2026 JSTORE. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const packages = [
+ [100,16000],
+ [200,32000],
+ [300,48000],
+ [400,64000],
+ [500,80000],
+ [600,96000],
+ [700,112000],
+ [800,128000],
+ [900,144000],
+ [1000,160000]
+];
+
+let chosen = null;
+
+const format = n =>
+ "Rp" + n.toLocaleString("id-ID");
+
+const products = document.getElementById("products");
+
+packages.forEach(([robux,price])=>{
+
+ const card=document.createElement("div");
+ card.className="product";
+
+ card.innerHTML=`
+  <h3>
+   <span class="robux-icon">
+    <svg viewBox="0 0 40 40">
+     <path fill-rule="evenodd"
+      d="M20 3 L35 12 L35 28 L20 37 L5 28 L5 12 Z
+      M20 12 L27 16.5 L27 23.5 L20 28 L13 23.5 L13 16.5 Z"/>
+    </svg>
+   </span>
+   ${robux} Robux
+  </h3>
+  <div class="price">${format(price)}</div>
+ `;
+
+ card.onclick=()=>{
+
+  document.querySelectorAll(".product")
+   .forEach(p=>p.classList.remove("active"));
+
+  card.classList.add("active");
+
+  chosen={robux,price};
+
+  document.getElementById("selected").value=
+   robux+" Robux";
+
+  document.getElementById("price").value=
+   format(price);
+ };
+
+ products.appendChild(card);
+
+});
+
+document.getElementById("pesan").onsubmit=e=>{
+
+ e.preventDefault();
+
+ if(!chosen)return;
+
+ document.getElementById("message").textContent=
+ "Pilihan tersimpan. Sistem checkout menunggu integrasi server.";
+
+};
+
+</script>
+
+</body>
+</html>
