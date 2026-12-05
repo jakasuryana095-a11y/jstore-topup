@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JSTORE - Katalog Gig, Growtopia & Roblox</title>
+<title>JSTORE - GIF IN GAME, Growtopia & Roblox</title>
 <style>
 :root{
  --bg-2:#071238;--bg-3:#040a24;--card:#0f2668;--card-2:#13307a;
@@ -18,15 +18,15 @@ body{margin:0;color:#fff;font-family:"Segoe UI",system-ui,-apple-system,Arial,sa
 button{font-family:inherit}
 .hide{display:none!important}
 
-/* ---------- Header ---------- */
-header.top{position:sticky;top:0;z-index:40;background:#0b1a4ae6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+/* ---------- Header (full biru) ---------- */
+header.top{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#2b6fff,#1a4fd6);border-bottom:1px solid #4d8dff;box-shadow:0 6px 20px #0a1a4a88}
 .top .in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
-.brand img,.brand .fb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0}
-.brand .fb{display:flex;align-items:center;justify-content:center;background:var(--card-2);font-weight:800;color:var(--blue)}
-.brand b{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand b span{color:var(--accent)}
-.iconbtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;cursor:pointer;position:relative;flex-shrink:0}
+.brand img,.brand .fb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;border:2px solid #ffffff55}
+.brand .fb{display:flex;align-items:center;justify-content:center;background:#0b1a4a;font-weight:800;color:#fff}
+.brand b{font-size:20px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:1px}
+.brand b span{color:#cfe2ff}
+.iconbtn{width:46px;height:46px;border-radius:14px;border:1px solid #ffffff55;background:#ffffff1f;color:#fff;font-size:20px;cursor:pointer;position:relative;flex-shrink:0}
 .iconbtn .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ff4d6d;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .menu-dd{position:absolute;right:16px;top:70px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 14px 34px #00000070}
 .menu-dd a{color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
@@ -52,7 +52,7 @@ h1.sm span{color:var(--accent)}
 h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .note{font-size:12.5px;color:var(--muted);line-height:1.55}
 
-/* ---------- Katalog Gig (geser ke samping, ringkas) ---------- */
+/* ---------- Katalog GIF IN GAME (geser ke samping) ---------- */
 .grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
 .grid::-webkit-scrollbar{height:6px}
 .grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
@@ -101,7 +101,7 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .ctotal b{font-size:22px;color:var(--accent)}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;cursor:pointer;margin-top:12px;box-shadow:0 8px 20px #2b6fff40}
 
-/* ---------- Top up ---------- */
+/* ---------- Top up Robux ---------- */
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
 .pc{background:linear-gradient(180deg,#1b3fa0,#16379a);border:1px solid #3b63d6;border-radius:16px;padding:16px}
 .pc.wide{grid-column:1/-1}
@@ -164,8 +164,8 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
   <button class="iconbtn" type="button" aria-label="Menu" onclick="toggleMenu()">☰</button>
  </div>
  <div class="menu-dd hide" id="menuDd">
-  <a href="#katalog" onclick="toggleMenu()">🎮 Katalog Gig</a>
-  <a href="#harga" onclick="toggleMenu()">💎 Top Up Growtopia & Roblox</a>
+  <a href="#katalog" onclick="toggleMenu()">🎮 GIF IN GAME 〔GIG〕</a>
+  <a href="#robux" onclick="toggleMenu()">💎 Top Up Robux</a>
   <a href="#keranjang" onclick="toggleMenu()">🛒 Keranjang</a>
   <a href="#cara" onclick="toggleMenu()">📋 Cara Beli</a>
   <a id="waMenu" href="#" target="_blank">💬 Chat WhatsApp</a>
@@ -180,44 +180,9 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
 <div class="wrap">
 
- <!-- ===== TOP UP GROWTOPIA ===== -->
- <div class="sec-title">💎 Top Up Growtopia</div>
- <div class="card" id="harga">
-  <h1 class="sm">Lengkapi Growtopia-mu <span>di sini.</span></h1>
-  <div class="prices">
-   <div class="pc">
-    <div class="hd"><img class="ic" data-k="BGL" alt="BGL"><span>Blue Gem Lock</span></div>
-    <div class="p" id="pBGL"></div><div class="note">per BGL</div>
-    <div class="note" id="sBGL"></div>
-    <button class="btn" type="button" onclick="quick('BGL')">Beli BGL →</button>
-   </div>
-   <div class="pc">
-    <div class="hd"><img class="ic" data-k="DL" alt="DL"><span>Diamond Lock</span></div>
-    <div class="p" id="pDL"></div><div class="note">per DL</div>
-    <div class="note" id="sDL"></div>
-    <button class="btn" type="button" onclick="quick('DL')">Beli DL →</button>
-   </div>
-  </div>
- </div>
-
- <!-- ===== KATALOG GIG ===== -->
- <div id="katalog">
-  <div class="sec-title">🎮 Katalog Gig <small>Geser ke samping untuk lihat semua</small></div>
- </div>
- <div class="grid" id="grid"></div>
-
- <!-- ===== KERANJANG ===== -->
- <div class="card" id="keranjang" style="margin-top:6px">
-  <h2>🛒 Keranjang</h2>
-  <div id="cartList"></div>
-  <div class="ctotal"><span>Total (<span id="cartQty">0</span> item)</span><b id="cartTotal">Rp0</b></div>
-  <button class="btn" type="button" onclick="checkoutKatalog()">Checkout via WhatsApp</button>
-  <p class="note" id="msgKatalog" role="status" style="margin-top:10px"></p>
- </div>
-
- <!-- ===== TOP UP ROBLOX ===== -->
- <div class="sec-title">💎 Top Up Roblox</div>
- <div class="card" id="hargaRBcard">
+ <!-- ===== TOP UP ROBUX (paling atas) ===== -->
+ <div class="sec-title" id="robux">💎 Top Up Robux</div>
+ <div class="card">
   <h1 class="sm">Top Up <span>Robux.</span></h1>
   <div class="prices">
    <div class="pc wide rbshow">
@@ -230,6 +195,21 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
     </div>
    </div>
   </div>
+ </div>
+
+ <!-- ===== GIF IN GAME 〔GIG〕 ===== -->
+ <div id="katalog">
+  <div class="sec-title">🎮 GIF IN GAME 〔GIG〕 <small>Geser ke samping untuk lihat semua</small></div>
+ </div>
+ <div class="grid" id="grid"></div>
+
+ <!-- ===== KERANJANG ===== -->
+ <div class="card" id="keranjang" style="margin-top:6px">
+  <h2>🛒 Keranjang</h2>
+  <div id="cartList"></div>
+  <div class="ctotal"><span>Total (<span id="cartQty">0</span> item)</span><b id="cartTotal">Rp0</b></div>
+  <button class="btn" type="button" onclick="checkoutKatalog()">Checkout via WhatsApp</button>
+  <p class="note" id="msgKatalog" role="status" style="margin-top:10px"></p>
  </div>
 
  <!-- ===== PESAN ===== -->
@@ -288,7 +268,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
 
  <div class="card" id="cara">
   <h2>Cara Beli</h2>
-  <p class="note">1. Pilih gig lalu pilih varian yang diinginkan, atau pilih Top Up.<br>2. Tambahkan ke keranjang, lalu isi data akun.<br>3. Pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
+  <p class="note">1. Pilih gig lalu pilih varian yang diinginkan, atau pilih Top Up Robux.<br>2. Tambahkan ke keranjang, lalu isi data akun.<br>3. Pilih metode pembayaran.<br>4. Tekan Checkout atau Pesan via WhatsApp.<br>5. Bayar sesuai arahan admin, lalu pesanan diproses.</p>
  </div>
 
  <p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
@@ -316,19 +296,19 @@ const HARGA={BGL:125000,DL:1250};                // harga top up per BGL dan per
 const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
 const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
 // STOK top up: 0 = habis. RBX = total Robux yang tersedia.
-const STOK={BGL:50,DL:200,RBX:999};
+const STOK={BGL:5,DL:500,RBX:10000};
 
 // Membuat daftar varian otomatis: buat(jumlah, awalan, harga)
 function buat(n,awalan,harga){
  return Array.from({length:n},(_,i)=>({nama:awalan+" "+(i+1),harga}));
 }
 
-// Gig yang sudah punya harga & stok
+// Gig yang sudah punya harga (stok 0 = habis dulu)
 const PRODUK_UTAMA=[
- {id:"fishit",     nama:"Fish It",              stok:145,   terjual:4108, img:"produk-fishit.png",     varian:buat(25,"Fish It",5000)},
- {id:"dragdriver", nama:"Drag Driver Simulator",stok:19998, terjual:32,   img:"produk-dragdriver.png", varian:buat(18,"Drag Driver",5000)},
- {id:"evade",      nama:"Evade",                stok:73,    terjual:126,  img:"produk-evade.png",      varian:buat(23,"Evade",1000)},
- {id:"bloxfruit",  nama:"Blox Fruit",           stok:999,   terjual:42,   img:"produk-bloxfruit.png",  varian:buat(53,"Blox Fruit",25000)}
+ {id:"fishit",     nama:"Fish It",        stok:0, terjual:4108, img:"produk-fishit.png",     varian:buat(25,"Fish It",5000)},
+ {id:"dragdriver", nama:"Drag Simulator", stok:0, terjual:32,   img:"produk-dragdriver.png", varian:buat(18,"Drag Simulator",5000)},
+ {id:"evade",      nama:"Evade",          stok:0, terjual:126,  img:"produk-evade.png",      varian:buat(23,"Evade",1000)},
+ {id:"bloxfruit",  nama:"Blox Fruit",     stok:0, terjual:42,   img:"produk-bloxfruit.png",  varian:buat(53,"Blox Fruit",25000)}
 ];
 
 // Gig baru: [nama, jumlah pilihan, kode file gambar]
@@ -423,16 +403,12 @@ function goKeranjang(){$("keranjang").scrollIntoView({behavior:"smooth"});}
 /* ---------- Stok top up ---------- */
 function stokOf(k){const n=parseInt(STOK[k]);return Number.isFinite(n)&&n>0?n:0;}
 function renderStok(){
- [["sBGL","BGL"],["sDL","DL"],["sRBX","RBX"]].forEach(([id,k])=>{
-  const n=stokOf(k);
-  $(id).textContent=n>0?"Stok: "+n+(k==="RBX"?" Robux":""):"Stok habis";
-  $(id).style.color=n>0?"#8fbcff":"#ff8da3";
- });
+ const n=stokOf("RBX");
+ $("sRBX").textContent=n>0?"Stok: "+n+" Robux":"Stok habis";
+ $("sRBX").style.color=n>0?"#8fbcff":"#ff8da3";
  $("iBGLp").textContent=rp(HARGA.BGL)+(stokOf("BGL")>0?" · stok "+stokOf("BGL"):" · habis");
  $("iDLp").textContent=rp(HARGA.DL)+(stokOf("DL")>0?" · stok "+stokOf("DL"):" · habis");
 }
-$("pBGL").textContent=rp(HARGA.BGL);
-$("pDL").textContent=rp(HARGA.DL);
 (function(){const [q,p]=ROBUX[0];$("pRBX").textContent=rp(p);$("nRBX").textContent="per "+q+" Robux (mulai dari)";})();
 renderStok();
 
@@ -579,7 +555,7 @@ function checkoutKatalog(){
  setMsgKatalog("Mengarahkan ke WhatsApp...");
 }
 
-/* ---------- Pengaturan top up (form pesanan) ---------- */
+/* ---------- Pengaturan form pesanan ---------- */
 function setGame(g){
  game=g;
  $("tgt").classList.toggle("on",g==="gt");
@@ -598,7 +574,7 @@ function setItem(i){
  updateGT();
 }
 
-/* ---------- Jumlah top up ---------- */
+/* ---------- Jumlah ---------- */
 function clampQty(v,max){
  if(max<=0)return 0;
  const n=Math.floor(Number(v));
@@ -668,7 +644,7 @@ function sendLog(d){
   body:JSON.stringify({...d,tanggal:new Date().toISOString()})}).catch(()=>{});
 }
 
-/* ---------- Kirim pesanan top up ---------- */
+/* ---------- Kirim pesanan ---------- */
 $("form").onsubmit=e=>{
  e.preventDefault();
  if(!TOKO_BUKA){$("msg").textContent="Toko sedang tutup. Pesan lagi saat buka (09.00 – 24.00 WIB) atau chat admin lewat WhatsApp.";return;}
