@@ -55,7 +55,9 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 /* ---------- Kategori Pilihan ---------- */
 .kat-title{font-size:18px;font-weight:800;margin:8px 4px 2px}
 .kat-sub{font-size:12px;color:var(--muted);margin:0 4px 12px}
-.kat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ic-s{width:22px;height:22px;border-radius:6px;object-fit:contain;vertical-align:middle}
+.kat .ki img{width:34px;height:34px;border-radius:8px;object-fit:contain}
 .kat{position:relative;background:linear-gradient(180deg,#14307c,#0c1f55);border:1px solid var(--line);border-radius:16px;padding:14px 12px 12px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff;text-align:left;transition:transform .15s,border-color .15s;overflow:hidden}
 .kat:hover{transform:translateY(-2px);border-color:var(--blue)}
 .kat:disabled{opacity:.6;cursor:not-allowed;transform:none;border-color:var(--line)}
@@ -184,7 +186,8 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
  <div class="menu-dd hide" id="menuDd">
   <a href="#kategori" onclick="toggleMenu()">🧭 Kategori</a>
   <a href="#katalog" onclick="toggleMenu()">🎮 GIF IN GAME 〔GIG〕</a>
-  <a href="#robux" onclick="$('cari').value='roblox';cari();toggleMenu()">💎 Top Up Robux</a>
+  <a href="#robux" onclick="$('cari').value='roblox';cari();toggleMenu()"><img class="ic-s" src="1456178248122896405.webp" alt="" onerror="this.replaceWith('🪙')"> Top Up Robux</a>
+  <a href="#pesan" onclick="$('cari').value='growtopia';cari();toggleMenu()">🔒 Top Up Growtopia</a>
   <a href="#keranjang" onclick="toggleMenu();goKeranjang()">🛒 Keranjang</a>
   <a href="#cara" onclick="toggleMenu()">📋 Cara Beli</a>
   <a id="waMenu" href="#" target="_blank">💬 Chat WhatsApp</a>
@@ -210,7 +213,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b6fff33}
  </div>
 
  <!-- ===== TOP UP ROBUX (muncul saat dicari) ===== -->
- <div class="sec-title hide" id="robux" style="margin-top:26px">💎 Top Up Robux</div>
+ <div class="sec-title hide" id="robux" style="margin-top:26px"><img class="ic-s" src="1456178248122896405.webp" alt="" onerror="this.replaceWith('🪙')"> Top Up Robux</div>
  <div class="card hide" id="robuxCard">
   <h1 class="sm">Top Up <span>Robux.</span></h1>
   <div class="prices">
@@ -332,10 +335,12 @@ const STOK={BGL:5,DL:500,RBX:10000};
 const HOT_LIST=["Blox Fruit","CDID","Drag Simulator","Fish It","Evade"];
 const TREND_LIST=["Drag Simulator"];
 
-// KATEGORI PILIHAN. aksi: "robux" | "katalog" | "soon"
+// KATEGORI PILIHAN. aksi: "gt" | "robux" | "katalog" | "soon"
 // promo: teks badge di pojok kanan atas (kosongkan "" untuk menyembunyikan)
+// file: nama gambar ikon (opsional), ikon: emoji cadangan
 const KATEGORI=[
- {nama:"Robux",   ikon:"💎", aksi:"robux",  promo:"Hemat 50%!",    tone:"ok"},
+ {nama:"Growtopia",ikon:"🔒", file:"c8iS_sHw_400x400", aksi:"gt",     promo:"BGL & DL",      tone:"ok"},
+ {nama:"Roblox",   ikon:"🪙", file:"1456178248122896405.webp", aksi:"robux",  promo:"Hemat 50%!",    tone:"ok"},
  {nama:"Gamepass",ikon:"🎫", aksi:"katalog",promo:"Game Jadi Ez!", tone:""},
  {nama:"Item",    ikon:"💠", aksi:"soon",   promo:"Segera Hadir",  tone:"soon"}
 ];
@@ -392,7 +397,7 @@ const PRODUK=[
 ];
 /* ===================================================== */
 
-const FILE={BGL:"1331943409887481856.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
+const FILE={BGL:"1510149740803915957.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
 const FALLBACK={BGL:"💎",DL:"🔒",RBX:"🪙"};
 const PAY=[
  ["1083967592403841104.webp","QRIS","#0a8de0"],
@@ -473,11 +478,19 @@ function renderKategori(){
   promo.textContent=k.promo;
   if(!k.promo)promo.classList.add("hide");
   const nm=document.createElement("div");nm.className="kn";nm.textContent=k.nama;
-  const ik=document.createElement("div");ik.className="ki";ik.textContent=k.ikon;
+  const ik=document.createElement("div");ik.className="ki";
+  if(k.file){
+   const im=document.createElement("img");im.alt=k.nama;
+   loadImg(im,cands(k.file),()=>{im.remove();ik.textContent=k.ikon;});
+   ik.appendChild(im);
+  }else ik.textContent=k.ikon;
   b.append(promo,nm,ik);
   if(k.aksi==="soon"){b.disabled=true;}
   b.onclick=()=>{
-   if(k.aksi==="robux"){
+   if(k.aksi==="gt"){
+    $("cari").value="growtopia";cari();
+    $("pesan").scrollIntoView({behavior:"smooth"});
+   }else if(k.aksi==="robux"){
     $("cari").value="roblox";cari();
     $("robux").scrollIntoView({behavior:"smooth"});
    }else if(k.aksi==="katalog"){
