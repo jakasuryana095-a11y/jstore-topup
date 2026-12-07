@@ -321,6 +321,74 @@ header.top .in{padding-top:8px;padding-bottom:8px}
 /* promo diperkecil */
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.meta .badge{position:static;padding:2px 8px;font-size:10.5px}
 #cd{font-variant-numeric:tabular-nums;letter-spacing:.5px;margin-left:2px}
+
+/* ---------- Panduan (di bawah pembayaran) ---------- */
+.panduan{margin-top:16px;padding:16px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line)}
+.panduan h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.panduan .p-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.panduan .p-isi{background:#0c2050;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.panduan .p-isi h4{margin:0 0 8px;font-size:14px;font-weight:800}
+.panduan .p-isi ol{margin:0;padding-left:20px;font-size:13px;line-height:1.7;color:var(--soft)}
+.panduan .p-isi .p-tip{margin-top:10px;font-size:12px;color:var(--accent)}
+
+/* ---------- Panduan Robux Username (lengkap, bisa digulir) ---------- */
+.guide{margin-top:16px;padding:16px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line)}
+.guide h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.guide .g-tab{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.guide .g-isi{background:#0c2050;border:1px solid var(--line);border-radius:14px;padding:14px;max-height:300px;overflow-y:auto;margin-bottom:12px}
+.guide .g-isi h4{margin:0 0 8px;font-size:14px;font-weight:800}
+.guide .g-isi ol{margin:0;padding-left:20px;font-size:13px;line-height:1.7;color:var(--soft)}
+.guide .g-isi li{margin-bottom:6px}
+.guide .g-isi .g-tip{margin-top:10px;font-size:12px;color:var(--accent)}
+.guide .g-msg{min-height:16px;color:var(--accent);font-weight:600}
+
+/* ---------- Popup informasi produk (muncul sebelum pembayaran) ---------- */
+.info-box{width:100%;max-width:520px;max-height:80vh;max-height:80dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:auto;box-shadow:0 20px 50px #000a}
+.info-head{padding:14px 18px;text-align:center;font-weight:800;font-size:16px;border-bottom:1px solid var(--line);position:relative}
+.info-head button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#ff8da3;font-size:18px;cursor:pointer}
+.info-isi{overflow-y:auto;padding:16px 18px;font-size:13.5px;line-height:1.6;color:var(--soft);min-height:0}
+.info-isi .i-judul{font-weight:800;font-size:15px;margin:0 0 8px;color:#fff}
+.info-isi .i-merah{color:#ff6b84;font-weight:700;margin:6px 0 10px}
+.info-isi ol{margin:6px 0 0;padding-left:20px}
+.info-isi li{margin-bottom:6px}
+#ovDetail{align-items:center;z-index:90}
+.dt-box{width:calc(100% - 28px);max-width:460px;margin:auto;background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 20px 50px #000b}
+.dt-box h3{margin:0 0 12px 6px;font-size:18px;font-weight:800;color:#fff}
+.dt-in{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:18px;color:#fff}
+.dt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;font-size:14px}
+.dt-row span:last-child{word-break:break-word}
+.dt-note{font-size:14px;line-height:1.5;margin:4px 0 16px}
+.dt-act{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.dt-batal{background:none;border:0;color:#fff;font-weight:800;font-size:12px;letter-spacing:.5px;cursor:pointer;padding:10px}
+.dt-ok{background:linear-gradient(90deg,var(--blue-2),var(--blue-3));border:0;color:#fff;font-weight:700;font-size:15px;border-radius:14px;padding:13px 22px;cursor:pointer;box-shadow:0 8px 20px #2f7dff40}
+.info-isi .i-tgl{font-size:11.5px;color:var(--muted);margin-top:12px}
+.info-foot{padding:14px 18px;border-top:1px solid var(--line)}
+.info-foot .btn{margin-top:0;background:linear-gradient(90deg,#f5a524,#d97706)}
+#ovInfo{align-items:center}
+
+/* ---------- Tampilan PC (layar lebar): lebih besar, 4 kolom. HP tidak berubah ---------- */
+@media (min-width:1024px){
+ .top .in{max-width:1320px;padding:14px 28px}
+ .wrap{max-width:1320px;padding:14px 28px 140px}
+ .hero h1{font-size:44px}
+ .slider{max-width:760px}
+ .sec-title{font-size:26px;margin:34px 4px 18px}
+ .kat-title{font-size:24px}
+ .kat-sub{font-size:14px;margin-bottom:16px}
+ .kat-grid{grid-template-columns:repeat(4,1fr);gap:20px}
+ .kat{min-height:170px;padding:20px 18px 16px;border-radius:20px}
+ .kat .kn{font-size:18px}
+ .kat .ki{font-size:44px}
+ .kat .ki img{width:56px;height:56px;border-radius:12px}
+ .kat .kpromo{font-size:11px;padding:4px 10px;top:12px;right:12px}
+ #grid,#gridItem{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+ #grid .thumb,#gridItem .thumb{aspect-ratio:4/3}
+ #grid .prod h3,#gridItem .prod h3{font-size:16px}
+ .trend-grid,.testi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;overflow:visible;scroll-snap-type:none}
+ .tcard,.testi{flex:none;min-width:0}
+ .tbody b{font-size:16px}
+ .chips .chip,.chips button{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -486,6 +554,20 @@ header.top .in{padding-top:8px;padding-bottom:8px}
    <button class="btn" type="button" onclick="lanjutRB(event)">Lanjut ke Pembayaran</button>
    <p class="note">Jangan pernah memberikan password akun. Nomor tujuan pembayaran tampil di langkah Pembayaran.</p>
    <p class="note" id="msgRB" role="status" style="min-height:18px;color:var(--accent);font-weight:600"></p>
+  <div class="guide" data-guide>
+   <h3>📘 Panduan Robux Username</h3>
+   <p class="note">Agar pengiriman Robux lancar, pastikan akun sudah terverifikasi umur dan menautkan 2FA. Akun di bawah 18 tahun wajib ditautkan ke akun orang tua.</p>
+   <div class="g-tab">
+    <button type="button" class="chip on" data-p="0">Verifikasi Umur</button>
+    <button type="button" class="chip" data-p="1">Tautkan 2FA</button>
+    <button type="button" class="chip" data-p="2">Akun Orang Tua</button>
+    <button type="button" class="chip" data-p="3">Cek Limit Robux</button>
+    <button type="button" class="chip" data-p="4">Terima Robux</button>
+   </div>
+   <div class="g-isi"></div>
+   <button type="button" class="btn g-ok">Konfirmasi</button>
+   <p class="note g-msg"></p>
+  </div>
   </form>
  </div>
 
@@ -544,6 +626,25 @@ header.top .in{padding-top:8px;padding-bottom:8px}
  </div>
 </div>
 
+<!-- Popup informasi produk -->
+<div class="overlay hide" id="ovInfo">
+ <div class="info-box">
+  <div class="info-head"><span id="infoTitle">Informasi Produk</span><button type="button" onclick="tutupInfo()" aria-label="Tutup">✕</button></div>
+  <div class="info-isi" id="infoIsi"></div>
+  <div class="info-foot"><button class="btn" type="button" onclick="infoOk()">Saya mengerti</button></div>
+ </div>
+</div>
+<!-- Popup detail pembelian (konfirmasi sebelum ke WhatsApp) -->
+<div class="overlay hide" id="ovDetail" onclick="if(event.target===this)tutupDetail()">
+ <div class="dt-box">
+  <h3>Detail Pembelian</h3>
+  <div class="dt-in">
+   <div id="dtRows"></div>
+   <p class="dt-note">Pastikan data game Anda sudah benar. Kesalahan input data game bukan tanggung jawab kami.</p>
+   <div class="dt-act"><button type="button" class="dt-batal" onclick="tutupDetail()">BATAL</button><button type="button" class="dt-ok" onclick="konfirmasiKirim()">Bayar Sekarang</button></div>
+  </div>
+ </div>
+</div>
 <!-- Popup pembayaran -->
 <div class="overlay hide" id="ovBayar" onclick="if(event.target===this)closeBayar()">
  <div class="sheet">
@@ -557,6 +658,20 @@ header.top .in{padding-top:8px;padding-bottom:8px}
    <div class="warn-tumbal hide" id="warnTumbal"><b>⚠️ Item Limited</b><br>Wajib punya <b>tumbal hold 7 hari</b>. Pesanan hanya diproses ke tumbal tersebut.<label><input type="checkbox" id="cekTumbal"> Saya sudah menyiapkan tumbal hold 7 hari</label></div>
    <div class="pay" id="bayarMetode"></div>
    <div class="bayar-box hide" id="bayarInfo"></div>
+   <div class="guide hide" data-guide>
+   <h3>📘 Panduan Robux Username</h3>
+   <p class="note">Agar pengiriman Robux lancar, pastikan akun sudah terverifikasi umur dan menautkan 2FA. Akun di bawah 18 tahun wajib ditautkan ke akun orang tua.</p>
+   <div class="g-tab">
+    <button type="button" class="chip on" data-p="0">Verifikasi Umur</button>
+    <button type="button" class="chip" data-p="1">Tautkan 2FA</button>
+    <button type="button" class="chip" data-p="2">Akun Orang Tua</button>
+    <button type="button" class="chip" data-p="3">Cek Limit Robux</button>
+    <button type="button" class="chip" data-p="4">Terima Robux</button>
+   </div>
+   <div class="g-isi"></div>
+   <button type="button" class="btn g-ok">Konfirmasi</button>
+   <p class="note g-msg"></p>
+  </div>
    <div class="promo"><b>🏷️ Kode Promo</b>
     <div class="telp"><input id="kPromo" placeholder="Masukkan kode promo" autocomplete="off" autocapitalize="characters"><button type="button" class="pBtn" onclick="pakaiPromo()">Pakai</button></div>
     <p class="note" id="promoMsg" style="min-height:16px"></p>
@@ -1322,6 +1437,7 @@ function toggleMenu(){$("menuDd").classList.toggle("hide");}
 function goKeranjang(){$("keranjang").classList.remove("hide");$("keranjang").scrollIntoView({behavior:"smooth"});}
 
 /* ---------- Pencarian ---------- */
+let lastGT=false,lastRBX=false; let lastItem=false; let lastGig=false; // untuk memunculkan popup info saat Growtopia / Roblox dibuka
 function cari(){
  const q=$("cari").value.trim().toLowerCase();
  // filter gig sesuai nama
@@ -1347,6 +1463,15 @@ function cari(){
  $("katItem").classList.toggle("hide",gt||rbx||!showItem);
  $("gridItem").classList.toggle("hide",gt||rbx||!showItem);
  modeTopup=gt||rbx;
+ if(gt&&!lastGT)setTimeout(()=>tampilInfo("gt",null),150);
+ if(rbx&&!lastRBX)setTimeout(()=>tampilInfo("robux",null),150);
+ lastGT=gt;lastRBX=rbx;
+ const itemNow=!$("katItem").classList.contains("hide");
+ if(itemNow&&!lastItem)setTimeout(()=>tampilInfo("item",null),150);
+ lastItem=itemNow;
+ const gigNow=!$("katalog").classList.contains("hide");
+ if(gigNow&&!lastGig)setTimeout(()=>tampilInfo("gamepass",null),150);
+ lastGig=gigNow;
  $("keranjang").classList.toggle("hide",modeTopup||Object.keys(cart).length===0);
 }
 
@@ -1717,7 +1842,8 @@ function goBayar(){
    keys.forEach(key=>{const {p,v}=parseKey(key);const q=cart[key];qty+=q;produk.push(p.nama+" · "+v.nama+" x"+q);});
    sendLog({user:"Katalog",world:"",produk:produk.join(", "),jumlah:qty,paket:"-",bayar:pay,harga:rp(total)});
    kurangStok(keys.map(k=>{const {p}=parseKey(k);return {nama:p.nama,qty:cart[k]};}));
-  });
+  },
+  [["Kategori Layanan",jenisBayar==="item"?"Item Limited":"Gamepass / GIG"],["Nominal Layanan",keys.map(key=>{const {p,v}=parseKey(key);return p.nama+" · "+v.nama+" x"+cart[key];}).join(", ")]]);
 }
 /* Beli: tidak masuk keranjang. Tampil detail dulu, payment baru muncul setelah tombol Pembayaran ditekan */
 let beliCtx=null;
@@ -1735,10 +1861,12 @@ function lanjutBeli(){
  const {p,v}=beliCtx;
  closeBeli();
  perluTumbal=p.id.indexOf("item")===0;
+ const perluTumbal0=perluTumbal;
  jenisBayar=perluTumbal?"item":"gig";
  bukaBayar(rp(v.harga),
   pay=>"Halo JSTORE, saya mau pesan:\n- "+p.nama+" · "+v.nama+" x1 = "+rp(v.harga)+"\nTotal: "+rp(v.harga)+"\nBayar via: "+pay,
-  pay=>{sendLog({user:"Katalog",world:"",produk:p.nama+" · "+v.nama+" x1",jumlah:1,paket:"-",bayar:pay,harga:rp(v.harga)});kurangStok([{nama:p.nama,qty:1}]);});
+  pay=>{sendLog({user:"Katalog",world:"",produk:p.nama+" · "+v.nama+" x1",jumlah:1,paket:"-",bayar:pay,harga:rp(v.harga)});kurangStok([{nama:p.nama,qty:1}]);},
+  [["Kategori Layanan",perluTumbal0?"Item Limited":"Gamepass / GIG"],["Nominal Layanan",p.nama+" · "+v.nama]]);
 }
 const KAT_BAYAR=[
  ["E-Wallet",["GoPay","DANA","ShopeePay"]],
@@ -1823,8 +1951,8 @@ function pakaiPromo(){
  updateTotalBayar();
 }
 let perluTumbal=false;
-function bukaBayar(total,buildMsg,log){
- bayarCtx={buildMsg,log};payPilih="";
+function bukaBayar(total,buildMsg,log,detail){
+ bayarCtx={buildMsg,log,detail:detail||[]};payPilih="";
  kodeOrder=buatKode();
  $("kodeOrderTxt").textContent=kodeOrder;
  if(WA_SUPPORT){const sp=$("waSupport");sp.href="https://wa.me/"+WA_SUPPORT+"?text="+encodeURIComponent("Halo JSTORE support, saya butuh bantuan.\nKode order: "+kodeOrder);sp.style.display="block";}
@@ -1836,6 +1964,7 @@ function bukaBayar(total,buildMsg,log){
  $("bayarMsg").textContent="";
  renderMetodeBayar();
  $("ovBayar").classList.remove("hide");
+ setPanduan();
 }
 function closeBayar(){$("ovBayar").classList.add("hide");}
 function kirimBayar(){
@@ -1847,6 +1976,26 @@ function kirimBayar(){
  if(promoAktif){
   if(promoHangus(promoAktif.kode)){msg.textContent="Kode promo "+promoAktif.kode+" sudah hangus.";promoAktif=null;updateTotalBayar();return;}
   if(promoSisa(promoAktif.kode)<=0){msg.textContent="Kuota promo "+promoAktif.kode+" sudah habis.";promoAktif=null;updateTotalBayar();return;}
+ }
+ // tampilkan Detail Pembelian dulu; WhatsApp baru dibuka setelah "Bayar Sekarang"
+ const rows=bayarCtx.detail.concat([["Total Bayar",$("bayarTotal").textContent],["Metode Pembayaran",payPilih==="QRIS"?"QRIS (All Payment)":payPilih]]);
+ const box=$("dtRows");box.innerHTML="";
+ rows.forEach(r=>{
+  if(!r[1])return;
+  const d=document.createElement("div");d.className="dt-row";
+  const a=document.createElement("span");a.textContent=r[0]+":";
+  const b=document.createElement("span");b.textContent=r[1];
+  d.append(a,b);box.appendChild(d);
+ });
+ $("ovDetail").classList.remove("hide");
+}
+function tutupDetail(){$("ovDetail").classList.add("hide");}
+function konfirmasiKirim(){
+ if(!bayarCtx)return;
+ const msg=$("bayarMsg");
+ tutupDetail();
+ if(promoAktif){
+  if(promoHangus(promoAktif.kode)||promoSisa(promoAktif.kode)<=0){msg.textContent="Kode promo "+promoAktif.kode+" sudah tidak berlaku.";promoAktif=null;updateTotalBayar();return;}
   catatPromo(promoAktif.kode);
  }
  bayarCtx.log(payPilih);
@@ -1856,6 +2005,149 @@ function kirimBayar(){
  bukaWA("https://wa.me/"+WA+"?text="+encodeURIComponent(bayarCtx.buildMsg(payPilih)+extra+"\nKode order: "+kodeOrder));
 }
 
+
+
+/* ---------- Panduan Robux Username (lengkap, bisa digulir) ---------- */
+const GUIDE=[
+ {judul:"Cara Verifikasi Umur Akun Roblox",langkah:[
+   "Login ke akun Roblox kamu di browser atau aplikasi.",
+   "Buka menu Pengaturan dari profil kamu.",
+   "Pilih Bantuan & Keamanan.",
+   "Pilih Verifikasi Umur, lalu pilih cara: selfie untuk estimasi usia, atau ID untuk mencocokkan tanggal lahir.",
+   "Ikuti instruksi di layar sampai muncul status berhasil.",
+   "Pastikan tanggal lahir yang diisi sesuai dengan dokumen.",
+   "Kalau akun di bawah 18 tahun, lanjut ke tab Akun Orang Tua."],
+  tip:"Akun yang belum terverifikasi umur bisa membuat Robux gagal diterima."},
+ {judul:"Cara Menautkan 2FA",langkah:[
+   "Login ke akun Roblox kamu.",
+   "Masuk ke Pengaturan lalu pilih Keamanan Akun.",
+   "Pilih Verifikasi Dua Langkah (2FA).",
+   "Pilih metode: Email, atau Aplikasi Authenticator (lebih aman).",
+   "Ikuti instruksi sampai 2FA berstatus aktif.",
+   "Simpan kode cadangan di tempat yang aman."],
+  tip:"Akun dengan 2FA aktif mendapat batas penerimaan Robux yang lebih besar."},
+ {judul:"Akun Orang Tua (Roblox Kids, Select, dan usia 16-17 tahun)",langkah:[
+   "Login ke akun Roblox kamu.",
+   "Buka Pengaturan lalu pilih Privasi & Pembatasan Konten.",
+   "Pilih Kendali Orang Tua, lalu tekan Tambahkan orang tua.",
+   "Masukkan email orang tua, lalu tekan Kirim Email.",
+   "Minta orang tua membuka email dari Roblox dan menekan Review.",
+   "Orang tua menyetujui permintaan penghubungan akun.",
+   "Setelah tertaut, pembelian Robux bisa dilanjutkan."],
+  tip:"Tanpa akun orang tua yang tertaut, akun Kids, Select, atau 16-17 tahun tidak bisa menerima Robux."},
+ {judul:"Cek Limit Penerimaan Robux",langkah:[
+   "Buka Pengaturan lalu pilih Akun.",
+   "Lihat batas penerimaan Robux harian dan bulanan.",
+   "Akun yang belum mengaktifkan 2FA punya batas yang lebih kecil.",
+   "Pastikan jumlah pesanan tidak melebihi batas tersebut.",
+   "Kalau melebihi, pilih paket yang lebih kecil."],
+  tip:"Kalau ragu soal limit akun, tanyakan ke admin lewat WhatsApp sebelum membayar."},
+ {judul:"Cara Menerima Robux dari Admin",langkah:[
+   "Setelah pembayaran diverifikasi, admin mengirim Robux ke akun kamu.",
+   "Buka aplikasi atau website Roblox dengan akun yang sama.",
+   "Tekan ikon Robux di bagian atas.",
+   "Akan muncul notifikasi permintaan transfer dari pengirim.",
+   "Tekan tombol Terima agar Robux masuk ke akun kamu."],
+  tip:"Jika notifikasi tidak muncul, cek lagi status pesanan dan hubungi admin."}
+];
+let gIdx=0;
+function renderGuide(root){
+ const p=GUIDE[root._gIdx||0];
+ const isi=root.querySelector(".g-isi");
+ isi.innerHTML="";
+ const h=document.createElement("h4");h.textContent=p.judul;
+ const ol=document.createElement("ol");
+ p.langkah.forEach(t=>{const li=document.createElement("li");li.textContent=t;ol.appendChild(li);});
+ const tip=document.createElement("div");tip.className="g-tip";tip.textContent="💡 "+p.tip;
+ isi.append(h,ol,tip);
+ root.querySelectorAll(".g-tab .chip").forEach((b,i)=>b.classList.toggle("on",i===(root._gIdx||0)));
+ isi.scrollTop=0;
+ root.querySelector(".g-msg").textContent="";
+}
+function initGuide(root){
+ root._gIdx=0;
+ root.querySelectorAll(".g-tab .chip").forEach(b=>{
+  b.onclick=()=>{root._gIdx=parseInt(b.dataset.p);renderGuide(root);};
+ });
+ root.querySelector(".g-ok").onclick=()=>{root.querySelector(".g-msg").textContent="Terima kasih, panduan sudah dibaca.";};
+ renderGuide(root);
+}
+document.querySelectorAll("[data-guide]").forEach(initGuide);
+function setPanduan(){
+ const pop=document.querySelector("#ovBayar [data-guide]");
+ if(!pop)return;
+ pop.classList.toggle("hide",jenisBayar!=="robux");
+ initGuide(pop);
+}
+
+/* ---------- Popup informasi produk (Growtopia & Roblox) ---------- */
+const INFO_TEXT={
+ item:{
+  judul:"Informasi Item Limited",
+  peringatan:"Wajib menyediakan tumbal hold 7 hari sebelum order. Pesanan Item Limited hanya bisa diproses ke tumbal tersebut. Pastikan tumbal siap sebelum melakukan pembayaran.",
+  langkah:[
+   "Siapkan tumbal yang sudah di-hold selama 7 hari.",
+   "Pilih item limited yang diinginkan, lalu tekan Beli atau masukkan ke keranjang.",
+   "Tekan Lanjut ke Pembayaran dan centang bahwa tumbal hold 7 hari sudah siap.",
+   "Pilih metode bayar, lalu kirim pesanan ke WhatsApp admin.",
+   "Bayar sesuai arahan admin, kirim bukti pembayaran, lalu pesanan diproses ke tumbal."]
+ },
+ gt:{
+  judul:"Informasi Top Up Growtopia",
+  peringatan:"Pastikan GrowID dan nama World yang diisi sudah benar. Kesalahan menulis GrowID atau World bukan tanggung jawab kami.",
+  langkah:[
+   "Pilih BGL atau DL, lalu tentukan jumlahnya.",
+   "Isi GrowID dan nama World dengan benar.",
+   "Tekan Lanjut ke Pembayaran dan pilih metode bayar.",
+   "Kirim pesanan ke WhatsApp admin.",
+   "Bayar sesuai arahan admin, kirim bukti pembayaran, lalu pesanan diproses."]
+ },
+ gamepass:{
+  judul:"Informasi Gamepass Roblox",
+  peringatan:"Pastikan username Roblox dan gamepass yang dipilih sudah benar. Kesalahan menulis username atau salah pilih gamepass bukan tanggung jawab kami.",
+  langkah:[
+   "Pilih game dan gamepass yang diinginkan, lalu tekan Beli atau masukkan ke keranjang.",
+   "Cek kembali harga dan stok produk. Produk berlabel Habis tidak bisa dibeli.",
+   "Tekan Pembayaran dan pilih metode bayar.",
+   "Kirim pesanan ke WhatsApp admin beserta username Roblox kamu.",
+   "Bayar sesuai arahan admin, lalu kirim bukti pembayaran.",
+   "Setelah gamepass terkirim, cek di akun Roblox kamu dan konfirmasi ke admin."]
+ },
+ robux:{
+  judul:"Informasi Top Up Robux",
+  peringatan:"Pastikan username Roblox yang diisi sudah benar. Kesalahan menulis username bukan tanggung jawab kami.",
+  langkah:[
+   "Pilih paket Robux, lalu isi username Roblox kamu.",
+   "Pastikan akun sudah terverifikasi umur dan 2FA.",
+   "Akun di bawah 18 tahun wajib ditautkan ke akun orang tua.",
+   "Tekan Lanjut ke Pembayaran dan pilih metode bayar.",
+   "Kirim pesanan ke WhatsApp admin, bayar sesuai arahan, lalu kirim bukti pembayaran.",
+   "Setelah Robux terkirim, tekan Terima pada notifikasi di akun Roblox kamu."]
+ }
+};
+let infoLanjut=null;
+function tampilInfo(jenis,lanjut){
+ const t=INFO_TEXT[jenis];
+ infoLanjut=lanjut;
+ $("infoTitle").textContent=t.judul;
+ const isi=$("infoIsi");isi.innerHTML="";
+ const j=document.createElement("div");j.className="i-judul";j.textContent="Informasi";
+ const m=document.createElement("div");m.className="i-merah";m.textContent=t.peringatan;
+ const h=document.createElement("div");h.className="i-judul";h.style.marginTop="10px";h.textContent="Cara Beli";
+ const ol=document.createElement("ol");
+ t.langkah.forEach(x=>{const li=document.createElement("li");li.textContent=x;ol.appendChild(li);});
+ const tgl=document.createElement("div");tgl.className="i-tgl";tgl.textContent="Pastikan semua data sudah benar sebelum melanjutkan pembayaran.";
+ isi.append(j,m,h,ol,tgl);
+ isi.scrollTop=0;
+ $("ovInfo").classList.remove("hide");
+}
+function tutupInfo(){infoLanjut=null;$("ovInfo").classList.add("hide");}
+function infoOk(){
+ const f=infoLanjut;infoLanjut=null;
+ $("ovInfo").classList.add("hide");
+ if(f)f();
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")tutupInfo();});
 /* ---------- Pengaturan form pesanan ---------- */
 function setItem(i){
  item=i;
@@ -2025,9 +2317,10 @@ function lanjutGT(e){
  const totalTxt=$("totalGT").textContent;
  msg.textContent="";
  jenisBayar="gt";
- bukaBayar(totalTxt,
+ tampilInfo("gt",()=>bukaBayar(totalTxt,
   pay=>"Halo JSTORE, saya mau top up Growtopia\nGrowID: "+user+"\nWorld: "+world+"\nPesanan: "+sumTxt+"\nTotal: "+totalTxt+"\nBayar via: "+pay,
-  pay=>sendLog({user:user,world:world,produk:NAMA[item],jumlah:jumlah,paket:item,bayar:pay,harga:totalTxt}));
+  pay=>sendLog({user:user,world:world,produk:NAMA[item],jumlah:jumlah,paket:item,bayar:pay,harga:totalTxt}),
+  [["Kategori Layanan","Growtopia"],["Nominal Layanan",sumTxt],["GrowID",user],["World",world]]));
 };
 
 /* ---------- Form Roblox: validasi lalu pembayaran ---------- */
@@ -2043,9 +2336,10 @@ function lanjutRB(e){
  const totalTxt=$("totalRB").textContent;
  msg.textContent="";
  jenisBayar="robux";
- bukaBayar(totalTxt,
+ tampilInfo("robux",()=>bukaBayar(totalTxt,
   pay=>"Halo JSTORE, saya mau top up Roblox\nUsername: "+user+"\nPesanan: "+sumTxt+"\nTotal: "+totalTxt+"\nBayar via: "+pay,
-  pay=>sendLog({user:user,world:"",produk:"Robux (Roblox)",jumlah:jumlah,paket:rb.q+" Robux",bayar:pay,harga:totalTxt}));
+  pay=>sendLog({user:user,world:"",produk:"Robux (Roblox)",jumlah:jumlah,paket:rb.q+" Robux",bayar:pay,harga:totalTxt}),
+  [["Kategori Layanan","Roblox Username"],["Nominal Layanan",sumTxt],["UserID",user]]));
 };
 
 $("formGT").onsubmit=lanjutGT;
