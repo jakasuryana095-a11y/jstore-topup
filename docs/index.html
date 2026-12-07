@@ -109,17 +109,20 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .sdot{width:8px;height:8px;border-radius:50%;border:0;background:#ffffff55;padding:0;cursor:pointer;transition:width .3s}
 .sdot.on{background:var(--accent);width:20px;border-radius:99px}
 
-/* ---------- Trending Now (2 kolom, kartu putih) ---------- */
-.trend-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}
-.tcard{background:#ffffff;color:#1a2233;border:1px solid #e3e8f0;border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;box-shadow:0 4px 14px #0000001f;min-width:0;transition:transform .15s}
+/* ---------- Trending Now (2 kolom, kartu putih, gambar lebar di atas) ---------- */
+.trend-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:6px 0 4px;-webkit-overflow-scrollbar:none}
+.trend-grid::-webkit-scrollbar{height:6px}
+.trend-grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.tcard{flex:0 0 220px;scroll-snap-align:start;background:#ffffff;color:#1a2233;border:1px solid #e3e8f0;border-radius:18px;padding:0;display:flex;flex-direction:column;align-items:stretch;cursor:pointer;text-align:left;box-shadow:0 4px 14px #0000001f;min-width:0;overflow:hidden;transition:transform .15s}
 .tcard:hover{transform:translateY(-2px)}
 .tcard:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.tth{width:66px;height:88px;border-radius:14px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,#2f7dff,#1f4fd6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;text-align:center;padding:4px;line-height:1.2}
-.tth img{width:100%;height:100%;object-fit:cover}
-.tbody{min-width:0;flex:1}
+.tth{width:100%;aspect-ratio:16/9;background:#eef2f8;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;text-align:center;padding:6px;line-height:1.2;overflow:hidden}
+.tth img{width:100%;height:100%;object-fit:cover;display:block}
+.tth:not(:has(img)){background:linear-gradient(135deg,#2f7dff,#1f4fd6);color:#fff}
+.tbody{padding:10px 12px 12px;min-width:0}
 .tbody b{display:block;font-size:14px;color:#1a2233;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbody small{display:block;font-size:12px;color:#6b7785;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:360px){.tbody b{font-size:13px}.tth{width:56px;height:76px}}
+.tbody small{display:block;font-size:12px;color:#6b7785;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){.tbody b{font-size:13px}}
 
 /* ---------- Kategori Pilihan ---------- */
 .kat-title{font-size:18px;font-weight:800;margin:8px 4px 2px}
@@ -384,7 +387,7 @@ header.top .in{padding-top:8px;padding-bottom:8px}
 
  <!-- ===== ITEM ROBLOX ===== -->
  <div id="katItem" class="hide">
-  <div class="sec-title" style="margin-bottom:2px">👑 ITEM LIMITED</div>
+  <div class="sec-title" style="margin-bottom:2px"><img src="item_limited_header.webp" alt="" style="width:30px;height:30px;border-radius:8px;object-fit:cover;vertical-align:middle"> ITEM LIMITED</div>
   <div class="kat-sub">Geser ke samping untuk lihat semua</div>
   <div class="chips" id="itemFilter">
    <button type="button" class="chip on" data-u="default">Semua</button>
@@ -615,8 +618,8 @@ const TREND_LIST=["Drag Simulator"];
 const KATEGORI=[
  {nama:"Growtopia",ikon:"🔒", file:"c8iS_sHw_400x400", aksi:"gt",     promo:"BGL & DL",      tone:"ok"},
  {nama:"Roblox",   ikon:"🪙", file:"1552107490001289349.webp", aksi:"robux",  promo:"",              tone:"ok"},
- {nama:"Gamepass",ikon:"🎫", aksi:"katalog",promo:"Game Jadi Ez!", tone:""},
- {nama:"Item Limited", ikon:"👑", aksi:"item",   promo:"Baru!",         tone:"ok"}
+ {nama:"Gamepass",ikon:"🎫", file:"gamepass_icon.svg", aksi:"katalog",promo:"Game Jadi Ez!", tone:""},
+ {nama:"Item Limited", ikon:"👑", file:"item_limited_icon.webp", aksi:"item",   promo:"Baru!",         tone:"ok"}
 ];
 
 // Membuat daftar varian otomatis: buat(jumlah, awalan, harga)
@@ -628,7 +631,7 @@ function buat(n,awalan,harga){
 // img = nama file gambar persis seperti di folder (termasuk huruf besar/kecil dan spasi)
 const PRODUK_UTAMA=[
  {id:"fishit",     nama:"Fish It",        stok:0, terjual:0, img:"noFilter.webp",         varian:[{nama:"Azure Crate",harga:11227},{nama:"Small Luck",harga:5200},{nama:"VIP Pack",harga:44945},{nama:"Elderwood Crate",harga:10197},{nama:"X2 Server Boost (1 Jam)",harga:10197},{nama:"Extra Luck",harga:24990},{nama:"10x Ability Spin",harga:49490},{nama:"Pirate Crate",harga:11227},{nama:"More Mutation",harga:30090},{nama:"Advanced Luck",harga:55045},{nama:"X1 Spin Wheel",harga:8216},{nama:"Double XP",harga:20085},{nama:"X8 Server Boost (6 Jam)",harga:129987},{nama:"Mini Hoverboat",harga:22950},{nama:"X8 Server Boost 12 Jam",harga:200889},{nama:"x2 → x4 Server Boost",harga:40392},{nama:"Sell Anywhere",harga:32130},{nama:"Azure Crate 5x",harga:55045},{nama:"25x Ability Spin",harga:123725},{nama:"X5 Spins Wheel",harga:40290},{nama:"X10 Spins Wheel",harga:79790},{nama:"Hyper Boat Pack",harga:100899},{nama:"X8 Server Boost (24 Jam)",harga:402687},{nama:"X8 Server Boost (48 Jam)",harga:803556}]},
- {id:"dragdriver", nama:"Drag Simulator", stok:0, terjual:0,    img:"images (1).jpg",        varian:[
+ {id:"dragdriver", nama:"Drag Simulator", stok:0, terjual:0,    img:"drag_simulator.webp",        varian:[
    {nama:"Exclusive Rims",harga:8216},
    {nama:"500 Juta Cash",harga:40698},
    {nama:"50 Juta Cash",harga:6136},
@@ -645,7 +648,7 @@ const PRODUK_UTAMA=[
    {nama:"2x Paycheck",harga:50399}
  ]},
  {id:"evade",      nama:"Evade",          stok:0, terjual:0,    img:"noFilter (1).webp",     varian:[{nama:"Music Carry Pack 1",harga:35700},{nama:"Emote Pack",harga:35700},{nama:"Classic",harga:50500},{nama:"Music Emote Pack 2",harga:50500},{nama:"Retro Cosmetics",harga:50500},{nama:"Boombox",harga:30600},{nama:"Music Emote Pack 1",harga:50500},{nama:"Animal Set",harga:50500},{nama:"+6 Emote",harga:30600},{nama:"Red Flame Boombox Skin",harga:10300},{nama:"Carry Pack 2",harga:35700},{nama:"Military Set",harga:70700},{nama:"Crystalline",harga:60600},{nama:"Warp Aura Boombox Skin",harga:30600},{nama:"Amethyst Aura Boombox Skin",harga:30600},{nama:"Gold Rush Boombox Skin",harga:20400},{nama:"Worlds Collide",harga:35700},{nama:"Amber Aura Boombox Skin",harga:60600},{nama:"Chromatic Aura Boombox Skin",harga:121200},{nama:"Emerald Aura Boombox Skin",harga:30600},{nama:"Future Set",harga:40400},{nama:"Geometric Aura Boombox Skin",harga:80800},{nama:"Topaz Aura Boombox Skin",harga:60600}]},
- {id:"bloxfruit",  nama:"Blox Fruit",     stok:0, terjual:0,    img:"noFilter.jpg",          varian:buat(53,"Blox Fruit",48150)}
+ {id:"bloxfruit",  nama:"Blox Fruit",     stok:0, terjual:0,    img:"blox_fruit.webp",          varian:buat(53,"Blox Fruit",48150)}
 ];
 
 // Gig baru: [nama, jumlah pilihan, nama file gambar]
@@ -656,7 +659,7 @@ const GIG_BARU=[
  ["Break and Steal Egg",19,"noFilter (2).jpg"],
  ["Brookhaven",15,"images (3).jpg"],
  ["Bus Explorer Indonesia",3,"noFilter (4).webp"],
- ["CDID",10,"noFilter (5).webp"],
+ ["CDID",10,"cdid.webp"],
  ["Dandys World",4,"noFilter (6).webp"],
  ["Doors",15,"noFilter (7).webp"],
  ["Dress To Impress",14,"noFilter (3).jpg"],
