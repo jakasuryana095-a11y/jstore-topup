@@ -3398,7 +3398,8 @@ body.pg-open{overflow:hidden}
 
  /* ----- data ----- */
  const mut=()=>load("Mutasi",[]);
- const saldo=()=>mut().reduce((s,m)=>m.st==="ok"?s+(m.type==="tarik"?-m.nom:m.nom):s,0);
+ /* saldo diambil dari server (Firestore users/{uid}.saldo), diisi admin lewat Firebase Console */
+ const saldo=()=>U()?(Number(window.jsSaldoSrv)||0):0;
  const orders=()=>load("Order",[]);
 
  /* ----- navigasi hotbar ----- */
@@ -3593,6 +3594,7 @@ body.pg-open{overflow:hidden}
  }
  window.addEventListener("load",pasangLog);
 
+ document.addEventListener("jssaldo",()=>{if(!$("pgAkun").classList.contains("hide"))renderAkun();if(!$("pgDep").classList.contains("hide")&&U())renderDep();});
  /* ----- sinkron dengan login Firebase ----- */
  document.addEventListener("jsuser",()=>{
   const u=U();
@@ -3601,6 +3603,38 @@ body.pg-open{overflow:hidden}
   if(!$("pgDep").classList.contains("hide")){if(u)renderDep();else{$("pgDep").classList.add("hide");renderAkun();}}
  });
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const s=$("dsBox");if(s)s.remove();}});
+})();
+</script>
+<script>
+/* ---------- Saldo JSTORE Pay: baca dari Firestore users/{uid}.saldo (realtime) ---------- */
+(function(){
+ var VER="10.14.1",unsub=null,FBP=null;
+ function U(){return window.jsUser||null;}
+ function loadFB(){
+  if(FBP)return FBP;
+  FBP=(async function(){
+   var b="https://www.gstatic.com/firebasejs/"+VER+"/";
+   var r=await Promise.all([import(b+"firebase-app.js"),import(b+"firebase-firestore.js")]);
+   return {F:r[1],db:r[1].getFirestore(r[0].getApp())};
+  })();
+  FBP.catch(function(){FBP=null;});
+  return FBP;
+ }
+ function kabar(){document.dispatchEvent(new Event("jssaldo"));}
+ async function mulai(){
+  if(unsub){try{unsub();}catch(e){}unsub=null;}
+  window.jsSaldoSrv=0;kabar();
+  var u=U();if(!u)return;
+  try{
+   var f=await loadFB();if(U()!==u)return;
+   unsub=f.F.onSnapshot(f.F.doc(f.db,"users",u.uid),function(sn){
+    var d=sn.exists()?sn.data():null,v=d?Number(d.saldo):0;
+    window.jsSaldoSrv=v>0?v:0;kabar();
+   },function(e){console.error("saldo",e);});
+  }catch(e){console.error("Firebase saldo:",e);}
+ }
+ document.addEventListener("jsuser",mulai);
+ if(U())mulai();
 })();
 </script>
 
