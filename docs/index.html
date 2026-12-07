@@ -113,15 +113,15 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .trend-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:6px 0 4px;-webkit-overflow-scrollbar:none}
 .trend-grid::-webkit-scrollbar{height:6px}
 .trend-grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
-.tcard{flex:0 0 220px;scroll-snap-align:start;background:#ffffff;color:#1a2233;border:1px solid #e3e8f0;border-radius:18px;padding:0;display:flex;flex-direction:column;align-items:stretch;cursor:pointer;text-align:left;box-shadow:0 4px 14px #0000001f;min-width:0;overflow:hidden;transition:transform .15s}
+.tcard{flex:0 0 220px;scroll-snap-align:start;background:linear-gradient(180deg,#15306e,#0c2050);color:#fff;border:1px solid var(--line);border-radius:18px;padding:0;display:flex;flex-direction:column;align-items:stretch;cursor:pointer;text-align:left;box-shadow:0 8px 20px #00000055;min-width:0;overflow:hidden;transition:transform .15s}
 .tcard:hover{transform:translateY(-2px)}
-.tcard:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.tth{width:100%;aspect-ratio:16/9;background:#eef2f8;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;text-align:center;padding:6px;line-height:1.2;overflow:hidden}
-.tth img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard:disabled{opacity:.8;cursor:not-allowed;transform:none}
+.tth{position:relative;width:100%;aspect-ratio:16/9;background:#0c2050;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;text-align:center;padding:0;line-height:1.2;overflow:hidden}
+.tth img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border:0}
 .tth:not(:has(img)){background:linear-gradient(135deg,#2f7dff,#1f4fd6);color:#fff}
 .tbody{padding:10px 12px 12px;min-width:0}
-.tbody b{display:block;font-size:14px;color:#1a2233;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbody small{display:block;font-size:12px;color:#6b7785;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbody b{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbody small{display:block;font-size:12px;color:#9db8ff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:360px){.tbody b{font-size:13px}}
 
 /* ---------- Kategori Pilihan ---------- */
@@ -165,6 +165,16 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .prod button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .prod h3.l2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3}
 .po{position:absolute;bottom:6px;left:6px;max-width:calc(100% - 12px);white-space:nowrap;padding:3px 8px;border-radius:6px;font-size:9px;font-weight:800;letter-spacing:.3px;background:linear-gradient(90deg,#f59e0b,#d97706);color:#fff;box-shadow:0 2px 6px #00000066;z-index:2}
+
+
+/* ---------- Katalog Gamepass: 2 kolom, foto besar penuh ---------- */
+#grid,#gridItem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;scroll-snap-type:none;padding:4px 0 12px}
+#grid.hide,#gridItem.hide{display:none}
+#grid .prod,#gridItem .prod{flex:none;padding:0 0 12px;overflow:hidden;min-width:0}
+#grid .prod>*:not(.thumb),#gridItem .prod>*:not(.thumb){margin-left:10px;margin-right:10px}
+#grid .thumb,#gridItem .thumb{aspect-ratio:1/1;border:0;border-radius:0}
+#grid .prod h3,#gridItem .prod h3{margin-top:10px}
+#grid .kosong,#gridItem .kosong{grid-column:1/-1}
 
 /* ---------- Sheet pilihan varian ---------- */
 .overlay{position:fixed;inset:0;background:#00000099;z-index:70;display:flex;align-items:flex-end;justify-content:center}
@@ -388,7 +398,7 @@ header.top .in{padding-top:8px;padding-bottom:8px}
  <!-- ===== ITEM ROBLOX ===== -->
  <div id="katItem" class="hide">
   <div class="sec-title" style="margin-bottom:2px"><img src="item_limited_header.webp" alt="" style="width:30px;height:30px;border-radius:8px;object-fit:cover;vertical-align:middle"> ITEM LIMITED</div>
-  <div class="kat-sub">Geser ke samping untuk lihat semua</div>
+  <div class="kat-sub">Pilih item limited favorit kamu</div>
   <div class="chips" id="itemFilter">
    <button type="button" class="chip on" data-u="default">Semua</button>
    <button type="button" class="chip" data-u="murah">Termurah</button>
@@ -402,7 +412,7 @@ header.top .in{padding-top:8px;padding-bottom:8px}
  <!-- ===== GIFT IN GAME 〔GIG〕 ===== -->
  <div id="katalog" class="hide">
   <div class="sec-title" style="margin-bottom:2px">🎮 GIFT IN GAME 〔GIG〕</div>
-  <div class="kat-sub">Geser ke samping untuk lihat semua</div>
+  <div class="kat-sub">Pilih game favorit kamu</div>
   <div class="chips" id="gigFilter">
    <button type="button" class="chip on" data-u="default">Semua</button>
    <button type="button" class="chip" data-u="murah">Termurah</button>
@@ -610,7 +620,7 @@ const REKENING={
 // Gambar QR QRIS statis dari aplikasi merchant. Ganti nama file sesuai file kamu.
 
 // Label HOT dan TRENDING. Isi sesuai nama gig di katalog (harus persis sama).
-const HOT_LIST=["Blox Fruit","CDID","Drag Simulator","Fish It","Evade"];
+const HOT_LIST=["Drag Simulator","Blox Fruit","CDID","Fish It","Evade"];
 const TREND_LIST=["Drag Simulator"];
 
 // KATEGORI PILIHAN. aksi: "gt" | "robux" | "katalog" | "item" | "soon"
@@ -630,8 +640,8 @@ function buat(n,awalan,harga){
 // Gig utama (stok 0 = habis dulu)
 // img = nama file gambar persis seperti di folder (termasuk huruf besar/kecil dan spasi)
 const PRODUK_UTAMA=[
- {id:"fishit",     nama:"Fish It",        stok:0, terjual:0, img:"noFilter.webp",         varian:[{nama:"Azure Crate",harga:11227},{nama:"Small Luck",harga:5200},{nama:"VIP Pack",harga:44945},{nama:"Elderwood Crate",harga:10197},{nama:"X2 Server Boost (1 Jam)",harga:10197},{nama:"Extra Luck",harga:24990},{nama:"10x Ability Spin",harga:49490},{nama:"Pirate Crate",harga:11227},{nama:"More Mutation",harga:30090},{nama:"Advanced Luck",harga:55045},{nama:"X1 Spin Wheel",harga:8216},{nama:"Double XP",harga:20085},{nama:"X8 Server Boost (6 Jam)",harga:129987},{nama:"Mini Hoverboat",harga:22950},{nama:"X8 Server Boost 12 Jam",harga:200889},{nama:"x2 → x4 Server Boost",harga:40392},{nama:"Sell Anywhere",harga:32130},{nama:"Azure Crate 5x",harga:55045},{nama:"25x Ability Spin",harga:123725},{nama:"X5 Spins Wheel",harga:40290},{nama:"X10 Spins Wheel",harga:79790},{nama:"Hyper Boat Pack",harga:100899},{nama:"X8 Server Boost (24 Jam)",harga:402687},{nama:"X8 Server Boost (48 Jam)",harga:803556}]},
- {id:"dragdriver", nama:"Drag Simulator", stok:0, terjual:0,    img:"drag_simulator.webp",        varian:[
+ {id:"fishit",     nama:"Fish It",        stok:999, terjual:0, img:"noFilter.webp",         varian:[{nama:"Azure Crate",harga:11227},{nama:"Small Luck",harga:5200},{nama:"VIP Pack",harga:44945},{nama:"Elderwood Crate",harga:10197},{nama:"X2 Server Boost (1 Jam)",harga:10197},{nama:"Extra Luck",harga:24990},{nama:"10x Ability Spin",harga:49490},{nama:"Pirate Crate",harga:11227},{nama:"More Mutation",harga:30090},{nama:"Advanced Luck",harga:55045},{nama:"X1 Spin Wheel",harga:8216},{nama:"Double XP",harga:20085},{nama:"X8 Server Boost (6 Jam)",harga:129987},{nama:"Mini Hoverboat",harga:22950},{nama:"X8 Server Boost 12 Jam",harga:200889},{nama:"x2 → x4 Server Boost",harga:40392},{nama:"Sell Anywhere",harga:32130},{nama:"Azure Crate 5x",harga:55045},{nama:"25x Ability Spin",harga:123725},{nama:"X5 Spins Wheel",harga:40290},{nama:"X10 Spins Wheel",harga:79790},{nama:"Hyper Boat Pack",harga:100899},{nama:"X8 Server Boost (24 Jam)",harga:402687},{nama:"X8 Server Boost (48 Jam)",harga:803556}]},
+ {id:"dragdriver", nama:"Drag Simulator", stok:999, terjual:0,    img:"drag_simulator.webp",        varian:[
    {nama:"Exclusive Rims",harga:8216},
    {nama:"500 Juta Cash",harga:40698},
    {nama:"50 Juta Cash",harga:6136},
@@ -647,8 +657,8 @@ const PRODUK_UTAMA=[
    {nama:"Backfire Pro Pass",harga:6136},
    {nama:"2x Paycheck",harga:50399}
  ]},
- {id:"evade",      nama:"Evade",          stok:0, terjual:0,    img:"noFilter (1).webp",     varian:[{nama:"Music Carry Pack 1",harga:35700},{nama:"Emote Pack",harga:35700},{nama:"Classic",harga:50500},{nama:"Music Emote Pack 2",harga:50500},{nama:"Retro Cosmetics",harga:50500},{nama:"Boombox",harga:30600},{nama:"Music Emote Pack 1",harga:50500},{nama:"Animal Set",harga:50500},{nama:"+6 Emote",harga:30600},{nama:"Red Flame Boombox Skin",harga:10300},{nama:"Carry Pack 2",harga:35700},{nama:"Military Set",harga:70700},{nama:"Crystalline",harga:60600},{nama:"Warp Aura Boombox Skin",harga:30600},{nama:"Amethyst Aura Boombox Skin",harga:30600},{nama:"Gold Rush Boombox Skin",harga:20400},{nama:"Worlds Collide",harga:35700},{nama:"Amber Aura Boombox Skin",harga:60600},{nama:"Chromatic Aura Boombox Skin",harga:121200},{nama:"Emerald Aura Boombox Skin",harga:30600},{nama:"Future Set",harga:40400},{nama:"Geometric Aura Boombox Skin",harga:80800},{nama:"Topaz Aura Boombox Skin",harga:60600}]},
- {id:"bloxfruit",  nama:"Blox Fruit",     stok:0, terjual:0,    img:"blox_fruit.webp",          varian:buat(53,"Blox Fruit",48150)}
+ {id:"evade",      nama:"Evade",          stok:999, terjual:0,    img:"noFilter (1).webp",     varian:[{nama:"Music Carry Pack 1",harga:35700},{nama:"Emote Pack",harga:35700},{nama:"Classic",harga:50500},{nama:"Music Emote Pack 2",harga:50500},{nama:"Retro Cosmetics",harga:50500},{nama:"Boombox",harga:30600},{nama:"Music Emote Pack 1",harga:50500},{nama:"Animal Set",harga:50500},{nama:"+6 Emote",harga:30600},{nama:"Red Flame Boombox Skin",harga:10300},{nama:"Carry Pack 2",harga:35700},{nama:"Military Set",harga:70700},{nama:"Crystalline",harga:60600},{nama:"Warp Aura Boombox Skin",harga:30600},{nama:"Amethyst Aura Boombox Skin",harga:30600},{nama:"Gold Rush Boombox Skin",harga:20400},{nama:"Worlds Collide",harga:35700},{nama:"Amber Aura Boombox Skin",harga:60600},{nama:"Chromatic Aura Boombox Skin",harga:121200},{nama:"Emerald Aura Boombox Skin",harga:30600},{nama:"Future Set",harga:40400},{nama:"Geometric Aura Boombox Skin",harga:80800},{nama:"Topaz Aura Boombox Skin",harga:60600}]},
+ {id:"bloxfruit",  nama:"Blox Fruit",     stok:999, terjual:0,    img:"blox_fruit.webp",          varian:buat(53,"Blox Fruit",48150)}
 ];
 
 // Gig baru: [nama, jumlah pilihan, nama file gambar]
@@ -909,37 +919,256 @@ const GIG_VARIAN={
   ["Appraise Anywhere",50399],
   ["Appraisers Luck",50399],
   ["RoboChomp! Rod Skin",161499]
+ ],
+ "The Forge":[
+  ["Medium Cash Pack",40698],
+  ["Forge Anywhere",55449],
+  ["Advanced Cash Pack",70599],
+  ["Huge Cash Pack",121099],
+  ["Miner Totem",7800],
+  ["Small Cash Pack",18025],
+  ["5 Rerolls",30600],
+  ["Supporter",38658],
+  ["Xp Totem",5096],
+  ["Luck Totem",7800],
+  ["Vitality Totem",7800],
+  ["Warrior Totem",7800],
+  ["Fast Forge",30498],
+  ["Double Storage",25398],
+  ["Better Forge",50399],
+  ["Sell Anywhere",35598],
+  ["10 Rerolls",58075],
+  ["1 Reroll",7800],
+  ["Tiny Cash Pack",5096]
+ ],
+ "Sniper Arena":[
+  ["500 Cash",5200],
+  ["2.500 Cash",25500],
+  ["7.500 Cash",75750],
+  ["1200 Credits",4160],
+  ["VIP",40698],
+  ["19.800 Credits",60600],
+  ["25.000 Cash",252500],
+  ["6.300 Credits",20400],
+  ["Full Sniper Bundle",100899],
+  ["34.500 Credits",101000],
+  ["72.000 Credits",202000],
+  ["Full Knife Bundle",252399],
+  ["150.000 Credits",404000],
+  ["75.000 Cash",757500]
+ ],
+ "Ride Storm":[
+  ["2x Cash Boost",3016],
+  ["10000 Cash",4056],
+  ["Paychecks",7176],
+  ["25000 Cash",8216],
+  ["50000 Cash",15347],
+  ["Starter Pack",15347],
+  ["RSBK Expansion",15347],
+  ["75000 Cash",19467],
+  ["Double Cash",25500],
+  ["200000 Cash",51510],
+  ["Police Pack",60499],
+  ["VIP",70700],
+  ["500000 Cash",95950],
+  ["Tuned Bikes Pack",100899],
+  ["1000000 Cash",176750]
+ ],
+ "Rivals":[
+  ["x1 Skin Case 3",25398],
+  ["Starter Bundle",5096],
+  ["x1 Skin Case 2",25398],
+  ["Key Bundle",5096],
+  ["x1 Skin Case",25398],
+  ["Mega Key Bundle",20497],
+  ["x3 Skin Case 2",73124],
+  ["x3 Skin Case 3",73124],
+  ["Prop Bundle",83224],
+  ["Contraband Bundle",100899],
+  ["RPG Bundle",12772],
+  ["Super Key Bundle",45349],
+  ["Prime Bundle",60499],
+  ["Exogun Bundle",65549],
+  ["Classic Bundle",116049],
+  ["Energy Bundle",131199],
+  ["x3 Skin Case",73124],
+  ["Heavy Duty Bundle",191799],
+  ["Nostalgia Bundle",131199],
+  ["Ultra Key Bundle",222099],
+  ["Pixel Burst",55449],
+  ["Pixel Flashbang",55449],
+  ["Pixel Handgun",55449],
+  ["Pixel Katana",55449],
+  ["Balloon Axe",60499],
+  ["Balloon Bow",60499],
+  ["Balloon Launcher",60499],
+  ["Paintballoon Gun",60499],
+  ["Extinguisher",63024],
+  ["Pizza Box",63024],
+  ["Street Sign",63024],
+  ["Toaster",63024],
+  ["Pixel Bundle",65549],
+  ["Ban Hammer",70599],
+  ["Hyperlaser Guns",70599],
+  ["Linked Sword",70599],
+  ["Rocket Launcher",70599],
+  ["Balloon Bundle",80699],
+  ["+10 Season Pass Levels",100899],
+  ["Legendary Key Bundle",504899]
+ ],
+ "Forest Market":[
+  ["Coins +50%",10197],
+  ["Boombox",15347],
+  ["EXP +50%",5200],
+  ["Faster Cooking",7280],
+  ["Roomy Pen",15450],
+  ["2x Loot",5200],
+  ["Shadow Cook",25398],
+  ["VIP Gamepass",40400],
+  ["Blessed Furnace",4056],
+  ["Blacksmith Subscription",15347],
+  ["Skilled Breeder",25500],
+  ["Earth's Blessing",40698],
+  ["Cook Slots +5",10197],
+  ["Custom Title",80699],
+  ["40 Spirit Shards",5096],
+  ["Devil's Furnace",5096],
+  ["Legendary Pickaxe Rental +10",6136],
+  ["Legendary Axe Rental +10",6136],
+  ["3.600 Coins",6760],
+  ["Legendary Rental Bundle +10",9167],
+  ["Blessed Trough",10197],
+  ["Blessed Tray",13287],
+  ["9.500 Coins",15347],
+  ["X2 Spirit Shards",15347],
+  ["Roomy Workshop",15347],
+  ["150 Spirit Shards",15347],
+  ["400 Spirit Shards",35598],
+  ["26.000 Coins",38658],
+  ["60.000 Coins",80699]
+ ],
+ "Ride a Pet":[
+  ["Infinite Radar",40698],
+  ["x1 Giant Egg",5096],
+  ["x1 Halloween Egg",10197],
+  ["x10 Halloween Egg",80699],
+  ["x3 Giant Egg",15347],
+  ["x3 Halloween Egg",25398],
+  ["x10 Giant Egg",40698],
+  ["x50 Giant Egg",151399],
+  ["x50 Halloween Egg",353399]
+ ],
+ "Hypershot":[
+  ["67 Bundle",8320],
+  ["Starter Pack",5096],
+  ["x1 Chest",20497],
+  ["VIP",30498],
+  ["x1 Mythical Cases",10197],
+  ["x3 Chest",60600],
+  ["Lucky",25398],
+  ["Rainbow bullets",20497],
+  ["Pizza Party",40698],
+  ["x10 Mythical Cases",80699],
+  ["5x Revives",5096],
+  ["20x Revives",10197],
+  ["The Essentials",80699],
+  ["Starcharm Bundle",85850],
+  ["Slime Bundle",85850],
+  ["The Big Guns",98475],
+  ["x20 Chest",399960]
+ ],
+ "Jailbreak":[
+  ["Duffel Bag",35190],
+  ["Pro Garage",45450],
+  ["Crime Boss",40400],
+  ["VIP",75750],
+  ["Swat Team",40400],
+  ["VIP Trading",35700],
+  ["Car Stereo (Radio)",20400]
+ ],
+ "Jujutsu Shenanigans":[
+  ["Awakening Outfits",10300],
+  ["Custom Kill Sound",10300],
+  ["Early Access",30600],
+  ["x1 Random Emote",2600],
+  ["x10 Random Emotes",25500],
+  ["More Emote Slots",15450],
+  ["Second Emote Page",18025],
+  ["x1 Random Skin",2600],
+  ["100 Candies",5096],
+  ["Random Victory Slash",10300],
+  ["x5 Random Emotes",12875],
+  ["+1 Emote Page",20400],
+  ["x10 Random Skin",25500],
+  ["More Build Saves",12875],
+  ["x5 Random Skins",12875],
+  ["1000 Candies",45349],
+  ["+1 Upload Slot",5200]
+ ],
+ "King Legacy":[
+  ["+1 Fruit Storage",38250],
+  ["2X Exp 1 Hour",9167],
+  ["Race Rerolls",7800],
+  ["2X Money",101000],
+  ["Legacy Pose",35700],
+  ["Refund Stats",2600],
+  ["2X Drop",75750],
+  ["2X Exp 15 Mins",2600],
+  ["2X Exp 4 Hour",25398],
+  ["Night Blade",101000],
+  ["500 Gem",151500],
+  ["Pteranodon",330775],
+  ["$100K",5200],
+  ["25 Gem",12257],
+  ["$500K",20497],
+  ["Spike",30600],
+  ["$1,5M",35598],
+  ["Giraffe",35700],
+  ["125 Gem",45349],
+  ["$3M",50399],
+  ["Gate",237350],
+  ["Fruit Position",252500],
+  ["Conqueror Ability",252500],
+  ["1500 Gem",338249],
+  ["$10M",100899],
+  ["+1 Slot (Passive)",101000],
+  ["Light",121200],
+  ["2X Exp 24 Hour",131199],
+  ["Coffin Boat",50500],
+  ["2X Exp 12 Hour",70599],
+  ["250 Gem",83325],
+  ["Leopard",95950]
  ]
 };
 
 // STOK GIG BARU per nama gig. Kalau tidak diisi = 0 (OFF / Habis). Isi angka > 0 untuk menyalakan.
 // Contoh: "Brookhaven":3
 const GIG_STOK={
- "99 Night the Forest":0,
- "Blade Ball":0,
- "Blue Lock":0,
- "Break and Steal Egg":0,
- "Brookhaven":0,
- "Bus Explorer Indonesia":0,
- "CDID":0,
- "Dandys World":0,
- "Doors":0,
- "Dress To Impress":0,
- "Edriving Empire":0,
- "Xpedition Antarctica":0,
- "Fisch":0,
- "Forest Market":0,
- "Forsaken":0,
- "Heroes Battleground":0,
- "Hypershot":0,
- "Jailbreak":0,
- "Jujutsu Shenanigans":0,
- "King Legacy":0,
- "Rivals":0,
- "Ride a Pet":0,
- "Ride Storm":0,
- "Sniper Arena":0,
- "The Forge":0
+ "99 Night the Forest":999,
+ "Blade Ball":999,
+ "Blue Lock":999,
+ "Break and Steal Egg":999,
+ "Brookhaven":999,
+ "Bus Explorer Indonesia":999,
+ "CDID":999,
+ "Dandys World":999,
+ "Doors":999,
+ "Dress To Impress":999,
+ "Edriving Empire":999,
+ "Xpedition Antarctica":999,
+ "Fisch":999,
+ "Forest Market":999,
+ "Forsaken":999,
+ "Heroes Battleground":999,
+ "Hypershot":999,
+ "Jailbreak":999,
+ "Jujutsu Shenanigans":999,
+ "King Legacy":999,
+ "Rivals":999,
+ "Ride a Pet":999,
+ "Ride Storm":999,
+ "Sniper Arena":999,
+ "The Forge":999
 };
 
 const TERJUAL={
@@ -1218,7 +1447,7 @@ function renderKatalog(){
 
   const badge=document.createElement("span");
   badge.className="badge"+(habis?" bad":"");
-  badge.textContent=habis?"Habis":"Stok: "+p.stok;
+  badge.textContent=habis?"Habis":(p.stok>=999?"ON":"Stok: "+p.stok);
 
   const h=document.createElement("h3");h.textContent=p.nama;h.title=p.nama;
   const sold=document.createElement("div");sold.className="sold";sold.textContent="Terjual: "+p.terjual;
@@ -1286,7 +1515,7 @@ function renderItem(){
   if(p.po){const po=document.createElement("span");po.className="po";po.textContent="PO 4-5 HARI";thumb.appendChild(po);}
   const badge=document.createElement("span");
   badge.className="badge"+(habis?" bad":"");
-  badge.textContent=habis?"Habis":"Stok: "+p.stok;
+  badge.textContent=habis?"Habis":(p.stok>=999?"ON":"Stok: "+p.stok);
 
   const h=document.createElement("h3");h.className="l2";h.textContent=p.nama;h.title=p.nama;
   const dash=document.createElement("div");dash.className="dash";
@@ -1888,11 +2117,15 @@ function renderTrending(){
   const th=document.createElement("div");th.className="tth";
   if(p.img){
    const im=document.createElement("img");im.alt=p.nama;im.loading="lazy";
-   im.onerror=()=>{im.remove();th.textContent=p.nama;};
+   im.onerror=()=>{im.remove();if(!th.querySelector(".tfb")){const f=document.createElement("span");f.className="tfb";f.textContent=p.nama;th.prepend(f);}};
    im.src=p.img;th.appendChild(im);
   }else{
-   th.textContent=p.nama;
+   const f=document.createElement("span");f.className="tfb";f.textContent=p.nama;th.appendChild(f);
   }
+
+  const hb=document.createElement("span");hb.className="hot";hb.textContent="HOT";th.appendChild(hb);
+  const ob=document.createElement("span");ob.className="badge"+(habis?" bad":"");ob.textContent=habis?"Habis":(p.stok>=999?"ON":"Stok: "+p.stok);th.appendChild(ob);
+  if(TREND_LIST.includes(p.nama)){const tr=document.createElement("span");tr.className="trend";tr.textContent="TRENDING #1";th.appendChild(tr);}
 
   const body=document.createElement("div");body.className="tbody";
   const t=document.createElement("b");t.textContent=p.nama;
