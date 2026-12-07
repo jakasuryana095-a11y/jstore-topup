@@ -1,43 +1,2161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JSTORE — Top Up Game</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSTORE - GIFT IN GAME, Item, Growtopia & Roblox</title>
+<meta name="description" content="JSTORE: top up Growtopia (BGL & DL), Robux, Gift In Game, dan Item Limited Roblox. Proses cepat, aman, terpercaya.">
+<meta name="theme-color" content="#1f4fd6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JSTORE - Gift In Game, Item, Growtopia & Roblox">
+<meta property="og:description" content="Proses cepat · Aman · Terpercaya. Online 09.00 – 24.00 WIB.">
+<meta property="og:image" content="https://jakasuryana095-a11y.github.io/jstore-topup/JSTORE_logo.jpg">
+<meta property="og:url" content="https://jakasuryana095-a11y.github.io/jstore-topup/">
+<meta property="og:site_name" content="JSTORE">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JSTORE - Gift In Game, Item, Growtopia & Roblox">
+<meta name="twitter:description" content="Proses cepat · Aman · Terpercaya. Online 09.00 – 24.00 WIB.">
+<meta name="twitter:image" content="https://jakasuryana095-a11y.github.io/jstore-topup/JSTORE_logo.jpg">
+<link rel="canonical" href="https://jakasuryana095-a11y.github.io/jstore-topup/">
+<link rel="apple-touch-icon" href="JSTORE_logo.jpg">
+<link rel="icon" href="JSTORE_logo.jpg">
 <style>
-:root{--bg:#08070d;--panel:#12101c;--panel2:#191528;--purple:#9b5cff;--pink:#d65cff;--muted:#aaa3bd;--line:#2b2440;--white:#f8f5ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#32145a 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif}
-header{position:sticky;top:0;z-index:4;background:#090711df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--purple)}nav{display:flex;gap:18px}a{color:var(--muted);text-decoration:none;font-size:14px}a:hover{color:white}
-.wrap{max-width:1120px;margin:auto;padding:38px 22px 80px}.hero{padding:48px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}.eyebrow{color:#c69cff;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:14px 0}.hero h1 span{background:linear-gradient(90deg,#fff,#b77aff);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:560px;line-height:1.7}.hero-card{background:linear-gradient(145deg,#211538,#100d18);border:1px solid #49316b;border-radius:24px;padding:28px;box-shadow:0 20px 70px #8d3dff20}.hero-card strong{font-size:34px;display:block}.hero-card small{color:var(--muted)}.glow{height:8px;border-radius:9px;background:linear-gradient(90deg,#7b39ff,#e05cff);margin-top:24px;box-shadow:0 0 24px #a34cff}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.layout{display:grid;grid-template-columns:1fr 360px;gap:20px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.game{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:16px;cursor:pointer;transition:.2s;text-align:left;color:white}.game:hover,.game.active{border-color:var(--purple);background:#201632;transform:translateY(-2px);box-shadow:0 8px 30px #9b5cff18}.game .emoji{font-size:27px}.game b{display:block;margin-top:12px}.game small{color:var(--muted)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.panel h3{margin:0 0 18px}.field{margin:13px 0}.field label{display:block;color:#c9c1d8;font-size:12px;margin-bottom:7px}.field input,.field select{width:100%;background:#090811;border:1px solid #39304e;border-radius:10px;color:white;padding:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--purple)}.price{font-size:23px;font-weight:800;margin:18px 0}.btn{width:100%;border:0;border-radius:11px;padding:14px;background:linear-gradient(90deg,#793cff,#c34cff);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #943cff30}.btn:disabled{opacity:.45;cursor:not-allowed}.hint{font-size:12px;color:var(--muted);line-height:1.6}.notice{padding:12px;border:1px solid #59417a;background:#1c142b;border-radius:10px;color:#d8c6f5;font-size:13px;margin-top:12px;display:none}.admin{margin-top:40px}.admin summary{cursor:pointer;color:#c69cff;font-weight:700}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-row{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr 110px 65px;gap:8px;align-items:center}.admin-row input{width:100%;background:#090811;color:white;border:1px solid var(--line);padding:8px;border-radius:8px}.status{color:#c69cff;font-size:12px}.footer{border-top:1px solid var(--line);padding:25px;color:var(--muted);text-align:center;font-size:12px}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}nav{gap:10px}.admin-grid{grid-template-columns:1fr}}
+:root{
+ --bg-2:#071535;--bg-3:#050d24;--card:#142a5c;--card-2:#1d3a7a;
+ --line:#2f4a9a;--blue:#5aa8ff;--blue-2:#2f7dff;--blue-3:#1f4fd6;
+ --muted:#b9cbf0;--soft:#e0ebff;--accent:#7fe3ff;--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:#fff;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+ background:radial-gradient(900px 500px at 50% -10%,#2f7dff55,transparent 70%),radial-gradient(circle at 15% 0,#1d3f8f,#0b1a4a 45%,var(--bg-3));
+ background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.hide{display:none!important}
+
+/* ---------- Background anime bergerak (tipis) ---------- */
+.bg-anim{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-anim>*{position:absolute;will-change:transform,opacity}
+.bg-anim .b{border-radius:50%}
+.bg-anim .b1{width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,#2f7dff40,transparent 65%);animation:bgA 26s ease-in-out infinite alternate}
+.bg-anim .b2{width:60vmax;height:60vmax;right:-20vmax;top:25vh;background:radial-gradient(circle,#3f8cff2a,transparent 65%);animation:bgB 30s ease-in-out infinite alternate}
+.bg-anim .moon{width:min(90px,22vw);aspect-ratio:1;right:9vw;top:13vh;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff 0,#dfe9ff 35%,#9db8ff 70%,transparent 72%);box-shadow:0 0 50px 14px #7fe3ff33;opacity:.2;animation:bgMoon 9s ease-in-out infinite alternate}
+.bg-anim .gif{inset:0;width:100%;height:100%;object-fit:cover;opacity:.1}
+.bg-anim .star{width:2px;height:2px;border-radius:50%;background:#fff;animation:bgTw 4s ease-in-out infinite}
+.bg-anim .cloud{height:70px;border-radius:50%;background:radial-gradient(ellipse at center,#b9cbf026,transparent 70%);animation:bgCloud linear infinite}
+.bg-anim .sk{top:-4vh;width:9px;height:9px;border-radius:150% 0 150% 0;background:#ffb7d5;opacity:0;animation:bgSakura linear infinite}
+.bg-anim .shoot{width:110px;height:1.5px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;transform:rotate(-30deg);animation:bgShoot linear infinite}
+@keyframes bgA{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes bgB{to{transform:translate(-16vmax,-12vmax) scale(1.2)}}
+@keyframes bgMoon{to{opacity:.3}}
+@keyframes bgTw{0%,100%{opacity:.08}50%{opacity:.6}}
+@keyframes bgCloud{from{transform:translateX(-45vw)}to{transform:translateX(145vw)}}
+@keyframes bgSakura{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:.35}50%{transform:translate3d(-9vw,52vh,0) rotate(200deg)}90%{opacity:.25}100%{transform:translate3d(5vw,108vh,0) rotate(400deg);opacity:0}}
+@keyframes bgShoot{0%{transform:translate(0,0) rotate(-30deg);opacity:0}2%{opacity:.7}9%{transform:translate(-55vw,32vw) rotate(-30deg);opacity:0}100%{transform:translate(-55vw,32vw) rotate(-30deg);opacity:0}}
+.hero,.wrap{position:relative}
+.jam{margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:.3px}
+
+/* ---------- Header (full biru) ---------- */
+header.top{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#2f7dff,#1f4fd6);border-bottom:1px solid #5aa8ff;box-shadow:0 6px 20px #0b1a4a88}
+.top .in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.brand img,.brand .fb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;border:2px solid #ffffff55}
+.brand .fb{display:flex;align-items:center;justify-content:center;background:#0b1a4a;font-weight:800;color:#fff}
+.brand b{font-size:20px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:1px}
+.brand b span{color:#d5e6ff}
+.iconbtn{width:46px;height:46px;border-radius:14px;border:1px solid #ffffff55;background:#ffffff1f;color:#fff;font-size:20px;cursor:pointer;position:relative;flex-shrink:0}
+.iconbtn .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ff4d6d;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.menu-dd{position:absolute;right:16px;top:70px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 14px 34px #00000070}
+.menu-dd a{color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.menu-dd a:hover{background:var(--card-2)}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:34px 18px 10px}
+.hero h1{font-size:30px;margin:0 0 6px;font-weight:800}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);margin:0;font-size:14px}
+.status{display:inline-flex;gap:8px;align-items:center;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;margin-top:14px}
+.statcard{display:none;align-items:center;gap:14px;margin:14px auto 0;max-width:420px;background:#12294a;border:1px solid #1f4a7a;border-radius:20px;padding:14px 16px;text-align:left}
+.statcard.show{display:flex}
+.statcard .st-info{flex:1;font-size:13px;color:#9fb4d0}
+.statcard .st-info b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.statcard button{background:#0f2540;color:#fff;border:1px solid #1f6fb5;border-radius:12px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.status.closed{background:#3a0d16;border-color:#a32a45;color:#ff8da3}
+.status.closed .dot{background:#ff4d6d}
+.dot{width:9px;height:9px;border-radius:50%;background:#2cff8a}
+
+.giveaway{display:block;max-width:300px;margin:18px auto 6px;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px #00000070;transition:transform .15s}
+.giveaway:hover{transform:translateY(-2px)}
+.giveaway img{display:block;width:100%;height:auto}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:960px;margin:0 auto;padding:10px 16px 120px}
+.sec-title{font-size:20px;font-weight:800;margin:26px 4px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-title small{font-size:13px;color:var(--muted);font-weight:500}
+.card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 12px 32px #00000033}
+h1.sm{font-size:22px;margin:0 0 14px;font-weight:800;line-height:1.25}
+h1.sm span{color:var(--accent)}
+h2{font-size:18px;margin:0 0 12px;font-weight:700}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- Banner slider (auto ganti) ---------- */
+.slider{max-width:320px;margin:18px auto 6px}
+.slider .win{overflow:hidden;border-radius:20px;box-shadow:0 14px 34px #00000070}
+.slides{display:flex;transition:transform .5s ease}
+.slide{flex:0 0 100%;display:block}
+.slide img{display:block;width:100%;height:auto}
+.sdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.sdot{width:8px;height:8px;border-radius:50%;border:0;background:#ffffff55;padding:0;cursor:pointer;transition:width .3s}
+.sdot.on{background:var(--accent);width:20px;border-radius:99px}
+
+/* ---------- Trending Now (2 kolom, kartu putih, gambar lebar di atas) ---------- */
+.trend-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:6px 0 4px;-webkit-overflow-scrollbar:none}
+.trend-grid::-webkit-scrollbar{height:6px}
+.trend-grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.tcard{flex:0 0 220px;scroll-snap-align:start;background:linear-gradient(180deg,#15306e,#0c2050);color:#fff;border:1px solid var(--line);border-radius:18px;padding:0;display:flex;flex-direction:column;align-items:stretch;cursor:pointer;text-align:left;box-shadow:0 8px 20px #00000055;min-width:0;overflow:hidden;transition:transform .15s}
+.tcard:hover{transform:translateY(-2px)}
+.tcard:disabled{opacity:.8;cursor:not-allowed;transform:none}
+.tth{position:relative;width:100%;aspect-ratio:16/9;background:#0c2050;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;text-align:center;padding:0;line-height:1.2;overflow:hidden}
+.tth img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border:0}
+.tth:not(:has(img)){background:linear-gradient(135deg,#2f7dff,#1f4fd6);color:#fff}
+.tbody{padding:10px 12px 12px;min-width:0}
+.tbody b{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbody small{display:block;font-size:12px;color:#9db8ff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){.tbody b{font-size:13px}}
+
+/* ---------- Kategori Pilihan ---------- */
+.kat-title{font-size:18px;font-weight:800;margin:8px 4px 2px}
+.kat-sub{font-size:12px;color:var(--muted);margin:0 4px 12px}
+.kat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.ic-s{width:22px;height:22px;border-radius:6px;object-fit:contain;vertical-align:middle}
+.kat .ki img{width:34px;height:34px;border-radius:8px;object-fit:contain}
+.kat{position:relative;background:linear-gradient(180deg,#15306e,#0c2050);border:1px solid var(--line);border-radius:16px;padding:14px 12px 12px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff;text-align:left;transition:transform .15s,border-color .15s;overflow:hidden}
+.kat:hover{transform:translateY(-2px);border-color:var(--blue)}
+.kat:disabled{opacity:.6;cursor:not-allowed;transform:none;border-color:var(--line)}
+.kat .kn{font-size:13px;font-weight:700}
+.kat .ki{font-size:30px;margin-top:6px;line-height:1}
+.kat .kpromo{position:absolute;top:8px;right:8px;font-size:9px;font-weight:800;padding:3px 7px;border-radius:99px;background:#e5393a;color:#fff;white-space:nowrap}
+.kat .kpromo.soon{background:#5b6b9a}
+.kat .kpromo.ok{background:#1f8f6a}
+
+/* ---------- Katalog GIFT IN GAME (geser ke samping) ---------- */
+.grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.grid::-webkit-scrollbar{height:6px}
+.grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.prod{flex:0 0 150px;scroll-snap-align:start;background:linear-gradient(180deg,#15306e,#0c2050);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.prod:hover{transform:translateY(-2px);border-color:var(--blue)}
+.thumb{position:relative;aspect-ratio:1/1;border-radius:12px;background:#0c0a24;border:1px solid #ffffff14;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.fb{background:radial-gradient(circle at 50% 40%,#ff3b5c,#7a0f25 75%)}
+.thumb.fb::after{content:attr(data-label);color:#fff;font-weight:800;font-size:12px;letter-spacing:.5px;text-align:center;padding:0 8px;line-height:1.2}
+.badge{position:absolute;top:6px;right:6px;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:700;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;white-space:nowrap}
+.badge.bad{background:#3a0d16;border-color:#a32a45;color:#ff8da3}
+.hot{position:absolute;top:6px;left:6px;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.5px;background:#e5393a;color:#fff;box-shadow:0 2px 6px #00000066;z-index:2}
+.trend{position:absolute;bottom:6px;left:6px;padding:3px 8px;border-radius:6px;font-size:9px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#2f7dff,#1f4fd6);color:#fff;box-shadow:0 2px 6px #00000066;z-index:2}
+.prod h3{margin:10px 0 2px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sold{font-size:11px;color:var(--muted);font-weight:600}
+.pilihan{font-size:11px;color:var(--accent);font-weight:700;margin-top:1px}
+.dash{border-top:1px dashed #3b63d680;margin:8px 0}
+.from{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.8px}
+.harga{font-size:16px;font-weight:800;color:var(--blue);margin:1px 0 8px}
+.row{display:flex;gap:6px;margin-top:auto}
+.pilih{flex:1;border:0;border-radius:11px;padding:9px 6px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));cursor:pointer;box-shadow:0 6px 14px #2f7dff40}
+.cartbtn{width:38px;border-radius:11px;border:1px solid var(--line);background:var(--bg-2);color:#fff;font-size:13px;cursor:pointer}
+.prod button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.prod h3.l2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3}
+.po{position:absolute;bottom:6px;left:6px;max-width:calc(100% - 12px);white-space:nowrap;padding:3px 8px;border-radius:6px;font-size:9px;font-weight:800;letter-spacing:.3px;background:linear-gradient(90deg,#f59e0b,#d97706);color:#fff;box-shadow:0 2px 6px #00000066;z-index:2}
+
+
+/* ---------- Katalog Gamepass: 2 kolom, foto besar penuh ---------- */
+#grid,#gridItem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;scroll-snap-type:none;padding:4px 0 12px}
+#grid.hide,#gridItem.hide{display:none}
+#grid .prod,#gridItem .prod{flex:none;padding:0 0 12px;overflow:hidden;min-width:0}
+#grid .prod>*:not(.thumb),#gridItem .prod>*:not(.thumb){margin-left:10px;margin-right:10px}
+#grid .thumb,#gridItem .thumb{aspect-ratio:1/1;border:0;border-radius:0}
+#grid .prod h3,#gridItem .prod h3{margin-top:10px}
+#grid .kosong,#gridItem .kosong{grid-column:1/-1}
+
+/* ---------- Sheet pilihan varian ---------- */
+.overlay{position:fixed;inset:0;background:#00000099;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:80vh;max-height:80dvh;background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+.sheet-head b{font-size:17px}
+.sheet-head button{background:var(--bg-2);border:1px solid var(--line);color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:16px;flex-shrink:0}
+.sheet-list{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:#fff;cursor:pointer;text-align:left;width:100%}
+.opt:hover{border-color:var(--blue)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt .on-nama{font-weight:700;font-size:15px}
+.opt .on-harga{font-weight:800;color:var(--accent);font-size:14px;white-space:nowrap}
+
+/* ---------- Keranjang ---------- */
+.kosong{text-align:center;color:var(--muted);font-size:14px;padding:18px 0}
+.citem{display:flex;align-items:center;gap:10px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.citem .cn{flex:1;min-width:0}
+.citem .cn b{display:block;font-size:14px}
+.citem .cn small{color:var(--accent);font-size:12px}
+.qbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:#fff;font-size:18px;cursor:pointer}
+.qv{min-width:26px;text-align:center;font-weight:800}
+.del{background:none;border:0;color:#ff8da3;cursor:pointer;font-size:18px;padding:4px}
+.ctotal{display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;font-size:14px;color:var(--soft)}
+.ctotal b{font-size:22px;color:var(--accent)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;cursor:pointer;margin-top:12px;box-shadow:0 8px 20px #2f7dff40}
+
+/* ---------- Top up Robux ---------- */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.pc{background:linear-gradient(180deg,#1b3fa0,#16379a);border:1px solid #3b63d6;border-radius:16px;padding:16px}
+.pc.wide{grid-column:1/-1}
+.pc .p{font-size:24px;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:15px;font-weight:600}
+.ic{width:38px;height:38px;object-fit:contain;border-radius:10px;flex-shrink:0}
+.rbshow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rbshow .gif{width:96px;height:96px;object-fit:cover;border-radius:14px;border:2px solid var(--blue);box-shadow:0 6px 16px #2f7dff40;flex-shrink:0}
+.rbshow .rbtxt{flex:1;min-width:180px}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;padding:12px;border-radius:12px;border:0;background:transparent;color:var(--soft);font-weight:700;font-size:15px;cursor:pointer}
+.tab img{width:24px;height:24px;border-radius:6px;object-fit:cover}
+.tab.on{background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;box-shadow:0 6px 16px #2f7dff50}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;color:#fff}
+.it.on{border:2px solid var(--blue);background:var(--card-2)}
+.it b{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:6px;font-weight:700}
+.it .pr{color:var(--accent);font-weight:700;font-size:14px;display:block}
+label{display:block;margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--soft)}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #3b63d6;background:var(--bg-3);color:#fff;font-size:15px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2f7dff33}
+.qty{display:flex;gap:10px;align-items:center}
+.qty button{width:50px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:#fff;font-size:22px;cursor:pointer;flex-shrink:0}
+.qty input{text-align:center;font-weight:700;font-size:17px}
+.sum{border:1px dashed #5b7be0;border-radius:16px;padding:16px;margin-top:18px}
+.sum div{display:flex;justify-content:space-between;align-items:center;margin:6px 0;font-size:14px;color:var(--soft)}
+.sum .t{font-size:24px;font-weight:800;color:var(--accent)}
+.sum b{color:#fff}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pm{background:var(--bg-2);border:2px solid var(--line);border-radius:14px;height:62px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px;cursor:pointer;color:#fff;font-weight:700;font-size:15px}
+.pm img{max-height:40px;max-width:100%;object-fit:contain}
+.pm.on{border-color:var(--blue);background:var(--card-2);box-shadow:0 0 0 3px #2f7dff33}
+.pm.fb{border-color:transparent}
+.pm.wide{grid-column:1/-1}
+#msg{min-height:18px;color:var(--accent);font-weight:600}
+
+/* ---------- Tombol melayang ---------- */
+.fab{position:fixed;right:18px;width:58px;height:58px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:60;box-shadow:0 10px 26px #00000066;text-decoration:none;color:#fff;font-size:24px}
+.fab-cart{bottom:96px;background:linear-gradient(180deg,var(--blue),var(--blue-3))}
+.fab-wa{bottom:24px;background:linear-gradient(180deg,var(--blue),var(--blue-3))}
+.fab-wa svg{width:30px;height:30px;fill:#25d366}
+.fab .badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#ff4d6d;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fab img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Info pembayaran (rekening & QRIS) ---------- */
+.bayar-box{margin:12px 0;padding:14px;border-radius:14px;background:var(--bg-2);border:1px dashed #5b7be0}
+.bayar-t{font-weight:700;margin-bottom:6px}
+.bayar-no{user-select:all;-webkit-user-select:all;font-size:20px;font-weight:800;color:var(--accent);letter-spacing:1px;word-break:break-all;margin-bottom:4px}
+
+.warn-tumbal{margin:12px 0;padding:12px 14px;border:1px solid var(--accent);border-radius:14px;background:var(--bg-2);font-size:13px;line-height:1.5}
+.warn-tumbal label{display:flex;gap:10px;align-items:flex-start;margin:8px 0 0;font-weight:600;cursor:pointer}
+.warn-tumbal input{width:20px;height:20px;padding:0;flex-shrink:0;margin-top:1px}
+.faq details{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:700;font-size:14px}
+.faq details p{margin:8px 0 0}
+.btn.dc{background:linear-gradient(90deg,#5865f2,#3b46c4);text-decoration:none;text-align:center}
+.btn.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7);text-decoration:none;text-align:center}
+body.lock{overflow:hidden}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+.chip{flex-shrink:0;border:1px solid var(--line);background:var(--bg-2);color:var(--soft);border-radius:99px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip.on{background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;border-color:var(--blue)}
+.tanya{display:block;text-align:center;margin-top:8px;font-size:11px;font-weight:700;color:var(--accent);text-decoration:none}
+.tanya:hover{text-decoration:underline}
+.testi-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.testi{flex:0 0 240px;scroll-snap-align:start;background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.testi img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:8px;background:#0c0a24}
+.testi .st{color:#ffd166;font-size:13px;letter-spacing:2px}
+.testi p{margin:6px 0;font-size:13px;line-height:1.5;color:var(--soft)}
+.testi b{font-size:13px}
+.testi small{color:var(--muted);font-size:11px}
+@media (max-width:480px){
+ .hero h1{font-size:26px}
+ .card{padding:16px}
+ .prod{flex-basis:140px}
+ .kat{min-height:96px;padding:12px 10px}
+ .kat .ki{font-size:26px}
+ .kat .kn{font-size:12px}
+}
+.acc{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:#0c2050}.acc-h{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:none;border:0;color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-align:left}.acc-h .chev{transition:transform .2s}.acc.open .acc-h .chev{transform:rotate(180deg)}.acc-b{padding:10px}.acc-b.hide{display:none}.kontak{margin-top:14px}.kontak b{display:block;margin-bottom:8px}.kontak input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0a24;color:#fff;font-size:14px;margin-bottom:8px}.telp{display:flex;gap:8px;align-items:center}.telp span{padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c0a24;font-weight:700;white-space:nowrap}.telp input{margin-bottom:0}
+.acc{width:100%}#bayarMetode{display:flex;flex-direction:column;gap:8px}.acc-h{padding:10px 14px;font-size:14px}.acc-b{padding:8px 10px 10px}.acc .pay{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0}.acc .pm{height:40px;border-radius:10px;border-width:1.5px;font-size:12px;padding:4px 6px;gap:0}.acc .pm span{white-space:nowrap}.acc .pm img{max-height:26px}
+.promo{margin-top:14px}.promo b{display:block;margin-bottom:8px}.promo input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0a24;color:#fff;font-size:14px;text-transform:uppercase}.pBtn{padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--blue-2),var(--blue-3));color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.wel-banner{position:relative;overflow:hidden;border-radius:22px;padding:22px 14px 18px;text-align:center;background:linear-gradient(120deg,#2f7dff,#5a2fd0 50%,#3f8cff);border:1px solid #5aa8ff;box-shadow:0 14px 34px #0b1a4a66;margin:6px 0 16px}.wel-banner::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#ffffff40,transparent);transform:skewX(-20deg);animation:welShine 3.5s ease-in-out infinite;pointer-events:none}@keyframes welShine{0%{left:-60%}60%,100%{left:130%}}.wel-sub{font-size:13px;font-weight:800;letter-spacing:4px;color:#d5e6ff}.wel-title{margin-top:2px;line-height:1}.wel-title span{display:inline-block;font-size:44px;font-weight:900;color:#ffd54a;text-shadow:0 4px 0 #b8860b,0 8px 18px #0b1a4a88;animation:welBounce 1.6s ease-in-out infinite}.wel-title span:nth-child(2){animation-delay:.1s}.wel-title span:nth-child(3){animation-delay:.2s}.wel-title span:nth-child(4){animation-delay:.3s}.wel-title span:nth-child(5){animation-delay:.4s}.wel-title span:nth-child(6){animation-delay:.5s}@keyframes welBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.wel-gems span{display:inline-block;font-size:22px;margin:6px 4px 0;animation:welFloat 3s ease-in-out infinite}.wel-gems span:nth-child(2){animation-delay:.6s}.wel-gems span:nth-child(3){animation-delay:1.2s}.wel-gems span:nth-child(4){animation-delay:1.8s}@keyframes welFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.wel-wa{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:99px;background:#0d3a3a;border:1px solid #1f8f6a;color:#5dffb0;font-size:12px;font-weight:700}
+.wel-track{overflow:hidden;white-space:nowrap;margin-top:4px}.wel-run{display:inline-flex;animation:welMarq 12s linear infinite}.wel-run:hover{animation-play-state:paused}.wel-run span{display:inline-block;font-size:44px;font-weight:900;color:#ffd54a;text-shadow:0 4px 0 #b8860b,0 8px 18px #0b1a4a88;line-height:1.1}@keyframes welMarq{to{transform:translateX(-50%)}}.pb-codes{overflow:hidden;margin-top:14px}.pb-run{display:flex;gap:8px;width:max-content;animation:pbMarq 14s linear infinite}.pb-codes:hover .pb-run{animation-play-state:paused}@keyframes pbMarq{to{transform:translateX(-50%)}}.pb-code{flex:0 0 auto;min-width:96px}
+
+/* ---------- Percantik tampilan (override) ---------- */
+:root{--glow:0 10px 30px -8px #2f7dff88;--glass:#ffffff0d}
+header.top{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(90deg,#2f7dffe6,#1f4fd6e6);box-shadow:0 8px 28px -10px #000a;border-bottom:1px solid #ffffff22}
+.brand img,.brand .fb{box-shadow:0 0 0 3px #ffffff22,0 6px 16px -4px #0008}
+.hero{padding:44px 18px 22px;position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:0;width:340px;height:340px;transform:translateX(-50%);background:radial-gradient(circle,#5aa8ff40,transparent 65%);pointer-events:none;z-index:-1}
+.hero h1{font-size:clamp(30px,8vw,44px);letter-spacing:-.5px;line-height:1.1;background:linear-gradient(90deg,#fff,#c9f3ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:15px;letter-spacing:.3px}
+.status{padding:9px 18px;font-size:13.5px;box-shadow:0 0 0 4px #2cff8a14,0 8px 22px -8px #2cff8a66}
+.status.closed{box-shadow:0 0 0 4px #ff4d6d14,0 8px 22px -8px #ff4d6d66}
+.dot{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #2cff8a99}50%{box-shadow:0 0 0 7px #2cff8a00}}
+.status.closed .dot{animation:none}
+.jam{margin-top:10px;font-size:13px;color:var(--soft);opacity:.9}
+.card,.kat,.prod{box-shadow:0 14px 34px -18px #000c,inset 0 1px 0 #ffffff12;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.kat:hover,.prod:hover{box-shadow:0 18px 40px -16px #2f7dffaa,inset 0 1px 0 #ffffff18}
+.kat:active,.prod:active{transform:scale(.98)}
+.sec-title,.kat-title{position:relative;padding-left:14px}
+.sec-title::before,.kat-title::before{content:"";position:absolute;left:0;top:50%;width:5px;height:1.1em;transform:translateY(-50%);border-radius:99px;background:linear-gradient(180deg,#7fe3ff,#2f7dff)}
+.btn{border-radius:16px;box-shadow:var(--glow);transition:transform .15s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.tab.on,.chip.on{box-shadow:var(--glow)}
+.chip{transition:all .2s ease}
+.chip:hover{border-color:var(--blue);color:#fff}
+input,select,textarea{border-radius:14px!important;transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)!important;box-shadow:0 0 0 3px #5aa8ff33}
+.wrap>*{animation:naik .5s ease both}
+@keyframes naik{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+::-webkit-scrollbar{height:6px;width:8px}::-webkit-scrollbar-thumb{background:#5aa8ff66;border-radius:99px}
+.hm{overflow:hidden;white-space:nowrap;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.hm-run{display:inline-flex;animation:welMarq 9s linear infinite}.hm-run span{display:inline-block;font-size:17px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#ffffff,#7fe3ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #7fe3ff66) drop-shadow(0 2px 3px #0b1a4aaa)}
+header.top .in{padding-top:8px;padding-bottom:8px}
+/* promo diperkecil */
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.meta .badge{position:static;padding:2px 8px;font-size:10.5px}
+#cd{font-variant-numeric:tabular-nums;letter-spacing:.5px;margin-left:2px}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">J<span>STORE</span></div><nav><a href="#topup">Top Up</a><a href="#cara">Cara Order</a><a href="#admin">Admin</a></nav></div></header>
-<main class="wrap" id="topup">
-<section class="hero"><div><div class="eyebrow">Fast • Secure • Digital</div><h1>Top up game<br><span>lebih mudah.</span></h1><p>Selamat datang di JSTORE. Pilih game, masukkan ID tujuan, lalu lanjutkan pembayaran QRIS. Pesanan diproses setelah pembayaran terverifikasi.</p></div><div class="hero-card"><small>JSTORE DIGITAL STORE</small><strong>LEVEL UP<br>YOUR GAME.</strong><small>Roblox & Growtopia — dikirim manual oleh admin.</small><div class="glow"></div></div></section>
-<div class="section-head"><div><h2>Pilih Game</h2><p>Pilih kategori untuk melihat paket yang tersedia.</p></div><span class="status">PEMBAYARAN QRIS</span></div>
-<div class="layout"><section><div class="games" id="games"></div><div class="panel" style="margin-top:16px"><h3>Informasi Pesanan</h3><div class="field"><label>Produk / Paket</label><select id="product"></select></div><div class="field"><label>User ID / Player ID / Tujuan</label><input id="playerId" placeholder="Masukkan ID tujuan top-up"></div><div class="field"><label>Email (opsional, untuk referensi)</label><input id="contact" placeholder="nama@email.com"></div><div class="price" id="price">Rp0</div><button class="btn" id="checkout">Lanjut ke Pembayaran QRIS</button><div class="notice" id="notice"></div></div></section>
-<aside class="panel" id="cara"><h3>Cara Order</h3><p class="hint">01 — Pilih game dan paket yang tersedia.</p><p class="hint">02 — Masukkan User ID dengan benar.</p><p class="hint">03 — Klik lanjut pembayaran dan selesaikan QRIS.</p><p class="hint">04 — Status pembayaran diverifikasi oleh server.</p><hr style="border-color:var(--line);margin:20px 0"><h3>Keamanan</h3><p class="hint">JSTORE tidak meminta password akun game. Periksa kembali User ID sebelum membayar.</p><p class="hint">Status “paid” dari gateway belum otomatis mengirim item game sampai API supplier resmi dikonfigurasi.</p></aside></div>
-<details class="admin" id="admin"><summary>Admin Panel · Kelola harga & pesanan</summary><div class="panel" style="margin-top:14px"><div id="adminLogin"><p class="hint">Masuk menggunakan password admin dari file .env.</p><div class="field"><label>Password Admin</label><input type="password" id="adminPassword" placeholder="Password admin"></div><button class="btn" id="loginBtn">Masuk Admin</button></div><div id="adminArea" style="display:none"><h3>Kelola Produk</h3><div id="adminProducts"></div><button class="btn" id="saveProducts" style="margin-top:14px">Simpan Perubahan</button><h3 style="margin-top:28px">Pesanan Terbaru</h3><div id="adminOrders" class="hint">Belum ada data.</div></div><div class="notice" id="adminNotice"></div></div></details>
-</main><div class="footer">© <span id="year"></span> JSTORE · Digital Top Up Store</div>
+<div class="bg-anim" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="moon"></span><img class="gif" src="bg-anime.gif" alt="" onerror="this.remove()"><span class="star" style="left:43%;top:21%;animation-delay:-2.4s;animation-duration:3.1s"></span><span class="star" style="left:70%;top:14%;animation-delay:-2.2s;animation-duration:3.2s"></span><span class="star" style="left:66%;top:29%;animation-delay:-0.2s;animation-duration:4.3s"></span><span class="star" style="left:10%;top:32%;animation-delay:-0.5s;animation-duration:4.3s"></span><span class="star" style="left:74%;top:17%;animation-delay:-5.7s;animation-duration:4.9s"></span><span class="star" style="left:76%;top:9%;animation-delay:-3.5s;animation-duration:4.2s"></span><span class="star" style="left:30%;top:7%;animation-delay:-3.3s;animation-duration:3.4s"></span><span class="star" style="left:55%;top:20%;animation-delay:-3.2s;animation-duration:4.7s"></span><span class="star" style="left:73%;top:25%;animation-delay:-0.6s;animation-duration:4.7s"></span><span class="star" style="left:26%;top:49%;animation-delay:-0.6s;animation-duration:5.1s"></span><span class="star" style="left:74%;top:9%;animation-delay:-3.7s;animation-duration:4.5s"></span><span class="star" style="left:70%;top:56%;animation-delay:-4.7s;animation-duration:4.4s"></span><span class="star" style="left:60%;top:48%;animation-delay:-1.8s;animation-duration:5.4s"></span><span class="star" style="left:91%;top:33%;animation-delay:-0.5s;animation-duration:3.9s"></span><span class="star" style="left:65%;top:45%;animation-delay:-4.4s;animation-duration:3.9s"></span><span class="star" style="left:11%;top:17%;animation-delay:-3.1s;animation-duration:3.5s"></span><span class="star" style="left:45%;top:21%;animation-delay:-5.6s;animation-duration:4.3s"></span><span class="star" style="left:87%;top:11%;animation-delay:-4.6s;animation-duration:4.7s"></span><span class="star" style="left:42%;top:45%;animation-delay:-4.2s;animation-duration:4.8s"></span><span class="star" style="left:76%;top:60%;animation-delay:-0.4s;animation-duration:3.3s"></span><span class="star" style="left:36%;top:62%;animation-delay:-4.2s;animation-duration:3.2s"></span><span class="star" style="left:95%;top:41%;animation-delay:-3.9s;animation-duration:6.0s"></span><span class="star" style="left:59%;top:38%;animation-delay:-4.3s;animation-duration:5.7s"></span><span class="star" style="left:46%;top:4%;animation-delay:-5.6s;animation-duration:4.1s"></span><span class="star" style="left:80%;top:16%;animation-delay:-3.0s;animation-duration:3.7s"></span><span class="star" style="left:38%;top:18%;animation-delay:-4.4s;animation-duration:4.2s"></span><span class="cloud" style="top:18%;width:60vw;animation-duration:110s;animation-delay:-30s"></span><span class="cloud" style="top:52%;width:75vw;animation-duration:150s;animation-delay:-90s"></span><span class="sk" style="left:5%;animation-duration:19s;animation-delay:-0s"></span><span class="sk" style="left:15%;animation-duration:24s;animation-delay:-6s"></span><span class="sk" style="left:26%;animation-duration:21s;animation-delay:-11s"></span><span class="sk" style="left:37%;animation-duration:27s;animation-delay:-3s"></span><span class="sk" style="left:48%;animation-duration:20s;animation-delay:-15s"></span><span class="sk" style="left:58%;animation-duration:25s;animation-delay:-8s"></span><span class="sk" style="left:68%;animation-duration:22s;animation-delay:-1s"></span><span class="sk" style="left:78%;animation-duration:28s;animation-delay:-13s"></span><span class="sk" style="left:88%;animation-duration:23s;animation-delay:-5s"></span><span class="sk" style="left:96%;animation-duration:26s;animation-delay:-17s"></span><span class="shoot" style="top:6%;left:88%;animation-duration:17s;animation-delay:-4s"></span><span class="shoot" style="top:22%;left:96%;animation-duration:23s;animation-delay:-14s"></span></div>
+
+<header class="top">
+ <div class="in">
+  <div class="brand"><div class="hm"><div class="hm-run"><span>JSTORE ✦ JSTORE ✦ JSTORE ✦ </span><span>JSTORE ✦ JSTORE ✦ JSTORE ✦ </span><span>JSTORE ✦ JSTORE ✦ JSTORE ✦ </span><span>JSTORE ✦ JSTORE ✦ JSTORE ✦ </span></div></div></div>
+  <button class="iconbtn" id="btnKeranjang" type="button" aria-label="Keranjang" onclick="goKeranjang()">🛒<span class="badge hide" id="badgeTop">0</span></button>
+  <button class="iconbtn" type="button" aria-label="Menu" onclick="toggleMenu()">☰</button>
+ </div>
+ <div class="menu-dd hide" id="menuDd">
+  <a href="#kategori" onclick="toggleMenu()">🧭 Kategori</a>
+  <a href="#katalog" onclick="toggleMenu();bukaSection('gig')">🎮 GIFT IN GAME 〔GIG〕</a>
+  <a href="#robux" onclick="$('cari').value='roblox';cari();toggleMenu()"><img class="ic-s" src="1456178248122896405.webp" alt="" onerror="this.replaceWith('🪙')"> Top Up Robux</a>
+  <a href="#pesanGT" onclick="$('cari').value='growtopia';cari();toggleMenu()">🔒 Top Up Growtopia</a>
+  <a href="#keranjang" onclick="toggleMenu();goKeranjang()">🛒 Keranjang</a>
+  <a href="#katItem" onclick="toggleMenu();bukaSection('item')">👑 Item Limited</a>
+  <a href="#cara" onclick="toggleMenu()">📋 Cara Beli</a>
+  <a id="waMenu" href="#" target="_blank" onclick="toggleMenu()">💬 Chat WhatsApp</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="status" id="stat"><span class="dot"></span><span id="stText">Toko buka · bisa pesan sekarang</span></div>
+ <div class="statcard" id="adminCard"><div class="st-info"><b id="adminTitle">Status Toko: Buka</b><span id="adminSub">Mode admin · hanya terlihat olehmu</span></div><button type="button" id="adminBtn">Ubah ke Tutup</button></div>
+ <div class="jam">🕘 Online 09.00 – 24.00 WIB</div>
+ <p>Proses cepat · Aman · Terpercaya</p>
+</section>
+
+<div class="wrap">
+<div class="slider" id="slider">
+ <div class="win">
+  <div class="slides" id="slides">
+   <a class="slide" href="https://www.instagram.com/jstore_topup/" target="_blank" rel="noopener" aria-label="Giveaway 200 Followers Instagram JSTORE"><img src="banner_1_giveaway.webp" alt="Giveaway Instagram JSTORE: 1000 Robux, 5 pemenang"></a>
+   <a class="slide" href="https://www.instagram.com/jstore_topup/" target="_blank" rel="noopener" aria-label="Follow Instagram JSTORE"><img src="banner_2_follow.webp" alt="Follow Instagram @jstore_topup untuk update terbaru"></a>
+
+   <a class="slide" href="https://www.instagram.com/jstore_topup/" target="_blank" rel="noopener" aria-label="Kode promo JSTORE"><img src="banner_3_promo.webp" alt="JSTORE: kode promo JSTORE1 dan JSTORE6, diskon Robux dan Item Limited"></a>
+  </div>
+ </div>
+ <div class="sdots" id="sdots"></div>
+</div>
+ 
+ <!-- ===== KOLOM CARI ===== -->
+ <input id="cari" type="search" class="hide" placeholder="Cari gig, item limited, Growtopia, atau Roblox..." oninput="cari()" style="margin:6px 0 14px">
+
+ <!-- ===== TRENDING NOW ===== -->
+ <div class="sec-title" id="trendTitle" style="margin-top:14px">🔥 Trending Now</div>
+ <div class="trend-grid" id="trendGrid"></div>
+
+ <!-- ===== KATEGORI PILIHAN ===== -->
+ <div id="kategori">
+  <div class="kat-title">Kategori Pilihan</div>
+  <div class="kat-sub">Nyari apa nih? Pilih yang kamu suka!</div>
+  <div class="kat-grid" id="katGrid"></div>
+ </div>
+
+ <!-- ===== TOP UP ROBUX (muncul saat dicari) ===== -->
+ <div class="sec-title hide" id="robux" style="margin-top:26px"><img class="ic-s" src="1456178248122896405.webp" alt="" onerror="this.replaceWith('🪙')"> Top Up Robux</div>
+ <div class="card hide" id="robuxCard">
+  <h1 class="sm">Top Up <span>Robux.</span></h1>
+  <div class="prices">
+   <div class="pc wide rbshow">
+    <img class="gif" src="roblox-ingame.gif" alt="Gameplay Roblox" onerror="this.remove()">
+    <div class="rbtxt">
+     <div class="hd"><img class="ic" data-k="RBX" alt="Robux"><span>Robux</span></div>
+     <div class="p" id="pRBX"></div><div class="note" id="nRBX"></div>
+     <div class="note" id="sRBX"></div>
+     <button class="btn" type="button" onclick="quick('RBX')">Pilih Paket Robux →</button>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- ===== ITEM ROBLOX ===== -->
+ <div id="katItem" class="hide">
+  <div class="sec-title" style="margin-bottom:2px"><img src="item_limited_header.webp" alt="" style="width:30px;height:30px;border-radius:8px;object-fit:cover;vertical-align:middle"> ITEM LIMITED</div>
+  <div class="kat-sub">Pilih item limited favorit kamu</div>
+  <div class="chips" id="itemFilter">
+   <button type="button" class="chip on" data-u="default">Semua</button>
+   <button type="button" class="chip" data-u="murah">Termurah</button>
+   <button type="button" class="chip" data-u="mahal">Termahal</button>
+   <button type="button" class="chip" data-u="ready">Ready</button>
+   <button type="button" class="chip" data-u="po">PO</button>
+  </div>
+ <div class="grid" id="gridItem"></div>
+ </div>
+
+ <!-- ===== GIFT IN GAME 〔GIG〕 ===== -->
+ <div id="katalog" class="hide">
+  <div class="sec-title" style="margin-bottom:2px">🎮 GIFT IN GAME 〔GIG〕</div>
+  <div class="kat-sub">Pilih game favorit kamu</div>
+  <div class="chips" id="gigFilter">
+   <button type="button" class="chip on" data-u="default">Semua</button>
+   <button type="button" class="chip" data-u="murah">Termurah</button>
+   <button type="button" class="chip" data-u="laris">Terlaris / HOT</button>
+   <button type="button" class="chip" data-u="stok">Ada stok</button>
+  </div>
+ </div>
+ <div class="grid hide" id="grid"></div>
+
+ <!-- ===== KERANJANG ===== -->
+ <div class="card hide" id="keranjang" style="margin-top:6px">
+  <h2>🛒 Keranjang</h2>
+  <div id="cartList"></div>
+  <div class="ctotal"><span>Total (<span id="cartQty">0</span> item)</span><b id="cartTotal">Rp0</b></div>
+  <button class="btn" type="button" onclick="goBayar()">Lanjut ke Pembayaran</button>
+  <p class="note" id="msgKatalog" role="status" style="margin-top:10px"></p>
+ </div>
+
+ <!-- ===== PESAN GROWTOPIA (muncul saat dicari) ===== -->
+ <div class="card hide" id="pesanGT">
+  <h1 class="sm"><img class="ic-s" data-t="gt" alt=""> Top Up <span>Growtopia.</span></h1>
+  <form id="formGT" novalidate>
+   <div class="items">
+    <button type="button" class="it on" id="iBGL" onclick="setItem('BGL')"><b><img class="ic" data-k="BGL" alt="">BGL</b><span class="pr" id="iBGLp"></span></button>
+    <button type="button" class="it" id="iDL" onclick="setItem('DL')"><b><img class="ic" data-k="DL" alt="">DL</b><span class="pr" id="iDLp"></span></button>
+   </div>
+   <label for="qty">Jumlah</label>
+   <div class="qty">
+    <button type="button" onclick="chg(-1)" aria-label="Kurangi">−</button>
+    <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric" oninput="updateGT()" onblur="normQty('qty')">
+    <button type="button" onclick="chg(1)" aria-label="Tambah">+</button>
+   </div>
+
+   <label for="userGT">GrowID</label>
+   <input id="userGT" placeholder="Masukkan GrowID" required autocomplete="off">
+
+   <label for="world">World</label>
+   <input id="world" placeholder="Masukkan nama world" autocomplete="off">
+
+   <div class="sum">
+    <div><span>Pesanan</span><b id="sumGT">-</b></div>
+    <div><span>Total</span><span class="t" id="totalGT">Rp0</span></div>
+   </div>
+
+   <button class="btn" type="button" onclick="lanjutGT(event)">Lanjut ke Pembayaran</button>
+   <p class="note">Jangan pernah memberikan password akun. Nomor tujuan pembayaran tampil di langkah Pembayaran.</p>
+   <p class="note" id="msgGT" role="status" style="min-height:18px;color:var(--accent);font-weight:600"></p>
+  </form>
+ </div>
+
+ <!-- ===== PESAN ROBLOX (muncul saat dicari) ===== -->
+ <div class="card hide" id="pesanRB">
+  <h1 class="sm"><img class="ic-s" data-t="rb" alt=""> Pesan <span>Roblox.</span></h1>
+  <form id="formRB" novalidate>
+   <div class="items" id="rbItems"></div>
+   <label for="rqty">Jumlah paket</label>
+   <div class="qty">
+    <button type="button" onclick="chgR(-1)" aria-label="Kurangi">−</button>
+    <input id="rqty" type="number" min="1" step="1" value="1" inputmode="numeric" oninput="updateRB()" onblur="normQty('rqty')">
+    <button type="button" onclick="chgR(1)" aria-label="Tambah">+</button>
+   </div>
+
+   <label for="userRB">Username Roblox</label>
+   <input id="userRB" placeholder="Masukkan username Roblox" required autocomplete="off">
+
+   <div class="sum">
+    <div><span>Pesanan</span><b id="sumRB">-</b></div>
+    <div><span>Total</span><span class="t" id="totalRB">Rp0</span></div>
+   </div>
+
+   <button class="btn" type="button" onclick="lanjutRB(event)">Lanjut ke Pembayaran</button>
+   <p class="note">Jangan pernah memberikan password akun. Nomor tujuan pembayaran tampil di langkah Pembayaran.</p>
+   <p class="note" id="msgRB" role="status" style="min-height:18px;color:var(--accent);font-weight:600"></p>
+  </form>
+ </div>
+
+ <div class="card" id="cara">
+  <h2>Cara Beli</h2>
+  <p class="note">1. Pilih kategori: Growtopia, Roblox, Gig, atau Item Limited.<br>2. Pilih produk atau varian yang diinginkan, lalu tekan <b>Beli</b> atau masukkan ke keranjang 🛒.<br>3. Tekan <b>Pembayaran</b> dan pilih metode bayar (QRIS, GoPay, DANA, ShopeePay, SeaBank).<br>4. Kirim pesanan ke WhatsApp admin.<br>5. Bayar sesuai arahan admin, kirim bukti pembayaran, lalu pesanan diproses.</p>
+  <div style="margin-top:12px;padding:12px 14px;border:1px solid var(--accent);border-radius:14px;background:var(--bg-2)">
+   <b style="font-size:14px">⚠️ Wajib untuk Item Limited</b>
+   <p class="note" style="margin-top:6px">Sediakan <b>tumbal hold 7 hari</b> sebelum order. Pesanan Item Limited hanya bisa diproses ke tumbal tersebut. Pastikan tumbal siap sebelum melakukan pembayaran ya.</p>
+  </div>
+ </div>
+
+ <div class="card hide" id="testi">
+  <h2>⭐ Testimoni Pembeli</h2>
+  <div class="note hide" id="testiStat" style="font-weight:700;color:var(--accent);margin-bottom:10px"></div>
+  <div class="testi-grid" id="testiGrid"></div>
+ </div>
+
+ <div class="card faq" id="faq">
+  <h2>❓ FAQ &amp; Ketentuan</h2>
+  <details><summary>Berapa lama proses pesanan?</summary><p class="note">Pesanan diproses setelah bukti pembayaran diterima admin pada jam online (09.00 – 24.00 WIB). Item PO butuh waktu sesuai label.</p></details>
+  <details><summary>Apakah perlu memberi password akun?</summary><p class="note">Tidak. JSTORE tidak pernah meminta password. Jangan berikan password ke siapa pun.</p></details>
+  <details><summary>Salah isi data (GrowID / username)?</summary><p class="note">Cek ulang data sebelum membayar. Pesanan yang sudah diproses ke data yang salah tidak bisa dibatalkan.</p></details>
+  <details><summary>Metode pembayaran apa saja?</summary><p class="note">QRIS, GoPay, DANA, ShopeePay, dan SeaBank. Nomor tujuan tampil di langkah Pembayaran, jadi pastikan nominal dan nama penerima sesuai sebelum transfer.</p></details>
+  <details><summary>Bagaimana cara tahu stok tersedia?</summary><p class="note">Produk berlabel <b>Habis</b> tidak bisa dibeli. Label <b>PO</b> artinya pre-order dan butuh waktu sesuai tulisan di kartunya. Kalau ragu, tekan Tanya admin.</p></details>
+  <details><summary>Bagaimana cara memakai kode promo?</summary><p class="note">Isi kode di kolom Kode Promo pada halaman Pembayaran. Tiap kode punya kuota dan masa berlaku, serta hanya berlaku untuk kategori yang tertulis di banner promo.</p></details>
+  <details><summary>Garansi &amp; pengembalian dana</summary><p class="note">Jika pesanan gagal diproses karena kendala dari pihak JSTORE (stok kosong atau kesalahan sistem), dana dikembalikan penuh atau pesanan diganti. Tidak ada pengembalian untuk kesalahan data dari pembeli atau pesanan yang sudah berhasil diproses.</p></details>
+  <details><summary>Bagaimana kalau pesanan belum masuk?</summary><p class="note">Kirim bukti pembayaran beserta detail pesanan ke admin lewat WhatsApp atau Discord. Admin akan mengecek dan memberi kabar secepatnya pada jam online.</p></details>
+  <details><summary>Syarat Item Limited</summary><p class="note">Wajib menyediakan tumbal hold 7 hari. Pesanan hanya diproses ke tumbal tersebut.</p></details>
+  <a class="btn dc" href="#" id="dcLink" target="_blank" rel="noopener">💬 Gabung Discord JSTORE</a>
+  <a class="btn ig" href="https://www.instagram.com/jstore_topup/" target="_blank" rel="noopener">📷 Instagram JSTORE</a>
+ </div>
+
+ <p class="note" style="text-align:center">© 2026 JSTORE. All Rights Reserved.</p>
+</div>
+
+<!-- Sheet pilihan varian -->
+<div class="overlay hide" id="overlay" onclick="if(event.target===this)closeSheet()">
+ <div class="sheet">
+  <div class="sheet-head"><b id="sheetTitle">Pilih</b><button type="button" onclick="closeSheet()" aria-label="Tutup">✕</button></div>
+  <div class="sheet-list" id="sheetList"></div>
+ </div>
+</div>
+
+<!-- Popup konfirmasi Beli -->
+<div class="overlay hide" id="ovBeli" onclick="if(event.target===this)closeBeli()">
+ <div class="sheet">
+  <div class="sheet-head"><b>🛍️ Detail Pembelian</b><button type="button" onclick="closeBeli()" aria-label="Tutup">✕</button></div>
+  <div class="sheet-list">
+   <div class="sum" style="margin-top:0">
+    <div><span>Produk</span><b id="beliNama">-</b></div>
+    <div><span>Total</span><span class="t" id="beliTotal">Rp0</span></div>
+   </div>
+   <button class="btn" type="button" onclick="lanjutBeli()">Pembayaran</button>
+  </div>
+ </div>
+</div>
+
+<!-- Popup pembayaran -->
+<div class="overlay hide" id="ovBayar" onclick="if(event.target===this)closeBayar()">
+ <div class="sheet">
+  <div class="sheet-head"><b>💳 Pembayaran</b><button type="button" onclick="closeBayar()" aria-label="Tutup">✕</button></div>
+  <div class="sheet-list">
+   <div class="sum" style="margin-top:0">
+    <div><span>Total</span><span class="t" id="bayarTotal">Rp0</span></div>
+    <div><span>Pembayaran</span><b id="bayarSel">Belum dipilih</b></div>
+   </div>
+   <h2 style="margin-top:18px">Metode Pembayaran</h2>
+   <div class="warn-tumbal hide" id="warnTumbal"><b>⚠️ Item Limited</b><br>Wajib punya <b>tumbal hold 7 hari</b>. Pesanan hanya diproses ke tumbal tersebut.<label><input type="checkbox" id="cekTumbal"> Saya sudah menyiapkan tumbal hold 7 hari</label></div>
+   <div class="pay" id="bayarMetode"></div>
+   <div class="bayar-box hide" id="bayarInfo"></div>
+   <div class="promo"><b>🏷️ Kode Promo</b>
+    <div class="telp"><input id="kPromo" placeholder="Masukkan kode promo" autocomplete="off" autocapitalize="characters"><button type="button" class="pBtn" onclick="pakaiPromo()">Pakai</button></div>
+    <p class="note" id="promoMsg" style="min-height:16px"></p>
+   </div>
+   <div class="kontak"><b>📇 Kontak (opsional)</b>
+    <input id="kEmail" type="email" placeholder="Email" autocomplete="email">
+    <div class="telp"><span>+62</span><input id="kHP" type="tel" placeholder="8xxxxxxxxxx" inputmode="numeric" autocomplete="tel"></div>
+   </div>
+   <button class="btn" type="button" onclick="kirimBayar()">Kirim pesanan ke WhatsApp</button>
+   <p class="note" id="bayarMsg" role="status" style="min-height:18px;color:var(--accent);font-weight:600"></p>
+  </div>
+ </div>
+</div>
+
+<!-- Tombol melayang -->
+<button class="fab fab-cart" type="button" aria-label="Keranjang" onclick="goKeranjang()">🛒<span class="badge hide" id="badgeFab">0</span></button>
+<a class="fab fab-wa" id="waFab" href="#" target="_blank" aria-label="Chat WhatsApp"></a>
+
 <script>
-const $=id=>document.getElementById(id);let products=[],selectedCategory="Roblox",adminPassword="";
-const emojis={"Roblox":"🧱","Growtopia":"🌱","Mobile Legends":"⚔️","Free Fire":"🔥","PUBG Mobile":"🎯","Lainnya":"🎮"};
-function money(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n||0)}
-function showNotice(msg){$("notice").style.display="block";$("notice").textContent=msg}
-function currentProduct(){return products.find(p=>p.id===$("product").value)}
-function renderGames(categories){$("games").innerHTML=categories.map(c=>`<button class="game ${c===selectedCategory?"active":""}" data-category="${c}"><span class="emoji">${emojis[c]||"🎮"}</span><b>${c}</b><small>Lihat paket</small></button>`).join("");document.querySelectorAll(".game").forEach(b=>b.onclick=()=>{selectedCategory=b.dataset.category;renderGames(categories);renderProductOptions()})}
-function renderProductOptions(){const list=products.filter(p=>p.category===selectedCategory);$("product").innerHTML=list.map(p=>`<option value="${p.id}">${p.name} — ${money(p.price)}</option>`).join("");$("price").textContent=money(list[0]?.price||0);$("product").onchange=()=>{$("price").textContent=money(currentProduct()?.price||0)}}
-async function init(){const [cfg,prods]=await Promise.all([fetch("/api/config").then(r=>r.json()),fetch("/api/products").then(r=>r.json())]);products=prods;renderGames(cfg.categories);renderProductOptions();$("year").textContent=new Date().getFullYear();if(new URLSearchParams(location.search).has("order")){const id=new URLSearchParams(location.search).get("order");showNotice("Kembali dari pembayaran. Nomor pesanan: "+id+". Status dapat diperiksa melalui admin.")}}
-$("checkout").onclick=async()=>{const p=currentProduct();if(!p)return showNotice("Pilih paket terlebih dahulu.");$("checkout").disabled=true;$("checkout").textContent="Membuat pembayaran...";try{const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({productId:p.id,playerId:$("playerId").value,contact:$("contact").value})});const d=await r.json();if(!r.ok)throw Error(d.error||"Checkout gagal.");location.href=d.redirectUrl}catch(e){showNotice(e.message)}finally{$("checkout").disabled=false;$("checkout").textContent="Lanjut ke Pembayaran QRIS"}};
-$("loginBtn").onclick=async()=>{adminPassword=$("adminPassword").value;const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:adminPassword})});const d=await r.json();if(!r.ok){$("adminNotice").style.display="block";$("adminNotice").textContent=d.error;return} $("adminLogin").style.display="none";$("adminArea").style.display="block";loadAdmin()};
-async function adminFetch(url,opts={}){return fetch(url,{...opts,headers:{...(opts.headers||{}),"x-admin-password":adminPassword,"Content-Type":"application/json"}})}
-async function loadAdmin(){const [pr,or]=await Promise.all([adminFetch("/api/admin/products"),adminFetch("/api/admin/orders")]);const ps=await pr.json(),os=await or.json();$("adminProducts").innerHTML=ps.map(p=>`<div class="admin-row" data-id="${p.id}"><div><b>${p.category}</b><br><small>${p.name}</small></div><input type="number" min="0" value="${p.price}" aria-label="Harga ${p.name}"><label><input type="checkbox" ${p.active?"checked":""}> Aktif</label></div>`).join("");$("adminOrders").innerHTML=os.length?os.map(o=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${o.orderId}</b><p>${o.productName} · ${money(o.price)}</p><p>Tujuan: <b>${o.playerId}</b> · Pembayaran: <b>${o.status}</b></p><p>Status kirim: <b>${o.fulfillmentStatus||"Belum dikirim"}</b></p>${o.status==="paid" && o.fulfillmentStatus!=="Sudah dikirim"?`<button class="btn mark-sent" data-id="${o.orderId}" style="padding:9px;margin-top:6px">Tandai sudah dikirim</button>`:""}</div>`).join(""):"Belum ada pesanan di sesi server ini.";document.querySelectorAll(".mark-sent").forEach(b=>b.onclick=async()=>{const r=await adminFetch("/api/admin/orders/"+encodeURIComponent(b.dataset.id)+"/fulfilled",{method:"POST",body:"{}"});const d=await r.json();if(!r.ok){alert(d.error||"Gagal memperbarui status");return}loadAdmin()})}
-$("saveProducts").onclick=async()=>{for(const row of document.querySelectorAll(".admin-row")){const id=row.dataset.id,inputs=row.querySelectorAll("input");await adminFetch("/api/admin/products/"+id,{method:"PUT",body:JSON.stringify({price:Number(inputs[0].value),active:inputs[1].checked})})}await init();await loadAdmin();$("adminNotice").style.display="block";$("adminNotice").textContent="Harga dan status produk tersimpan."};
-init().catch(e=>showNotice("Gagal memuat katalog: "+e.message));
+/* ==================== KONFIGURASI ==================== */
+const WA="6285884020061";                        // nomor WhatsApp admin, format 62 tanpa +
+const DISCORD="https://discord.gg/Wd4m6RdJu2";   // dipakai hanya jika nanti ingin ditampilkan
+const LOG_ENDPOINT="";                           // URL Web App Google Apps Script (lihat file apps-script-log.gs). Kosong = log mati
+const STOK_URL="";                            // URL Web App Apps Script stok (lihat apps-script-stok.gs). Kosong = stok dari kode saja
+const STOK_TOKEN="ganti-dengan-token-rahasia";  // harus sama dengan TOKEN di Apps Script
+const TOKO_PAKSA=null;                           // null = otomatis (09.00-24.00 WIB), true = paksa buka, false = paksa tutup
+const TOKO_PAKSA_SAMPAI=null;                    // batas waktu paksa, contoh "2026-12-07T10:00:00+07:00". Lewat waktu ini toko kembali otomatis. null = tanpa batas
+const ADMIN_PIN="1234";                          // GANTI PIN ini. Hanya pengaman ringan (ada di kode).
+function manualToko(){try{const v=localStorage.getItem("jsTokoManual");return v==="1"?true:v==="0"?false:null;}catch(e){return null;}}
+function overrideToko(){
+ if(TOKO_PAKSA!==null){
+  const t=TOKO_PAKSA_SAMPAI?Date.parse(TOKO_PAKSA_SAMPAI):null;
+  if(!t||Date.now()<t)return {state:TOKO_PAKSA,sampai:t||null};
+ }
+ const m=manualToko();
+ if(m!==null){
+  let t=null;try{t=parseInt(localStorage.getItem("jsTokoSampai"))||null;}catch(e){}
+  if(t&&Date.now()>=t){try{localStorage.removeItem("jsTokoManual");localStorage.removeItem("jsTokoSampai");}catch(e){}return null;}
+  return {state:m,sampai:t};
+ }
+ return null;
+}
+function tokoBukaSekarang(){
+ const ov=overrideToko();if(ov)return ov.state;
+ return ((new Date().getUTCHours()+7)%24)>=9;   // WIB: buka 09.00 - 24.00
+}
+let TOKO_BUKA=tokoBukaSekarang();
+const HARGA={BGL:125000,DL:1250};                // harga top up per BGL dan per DL
+const ROBUX=[[100,16000],[200,32000],[300,48000],[400,64000],[500,80000],[600,96000],[700,112000],[800,128000],[900,144000],[1000,160000]];
+const NAMA={BGL:"Blue Gem Lock (BGL)",DL:"Diamond Lock (DL)"};
+// STOK top up: 0 = habis. RBX = total Robux yang tersedia.
+const STOK={BGL:5,DL:500,RBX:10000};
+
+// NOMOR REKENING transfer per metode. Isi nomor dan nama pemilik sendiri.
+const REKENING={
+ "ShopeePay":{no:"085884020061",atas:"An Jaka Suryana"},
+ "GoPay":{no:"085884020061",atas:"An Jaka Suryana"},
+ "DANA":{no:"085884020061",atas:"An Jaka Suryana"},
+ "SeaBank":{no:"901437115997",atas:"An Jaka Suryana"}
+};
+// Gambar QR QRIS statis dari aplikasi merchant. Ganti nama file sesuai file kamu.
+
+// Label HOT dan TRENDING. Isi sesuai nama gig di katalog (harus persis sama).
+const HOT_LIST=["Drag Simulator","Blox Fruit","CDID","Fish It","Evade"];
+const TREND_LIST=["Drag Simulator"];
+
+// KATEGORI PILIHAN. aksi: "gt" | "robux" | "katalog" | "item" | "soon"
+// promo: teks badge di pojok kanan atas (kosongkan "" untuk menyembunyikan)
+const KATEGORI=[
+ {nama:"Growtopia",ikon:"🔒", file:"c8iS_sHw_400x400", aksi:"gt",     promo:"BGL & DL",      tone:"ok"},
+ {nama:"Roblox",   ikon:"🪙", file:"1552107490001289349.webp", aksi:"robux",  promo:"",              tone:"ok"},
+ {nama:"Gamepass",ikon:"🎫", file:"gamepass_icon.svg", aksi:"katalog",promo:"Game Jadi Ez!", tone:""},
+ {nama:"Item Limited", ikon:"👑", file:"item_limited_icon.webp", aksi:"item",   promo:"Baru!",         tone:"ok"}
+];
+
+// Membuat daftar varian otomatis: buat(jumlah, awalan, harga)
+function buat(n,awalan,harga){
+ return Array.from({length:n},(_,i)=>({nama:awalan+" "+(i+1),harga}));
+}
+
+// Gig utama (stok 0 = habis dulu)
+// img = nama file gambar persis seperti di folder (termasuk huruf besar/kecil dan spasi)
+const PRODUK_UTAMA=[
+ {id:"fishit",     nama:"Fish It",        stok:999, terjual:0, img:"noFilter.webp",         varian:[{nama:"Azure Crate",harga:11227},{nama:"Small Luck",harga:5200},{nama:"VIP Pack",harga:44945},{nama:"Elderwood Crate",harga:10197},{nama:"X2 Server Boost (1 Jam)",harga:10197},{nama:"Extra Luck",harga:24990},{nama:"10x Ability Spin",harga:49490},{nama:"Pirate Crate",harga:11227},{nama:"More Mutation",harga:30090},{nama:"Advanced Luck",harga:55045},{nama:"X1 Spin Wheel",harga:8216},{nama:"Double XP",harga:20085},{nama:"X8 Server Boost (6 Jam)",harga:129987},{nama:"Mini Hoverboat",harga:22950},{nama:"X8 Server Boost 12 Jam",harga:200889},{nama:"x2 → x4 Server Boost",harga:40392},{nama:"Sell Anywhere",harga:32130},{nama:"Azure Crate 5x",harga:55045},{nama:"25x Ability Spin",harga:123725},{nama:"X5 Spins Wheel",harga:40290},{nama:"X10 Spins Wheel",harga:79790},{nama:"Hyper Boat Pack",harga:100899},{nama:"X8 Server Boost (24 Jam)",harga:402687},{nama:"X8 Server Boost (48 Jam)",harga:803556}]},
+ {id:"dragdriver", nama:"Drag Simulator", stok:999, terjual:0,    img:"drag_simulator.webp",        varian:[
+   {nama:"Exclusive Rims",harga:8216},
+   {nama:"500 Juta Cash",harga:40698},
+   {nama:"50 Juta Cash",harga:6136},
+   {nama:"Custom Plate Pass",harga:8216},
+   {nama:"Premium Accessories",harga:6136},
+   {nama:"Boombox Radio",harga:3016},
+   {nama:"Suspension Pro",harga:3016},
+   {nama:"5 Juta Cash",harga:1872},
+   {nama:"Police Pass",harga:15347},
+   {nama:"1 Juta Cash",harga:936},
+   {nama:"Slot Limit Unlocker",harga:9167},
+   {nama:"10 Juta Cash",harga:3640},
+   {nama:"Backfire Pro Pass",harga:6136},
+   {nama:"2x Paycheck",harga:50399}
+ ]},
+ {id:"evade",      nama:"Evade",          stok:999, terjual:0,    img:"noFilter (1).webp",     varian:[{nama:"Music Carry Pack 1",harga:35700},{nama:"Emote Pack",harga:35700},{nama:"Classic",harga:50500},{nama:"Music Emote Pack 2",harga:50500},{nama:"Retro Cosmetics",harga:50500},{nama:"Boombox",harga:30600},{nama:"Music Emote Pack 1",harga:50500},{nama:"Animal Set",harga:50500},{nama:"+6 Emote",harga:30600},{nama:"Red Flame Boombox Skin",harga:10300},{nama:"Carry Pack 2",harga:35700},{nama:"Military Set",harga:70700},{nama:"Crystalline",harga:60600},{nama:"Warp Aura Boombox Skin",harga:30600},{nama:"Amethyst Aura Boombox Skin",harga:30600},{nama:"Gold Rush Boombox Skin",harga:20400},{nama:"Worlds Collide",harga:35700},{nama:"Amber Aura Boombox Skin",harga:60600},{nama:"Chromatic Aura Boombox Skin",harga:121200},{nama:"Emerald Aura Boombox Skin",harga:30600},{nama:"Future Set",harga:40400},{nama:"Geometric Aura Boombox Skin",harga:80800},{nama:"Topaz Aura Boombox Skin",harga:60600}]},
+ {id:"bloxfruit",  nama:"Blox Fruit",     stok:999, terjual:0,    img:"blox_fruit.webp",          varian:buat(53,"Blox Fruit",48150)}
+];
+
+// Gig baru: [nama, jumlah pilihan, nama file gambar]
+const GIG_BARU=[
+ ["99 Night the Forest",4,"images (2).jpg"],
+ ["Blade Ball",10,"noFilter (1).jpg"],
+ ["Blue Lock",21,"noFilter (2).webp"],
+ ["Break and Steal Egg",19,"noFilter (2).jpg"],
+ ["Brookhaven",15,"images (3).jpg"],
+ ["Bus Explorer Indonesia",3,"noFilter (4).webp"],
+ ["CDID",10,"cdid.webp"],
+ ["Dandys World",4,"noFilter (6).webp"],
+ ["Doors",15,"noFilter (7).webp"],
+ ["Dress To Impress",14,"noFilter (3).jpg"],
+ ["Edriving Empire",31,""],
+ ["Xpedition Antarctica",13,"images (4).jpg"],
+ ["Fisch",10,"noFilter (9).webp"],
+ ["Forest Market",29,"noFilter (10).webp"],
+ ["Forsaken",16,"images (5).jpg"],
+ ["Heroes Battleground",7,"noFilter (4).jpg"],
+ ["Hypershot",17,"noFilter (5).jpg"],
+ ["Jailbreak",7,"images (6).jpg"],
+ ["Jujutsu Shenanigans",17,"noFilter (6).jpg"],
+ ["King Legacy",32,"images (7).jpg"],
+ ["Rivals",40,"Ride_A_Pet_3_7a52e95d2e.png"],
+ ["Ride a Pet",9,"noFilter (11).webp"],
+ ["Ride Storm",15,"noFilter (7).jpg"],
+ ["Sniper Arena",14,""],
+ ["The Forge",19,""]
+];
+
+// TESTIMONI: isi dengan testimoni ASLI pembeli. Kosong = bagian testimoni disembunyikan.
+// Contoh: {nama:"Budi",produk:"Robux 500",teks:"Cepat banget, mantap!",img:"testi1.jpg"}  (img = screenshot bukti, boleh dikosongkan)
+const TESTIMONI=[
+];
+const STAT_TRANSAKSI=0; // jumlah transaksi sukses, contoh 250. 0 = disembunyikan
+
+// Jumlah terjual gig baru. Isi sesuai nama gig, contoh: "Brookhaven":120
+// Kalau belum diisi (0), tulisan "Terjual" disembunyikan.
+// HARGA GIG BARU per varian (Rp). Isi sesuai nama gig. Kalau kosong, gig tampil "Hubungi admin" dan tidak bisa dibeli.
+// Contoh: "Brookhaven":5000
+const GIG_HARGA={
+ "99 Night the Forest":1000,
+ "Blade Ball":1000,
+ "Blue Lock":1000,
+ "Break and Steal Egg":1000,
+ "Brookhaven":39102,
+ "Bus Explorer Indonesia":1000,
+ "CDID":1000,
+ "Dandys World":1000,
+ "Doors":1000,
+ "Dress To Impress":1000,
+ "Edriving Empire":1000,
+ "Xpedition Antarctica":1000,
+ "Fisch":1000,
+ "Forest Market":1000,
+ "Forsaken":1000,
+ "Heroes Battleground":1000,
+ "Hypershot":1000,
+ "Jailbreak":1000,
+ "Jujutsu Shenanigans":1000,
+ "King Legacy":1000,
+ "Rivals":1000,
+ "Ride a Pet":1000,
+ "Ride Storm":1000,
+ "Sniper Arena":1000,
+ "The Forge":1000
+};
+
+// VARIAN ASLI per gig: [nama varian, harga Rp]. Kalau gig ada di sini, daftar ini dipakai (bukan varian otomatis "Nama 1, 2, 3").
+const GIG_VARIAN={
+ "99 Night the Forest":[
+  ["Small Pile Of Diamonds (20)",10197],
+  ["Old Sack Of Diamonds (100)",40400],
+  ["Good Sack Of Diamonds (250)",90900],
+  ["Giant Sack Of Diamonds (700)",252500]
+ ],
+ "Blade Ball":[
+  ["VIP",24480],
+  ["Small Coin Pack",6240],
+  ["1x Wheel Spin",6240],
+  ["Trading Sign",11536],
+  ["Double Coins",24480],
+  ["Medium Coin Pack",18540],
+  ["Big Coin Pack",36720],
+  ["Massive Coin Pack",90900],
+  ["Instant Spin",12360],
+  ["Huge Coin Pack",60600]
+ ],
+ "Blue Lock":[
+  ["Style Slot",11639],
+  ["Goal Sound",15347],
+  ["Skip Spins",10197],
+  ["Private Servers+",10197],
+  ["Flow Slot",11639],
+  ["Ankle Breaker Sound",15347],
+  ["Awakening Outfits",15347],
+  ["Anime Emotes",40698],
+  ["$4.000 Cash",5096],
+  ["1 Lucky Style Spins",20497],
+  ["20 Lucky Flow Spins",161499],
+  ["Player Cards Pack",15347],
+  ["50 Flow Spins",35598],
+  ["$32.000 Cash",40698],
+  ["50 Style Spins",45349],
+  ["5 Lucky Style Spin",50399],
+  ["5 Lucky Flow Spins",50399],
+  ["VIP",50399],
+  ["$50.000 Cash",60499],
+  ["$99.000 Cash",100899],
+  ["20 Lucky Style Spins",161499]
+ ],
+ "Break and Steal Egg":[
+  ["x2 Swing",30498],
+  ["x2 Cash",20497],
+  ["500K Cash",5096],
+  ["150K Speed",6136],
+  ["100M Cash",50399],
+  ["1B Speed",217049],
+  ["100K Cash",2496],
+  ["2M Cash",8216],
+  ["500 Candy Corn",9167],
+  ["1M Speed",20497],
+  ["20M Cash",25398],
+  ["1.5K Candy Corn",25398],
+  ["2.5K Candy Corn",40698],
+  ["x2 Growth",40698],
+  ["10M Speed",46359],
+  ["50M Speed",80699],
+  ["6K Candy Corn",90799],
+  ["250M Speed",121099]
+ ],
+ "Brookhaven":[
+  ["Vehicle Upgrade",3640],
+  ["Premium",32640],
+  ["Music Unlocked",20400],
+  ["Penthouse",18540],
+  ["VIP",75649],
+  ["Vehicle Speed Unlocked",20400],
+  ["Estates Unlocked",60499],
+  ["Vehicle Customization",30498],
+  ["Vehicle Pack",60499],
+  ["Horse Upgrade",10197],
+  ["Land Unlocked",38250],
+  ["On Demand Fire",4160],
+  ["Theme Pack",30600],
+  ["Disaster Pass",38250],
+  ["Boat Pack",35700]
+ ],
+ "Bus Explorer Indonesia":[
+  ["Custom Colors",10197],
+  ["2x Salary",30498],
+  ["Custom Licenses Plates",7280]
+ ],
+ "CDID":[
+  ["Advanced Modification",25398],
+  ["Luxury Car",26418],
+  ["Rare Imports",19467],
+  ["Retro Pass",17407],
+  ["Emergency Vehicle",14317],
+  ["Luxury House",8216],
+  ["+50% Job Earning",40698],
+  ["Additional Ownable Car",10197],
+  ["2x Paycheck",40698],
+  ["2x Additional Ownable Car",27438]
+ ],
+ "Dandys World":[
+  ["300 Ichor",7800],
+  ["1500 Ichor",38250],
+  ["3150 Ichor",75750],
+  ["5500 Ichor",126250]
+ ],
+ "Doors":[
+  ["250 Knobs",5096],
+  ["30 Stardust",4680],
+  ["600 Knobs",10197],
+  ["80 Stardust",11330],
+  ["5x Knobs Boost (3 Uses)",13287],
+  ["5 Revives",14935],
+  ["1300 Knobs",20497],
+  ["170 Stardust",22950],
+  ["10 Revives",24378],
+  ["Kitty Bundle",30498],
+  ["350 Stardust",38250],
+  ["2800 Knobs",40698],
+  ["25 Revives (Value Pack)",48379],
+  ["6000 Knobs",70599],
+  ["16000 Knobs",181699]
+ ],
+ "Dress To Impress":[
+  ["VIP Pass",30600],
+  ["Custom Makeup",35700],
+  ["VIP (Permanent)",80699],
+  ["Run Faster",15450],
+  ["Increased Item Limit",13390],
+  ["Materials +",30498],
+  ["Sweet Berry",35598],
+  ["2X Money",40400],
+  ["Moongazer",30600],
+  ["Queen Of Heart",40400],
+  ["French Luxury",28560],
+  ["Denim",30600],
+  ["Futuristic",28560],
+  ["Rich Girl",30600]
+ ],
+ "Edriving Empire":[
+  ["Tuning Kit",5200],
+  ["Race Cash Boost",10197],
+  ["Drive Cash Boost",5200],
+  ["10X Tuning Kit",50500],
+  ["$300.000 Cash",80800],
+  ["$2.025.000 Cash",454500],
+  ["$15.000 Cash",5200],
+  ["$140.000 Cash",40400],
+  ["2021 Lamborghini Huracan STO",171700],
+  ["Porsche Duo",111100],
+  ["Bus Access",2704],
+  ["Car Radio",1560],
+  ["Security Pass",40698],
+  ["Outlaw Pass",40698],
+  ["VIP",50500],
+  ["Water Fun Pass",20497],
+  ["Luxury Pack",40698],
+  ["Delivery Pass",40698],
+  ["Hennessey Venom F5 Roadster",404000],
+  ["2018 Koenigsegg Agera RS",353500],
+  ["Pagani Exclusives",252500],
+  ["McLaren Exclusives",141400],
+  ["AMR Super Pack",121200],
+  ["Audi Pack",80800],
+  ["Corvette and Camaro",60600],
+  ["2025 Lamborghini Temerario GT3",252500],
+  ["2025 Lamborghini Fenomeno",303000]
+ ],
+ "Xpedition Antarctica":[
+  ["Search & Rescue",55045],
+  ["Health Bottle",12875],
+  ["Flashlight",7280],
+  ["Flag",4160],
+  ["Elite Pack",40290],
+  ["Extra Stamina",10197],
+  ["Storm Goggles",10197],
+  ["Pro Pack",30090],
+  ["Music Backpack",35190],
+  ["VIP",70195],
+  ["Backpack Colours",5200],
+  ["Guide",20085],
+  ["Luxury Pack",35190]
+ ],
+ "Fisch":[
+  ["Supporter",17510],
+  ["Double XP",24378],
+  ["Enchant Anywhere",24378],
+  ["Emote Pack",10197],
+  ["Bobber Pack",10197],
+  ["Spawn Boat Anywhere",30498],
+  ["Sell Anywhere",40698],
+  ["Appraise Anywhere",50399],
+  ["Appraisers Luck",50399],
+  ["RoboChomp! Rod Skin",161499]
+ ],
+ "The Forge":[
+  ["Medium Cash Pack",40698],
+  ["Forge Anywhere",55449],
+  ["Advanced Cash Pack",70599],
+  ["Huge Cash Pack",121099],
+  ["Miner Totem",7800],
+  ["Small Cash Pack",18025],
+  ["5 Rerolls",30600],
+  ["Supporter",38658],
+  ["Xp Totem",5096],
+  ["Luck Totem",7800],
+  ["Vitality Totem",7800],
+  ["Warrior Totem",7800],
+  ["Fast Forge",30498],
+  ["Double Storage",25398],
+  ["Better Forge",50399],
+  ["Sell Anywhere",35598],
+  ["10 Rerolls",58075],
+  ["1 Reroll",7800],
+  ["Tiny Cash Pack",5096]
+ ],
+ "Sniper Arena":[
+  ["500 Cash",5200],
+  ["2.500 Cash",25500],
+  ["7.500 Cash",75750],
+  ["1200 Credits",4160],
+  ["VIP",40698],
+  ["19.800 Credits",60600],
+  ["25.000 Cash",252500],
+  ["6.300 Credits",20400],
+  ["Full Sniper Bundle",100899],
+  ["34.500 Credits",101000],
+  ["72.000 Credits",202000],
+  ["Full Knife Bundle",252399],
+  ["150.000 Credits",404000],
+  ["75.000 Cash",757500]
+ ],
+ "Ride Storm":[
+  ["2x Cash Boost",3016],
+  ["10000 Cash",4056],
+  ["Paychecks",7176],
+  ["25000 Cash",8216],
+  ["50000 Cash",15347],
+  ["Starter Pack",15347],
+  ["RSBK Expansion",15347],
+  ["75000 Cash",19467],
+  ["Double Cash",25500],
+  ["200000 Cash",51510],
+  ["Police Pack",60499],
+  ["VIP",70700],
+  ["500000 Cash",95950],
+  ["Tuned Bikes Pack",100899],
+  ["1000000 Cash",176750]
+ ],
+ "Rivals":[
+  ["x1 Skin Case 3",25398],
+  ["Starter Bundle",5096],
+  ["x1 Skin Case 2",25398],
+  ["Key Bundle",5096],
+  ["x1 Skin Case",25398],
+  ["Mega Key Bundle",20497],
+  ["x3 Skin Case 2",73124],
+  ["x3 Skin Case 3",73124],
+  ["Prop Bundle",83224],
+  ["Contraband Bundle",100899],
+  ["RPG Bundle",12772],
+  ["Super Key Bundle",45349],
+  ["Prime Bundle",60499],
+  ["Exogun Bundle",65549],
+  ["Classic Bundle",116049],
+  ["Energy Bundle",131199],
+  ["x3 Skin Case",73124],
+  ["Heavy Duty Bundle",191799],
+  ["Nostalgia Bundle",131199],
+  ["Ultra Key Bundle",222099],
+  ["Pixel Burst",55449],
+  ["Pixel Flashbang",55449],
+  ["Pixel Handgun",55449],
+  ["Pixel Katana",55449],
+  ["Balloon Axe",60499],
+  ["Balloon Bow",60499],
+  ["Balloon Launcher",60499],
+  ["Paintballoon Gun",60499],
+  ["Extinguisher",63024],
+  ["Pizza Box",63024],
+  ["Street Sign",63024],
+  ["Toaster",63024],
+  ["Pixel Bundle",65549],
+  ["Ban Hammer",70599],
+  ["Hyperlaser Guns",70599],
+  ["Linked Sword",70599],
+  ["Rocket Launcher",70599],
+  ["Balloon Bundle",80699],
+  ["+10 Season Pass Levels",100899],
+  ["Legendary Key Bundle",504899]
+ ],
+ "Forest Market":[
+  ["Coins +50%",10197],
+  ["Boombox",15347],
+  ["EXP +50%",5200],
+  ["Faster Cooking",7280],
+  ["Roomy Pen",15450],
+  ["2x Loot",5200],
+  ["Shadow Cook",25398],
+  ["VIP Gamepass",40400],
+  ["Blessed Furnace",4056],
+  ["Blacksmith Subscription",15347],
+  ["Skilled Breeder",25500],
+  ["Earth's Blessing",40698],
+  ["Cook Slots +5",10197],
+  ["Custom Title",80699],
+  ["40 Spirit Shards",5096],
+  ["Devil's Furnace",5096],
+  ["Legendary Pickaxe Rental +10",6136],
+  ["Legendary Axe Rental +10",6136],
+  ["3.600 Coins",6760],
+  ["Legendary Rental Bundle +10",9167],
+  ["Blessed Trough",10197],
+  ["Blessed Tray",13287],
+  ["9.500 Coins",15347],
+  ["X2 Spirit Shards",15347],
+  ["Roomy Workshop",15347],
+  ["150 Spirit Shards",15347],
+  ["400 Spirit Shards",35598],
+  ["26.000 Coins",38658],
+  ["60.000 Coins",80699]
+ ],
+ "Ride a Pet":[
+  ["Infinite Radar",40698],
+  ["x1 Giant Egg",5096],
+  ["x1 Halloween Egg",10197],
+  ["x10 Halloween Egg",80699],
+  ["x3 Giant Egg",15347],
+  ["x3 Halloween Egg",25398],
+  ["x10 Giant Egg",40698],
+  ["x50 Giant Egg",151399],
+  ["x50 Halloween Egg",353399]
+ ],
+ "Hypershot":[
+  ["67 Bundle",8320],
+  ["Starter Pack",5096],
+  ["x1 Chest",20497],
+  ["VIP",30498],
+  ["x1 Mythical Cases",10197],
+  ["x3 Chest",60600],
+  ["Lucky",25398],
+  ["Rainbow bullets",20497],
+  ["Pizza Party",40698],
+  ["x10 Mythical Cases",80699],
+  ["5x Revives",5096],
+  ["20x Revives",10197],
+  ["The Essentials",80699],
+  ["Starcharm Bundle",85850],
+  ["Slime Bundle",85850],
+  ["The Big Guns",98475],
+  ["x20 Chest",399960]
+ ],
+ "Jailbreak":[
+  ["Duffel Bag",35190],
+  ["Pro Garage",45450],
+  ["Crime Boss",40400],
+  ["VIP",75750],
+  ["Swat Team",40400],
+  ["VIP Trading",35700],
+  ["Car Stereo (Radio)",20400]
+ ],
+ "Jujutsu Shenanigans":[
+  ["Awakening Outfits",10300],
+  ["Custom Kill Sound",10300],
+  ["Early Access",30600],
+  ["x1 Random Emote",2600],
+  ["x10 Random Emotes",25500],
+  ["More Emote Slots",15450],
+  ["Second Emote Page",18025],
+  ["x1 Random Skin",2600],
+  ["100 Candies",5096],
+  ["Random Victory Slash",10300],
+  ["x5 Random Emotes",12875],
+  ["+1 Emote Page",20400],
+  ["x10 Random Skin",25500],
+  ["More Build Saves",12875],
+  ["x5 Random Skins",12875],
+  ["1000 Candies",45349],
+  ["+1 Upload Slot",5200]
+ ],
+ "King Legacy":[
+  ["+1 Fruit Storage",38250],
+  ["2X Exp 1 Hour",9167],
+  ["Race Rerolls",7800],
+  ["2X Money",101000],
+  ["Legacy Pose",35700],
+  ["Refund Stats",2600],
+  ["2X Drop",75750],
+  ["2X Exp 15 Mins",2600],
+  ["2X Exp 4 Hour",25398],
+  ["Night Blade",101000],
+  ["500 Gem",151500],
+  ["Pteranodon",330775],
+  ["$100K",5200],
+  ["25 Gem",12257],
+  ["$500K",20497],
+  ["Spike",30600],
+  ["$1,5M",35598],
+  ["Giraffe",35700],
+  ["125 Gem",45349],
+  ["$3M",50399],
+  ["Gate",237350],
+  ["Fruit Position",252500],
+  ["Conqueror Ability",252500],
+  ["1500 Gem",338249],
+  ["$10M",100899],
+  ["+1 Slot (Passive)",101000],
+  ["Light",121200],
+  ["2X Exp 24 Hour",131199],
+  ["Coffin Boat",50500],
+  ["2X Exp 12 Hour",70599],
+  ["250 Gem",83325],
+  ["Leopard",95950]
+ ]
+};
+
+// STOK GIG BARU per nama gig. Kalau tidak diisi = 0 (OFF / Habis). Isi angka > 0 untuk menyalakan.
+// Contoh: "Brookhaven":3
+const GIG_STOK={
+ "99 Night the Forest":999,
+ "Blade Ball":999,
+ "Blue Lock":999,
+ "Break and Steal Egg":999,
+ "Brookhaven":999,
+ "Bus Explorer Indonesia":999,
+ "CDID":999,
+ "Dandys World":999,
+ "Doors":999,
+ "Dress To Impress":999,
+ "Edriving Empire":999,
+ "Xpedition Antarctica":999,
+ "Fisch":999,
+ "Forest Market":999,
+ "Forsaken":999,
+ "Heroes Battleground":999,
+ "Hypershot":999,
+ "Jailbreak":999,
+ "Jujutsu Shenanigans":999,
+ "King Legacy":999,
+ "Rivals":999,
+ "Ride a Pet":999,
+ "Ride Storm":999,
+ "Sniper Arena":999,
+ "The Forge":999
+};
+
+const TERJUAL={
+ "8 Bit Royal Crown":1,
+ // "Brookhaven":120,
+ // "Blade Ball":85
+};
+
+// ITEM ROBUX/ROBLOX: [nama, harga, PO?]  (PO = true untuk "PO 4-5 hari")
+// Gambar item: isi file di ITEM_IMG, contoh "8 Bit Coin":"8bit-coin.png". Kosong = tampil kartu merah bertulisan nama.
+const ITEM_IMG={
+ "8 Bit Royal Crown":"images.jpg",
+ "8 Bit HP Bar":"8Bit_HP_Bar_New.webp",
+ "8 Bit Tabby Cat":"shopping.webp",
+ "8 Bit Extra Life":"shopping (1).webp",
+ "8 Bit Coin":"8-Bit_Roblox_Coin_Updated.webp",
+ "Fall Fairy":"shopping (2).webp",
+ "Winter Fairy":"shopping (3).webp"
+};
+const ITEM_LIST=[
+ ["8 Bit Royal Crown",2800000,false],
+ ["8 Bit HP Bar",850000,false],
+ ["8 Bit Tabby Cat",800000,false],
+ ["8 Bit Extra Life",720000,false],
+ ["8 Bit Coin",700000,false],
+ ["Fall Fairy",750000,false],
+ ["Queen's Winter Tiara",1800000,false],
+ ["Winter Fairy",10500000,false],
+ ["Saint Patrick Fairy",30000000,false],
+ ["Fiery Horns of the Netherworld",140000000,true],
+ ["Frozen Horns of the Frigid Planes",135000000,true],
+ ["Poisoned Horns of the Toxic Wasteland",96000000,true],
+ ["Valkyrie Helm",18150000,false],
+ ["The Classic ROBLOX Fedora (CF)",28050000,false],
+ ["Black Iron Horns (BIH)",9350000,false],
+ ["Silver Emperor of the Night (SEOTN)",13200000,false],
+ ["Silver King of the Night (SKOTN)",29700000,false],
+ ["Gold King of the Night (GKOTN)",24200000,true],
+ ["Adurite King of the Night (AKOTN)",19250000,true],
+ ["Pink Queen of the Night (PIQOTN)",36000000,false],
+ ["Purple Queen of the Night (PQOTN)",17600000,false],
+ ["Blue Queen of the Night (BQOTN)",11000000,false],
+ ["Green Queen of the Night (GQOTN)",6875000,false]
+];
+// STOK ITEM LIMITED per nama item. Tidak diisi = 0 (OFF / Habis). Isi angka > 0 untuk menyalakan.
+// Contoh: "8 Bit Coin":1
+const ITEM_STOK={
+ "8 Bit Royal Crown":0,
+ "8 Bit HP Bar":0,
+ "8 Bit Tabby Cat":0,
+ "8 Bit Extra Life":0,
+ "8 Bit Coin":0,
+ "Fall Fairy":0,
+ "Queen's Winter Tiara":0,
+ "Winter Fairy":0,
+ "Saint Patrick Fairy":0,
+ "Fiery Horns of the Netherworld":0,
+ "Frozen Horns of the Frigid Planes":0,
+ "Poisoned Horns of the Toxic Wasteland":0,
+ "Valkyrie Helm":0,
+ "The Classic ROBLOX Fedora (CF)":0,
+ "Black Iron Horns (BIH)":0,
+ "Silver Emperor of the Night (SEOTN)":0,
+ "Silver King of the Night (SKOTN)":0,
+ "Gold King of the Night (GKOTN)":0,
+ "Adurite King of the Night (AKOTN)":0,
+ "Pink Queen of the Night (PIQOTN)":0,
+ "Purple Queen of the Night (PQOTN)":0,
+ "Blue Queen of the Night (BQOTN)":0,
+ "Green Queen of the Night (GQOTN)":0
+};
+const ITEM_PRODUK=ITEM_LIST.map(([nama,harga,po],i)=>({
+ id:"item"+i,nama,stok:ITEM_STOK[nama]||0,terjual:TERJUAL[nama]||0,po,img:ITEM_IMG[nama]||"",varian:[{nama:"Item",harga}]
+}));
+
+// Gabungan semua gig katalog
+const PRODUK=[
+ ...PRODUK_UTAMA,
+ ...GIG_BARU.map(([nama,n,file],i)=>({
+  id:"gig"+i,nama,stok:GIG_STOK[nama]||0,terjual:TERJUAL[nama]||0,img:file,varian:GIG_VARIAN[nama]?GIG_VARIAN[nama].map(([vn,vh])=>({nama:vn,harga:vh})):buat(n,nama,GIG_HARGA[nama]||0)
+ }))
+];
+/* ===================================================== */
+
+const FILE={BGL:"1510149740803915957.webp",DL:"1030773168572477510.webp",RBX:"1456178248122896405.webp"};
+const FALLBACK={BGL:"💎",DL:"🔒",RBX:"🪙"};
+const PAY=[
+ ["1083967592403841104.webp","QRIS","#0a8de0"],
+ ["1039532086685618257.webp","GoPay","#00aed6"],
+ ["1037736247910727760.webp","DANA","#118eea"],
+ ["1447480178388242542","ShopeePay","#ee4d2d"],
+ ["logo-seabank.webp","SeaBank","#f57c00"]
+];
+const WA_IMG="33774243261bd5d796a3b6087636cbd0.jpg";
+
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const $=id=>document.getElementById(id);
+let item="BGL",rb=null,payGT="",payRB="",payKat="";
+let modeTopup=false; // true saat sedang mencari Growtopia / Roblox
+let showGIG=false,showItem=false; // GIG dan Item hanya tampil setelah dipilih
+const cart={}; // key "idProduk|indexVarian" => qty
+
+/* ---------- Tautan WhatsApp ---------- */
+const wl="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya");
+["waMenu","waFab"].forEach(i=>$(i).href=wl);
+(function(){
+ $("waFab").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+})();
+
+/* ---------- Logo ---------- */
+if($("av"))$("av").onerror=()=>{const d=document.createElement("div");d.className="fb";d.textContent="J";$("av").replaceWith(d);};
+
+/* ---------- Gambar umum ---------- */
+function setImg(img,k){
+ img.src=FILE[k];
+ img.onerror=()=>{const s=document.createElement("span");s.textContent=FALLBACK[k];s.style.fontSize="28px";img.replaceWith(s);};
+}
+document.querySelectorAll("img[data-k]").forEach(img=>setImg(img,img.dataset.k));
+const EXT=["webp","png","jpg","jpeg"];
+const cands=f=>(f.indexOf(".")>-1||f.indexOf("data:")===0)?[f]:EXT.map(e=>f+"."+e);
+function loadImg(img,list,fail){
+ let i=0;
+ img.onerror=()=>{i++;if(i<list.length)img.src=list[i];else fail();};
+ img.src=list[0];
+}
+document.querySelectorAll("img[data-t]").forEach(im=>{
+ im.alt=im.dataset.t==="gt"?"Growtopia":"Roblox";
+ loadImg(im,cands(im.dataset.t==="gt"?"c8iS_sHw_400x400":"1552107490001289349"),()=>im.remove());
+});
+
+/* ---------- Menu header ---------- */
+function toggleMenu(){$("menuDd").classList.toggle("hide");}
+function goKeranjang(){$("keranjang").classList.remove("hide");$("keranjang").scrollIntoView({behavior:"smooth"});}
+
+/* ---------- Pencarian ---------- */
+function cari(){
+ const q=$("cari").value.trim().toLowerCase();
+ // filter gig sesuai nama
+ document.querySelectorAll("#grid .prod, #gridItem .prod").forEach(c=>{
+  const nama=c.querySelector("h3").textContent.toLowerCase();
+  c.classList.toggle("hide",q!==""&&!nama.includes(q));
+ });
+ // munculkan Growtopia / Roblox hanya jika dicari
+ const gt=q.length>=2&&("growtopia".startsWith(q)||q==="bgl"||q==="dl");
+ const rbx=q.length>=2&&("roblox".startsWith(q)||"robux".startsWith(q));
+ $("robux").classList.toggle("hide",!rbx);
+ $("robuxCard").classList.toggle("hide",!rbx);
+ $("pesanGT").classList.toggle("hide",!gt);
+ $("pesanRB").classList.toggle("hide",!rbx);
+ // sembunyikan katalog GIG saat mencari Growtopia / Roblox
+ if(q!==""&&!gt&&!rbx){
+  const adaGIG=PRODUK.some(p=>p.nama.toLowerCase().includes(q));
+  const adaItem=ITEM_PRODUK.some(p=>p.nama.toLowerCase().includes(q));
+  if(adaGIG||adaItem){showGIG=adaGIG;showItem=!adaGIG&&adaItem;}
+ }
+ $("katalog").classList.toggle("hide",gt||rbx||!showGIG);
+ $("grid").classList.toggle("hide",gt||rbx||!showGIG);
+ $("katItem").classList.toggle("hide",gt||rbx||!showItem);
+ $("gridItem").classList.toggle("hide",gt||rbx||!showItem);
+ modeTopup=gt||rbx;
+ $("keranjang").classList.toggle("hide",modeTopup||Object.keys(cart).length===0);
+}
+
+/* ---------- Kategori Pilihan ---------- */
+function bukaSection(k){
+ showGIG=(k==="gig");showItem=(k==="item");
+ $("cari").value="";cari();
+ $(k==="gig"?"katalog":"katItem").scrollIntoView({behavior:"smooth"});
+}
+function renderKategori(){
+ const g=$("katGrid");
+ KATEGORI.forEach(k=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="kat";
+  const promo=document.createElement("span");
+  promo.className="kpromo"+(k.tone?" "+k.tone:"");
+  promo.textContent=k.promo;
+  if(!k.promo)promo.classList.add("hide");
+  const nm=document.createElement("div");nm.className="kn";nm.textContent=k.nama;
+  const ik=document.createElement("div");ik.className="ki";
+  if(k.file){
+   const im=document.createElement("img");im.alt=k.nama;
+   loadImg(im,cands(k.file),()=>{im.remove();ik.textContent=k.ikon;});
+   ik.appendChild(im);
+  }else ik.textContent=k.ikon;
+  b.append(promo,nm,ik);
+  if(k.aksi==="soon"){b.disabled=true;}
+  b.onclick=()=>{
+   if(k.aksi==="gt"){
+    $("cari").value="growtopia";cari();
+    $("pesanGT").scrollIntoView({behavior:"smooth"});
+   }else if(k.aksi==="robux"){
+    $("cari").value="roblox";cari();
+    $("robux").scrollIntoView({behavior:"smooth"});
+   }else if(k.aksi==="item"){
+    bukaSection("item");
+   }else if(k.aksi==="katalog"){
+    bukaSection("gig");
+   }
+  };
+  g.appendChild(b);
+ });
+}
+renderKategori();
+
+/* ---------- Stok top up ---------- */
+function stokOf(k){const n=parseInt(STOK[k]);return Number.isFinite(n)&&n>0?n:0;}
+function renderStok(){
+ const n=stokOf("RBX");
+ $("sRBX").textContent=n>0?"Stok: "+n+" Robux":"Stok habis";
+ $("sRBX").style.color=n>0?"#8fbcff":"#ff8da3";
+ $("iBGLp").textContent=rp(HARGA.BGL)+(stokOf("BGL")>0?" · stok "+stokOf("BGL"):" · habis");
+ $("iDLp").textContent=rp(HARGA.DL)+(stokOf("DL")>0?" · stok "+stokOf("DL"):" · habis");
+}
+(function(){const [q,p]=ROBUX[0];$("pRBX").textContent=rp(p);$("nRBX").textContent="per "+q+" Robux (mulai dari)";})();
+renderStok();
+
+/* ---------- Katalog ---------- */
+function produkById(id){return PRODUK.find(p=>p.id===id)||ITEM_PRODUK.find(p=>p.id===id);}
+function hargaTermurah(p){return Math.min(...p.varian.map(v=>v.harga));}
+
+function tanyaLink(nama){
+ const a=document.createElement("a");
+ a.className="tanya";a.target="_blank";a.rel="noopener";
+ a.textContent="💬 Tanya admin";
+ a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya tentang "+nama);
+ return a;
+}
+
+/* ---------- Filter & urutan GIG ---------- */
+let urutGIG="default";
+function skorLaris(p){return (HOT_LIST.includes(p.nama)?1000000:0)+(TREND_LIST.includes(p.nama)?500000:0)+(p.terjual||0);}
+function daftarGIG(){
+ let l=PRODUK.slice();
+ if(urutGIG==="stok")l=l.filter(p=>p.stok>0&&hargaTermurah(p)>0);
+ else if(urutGIG==="murah")l.sort((a,b)=>{
+  const x=hargaTermurah(a)||Infinity,y=hargaTermurah(b)||Infinity;
+  return x===y?0:x-y;
+ });
+ else if(urutGIG==="laris")l.sort((a,b)=>skorLaris(b)-skorLaris(a));
+ l.sort((a,b)=>(a.stok>0?0:1)-(b.stok>0?0:1)); // stok ON tampil duluan, OFF di belakang
+ return l;
+}
+
+function renderKatalog(){
+ const g=$("grid");
+ g.innerHTML="";
+ const data=daftarGIG();
+ if(data.length===0){
+  const k=document.createElement("div");k.className="kosong";k.textContent="Belum ada gig yang cocok dengan filter ini.";
+  g.appendChild(k);return;
+ }
+ data.forEach(p=>{
+  const habis=p.stok<=0;
+  const tanpaHarga=!habis&&hargaTermurah(p)<=0;
+  const card=document.createElement("div");card.className="prod";
+
+  const thumb=document.createElement("div");thumb.className="thumb";thumb.dataset.label=p.nama;
+  if(p.img){
+   const img=document.createElement("img");img.alt=p.nama;img.loading="lazy";img.decoding="async";
+   img.onerror=()=>{img.remove();thumb.classList.add("fb");};
+   img.src=p.img;
+   thumb.appendChild(img);
+  }else{
+   thumb.classList.add("fb");
+  }
+
+  if(HOT_LIST.includes(p.nama)){
+   const hb=document.createElement("span");hb.className="hot";hb.textContent="HOT";
+   thumb.appendChild(hb);
+  }
+  if(TREND_LIST.includes(p.nama)){
+   const tb=document.createElement("span");tb.className="trend";tb.textContent="TRENDING";
+   thumb.appendChild(tb);
+  }
+
+  const badge=document.createElement("span");
+  badge.className="badge"+(habis?" bad":"");
+  badge.textContent=habis?"Habis":(p.stok>=999?"ON":"Stok: "+p.stok);
+
+  const h=document.createElement("h3");h.textContent=p.nama;h.title=p.nama;
+  const sold=document.createElement("div");sold.className="sold";sold.textContent="Terjual: "+p.terjual;
+  const pil=document.createElement("div");pil.className="pilihan";pil.textContent=p.varian.length+" pilihan";
+  const dash=document.createElement("div");dash.className="dash";
+  const from=document.createElement("div");from.className="from";from.textContent="MULAI DARI";
+  const price=document.createElement("div");price.className="harga";price.textContent=hargaTermurah(p)>0?rp(hargaTermurah(p)):(habis?"-":"Hubungi admin");
+
+  const row=document.createElement("div");row.className="row";
+  const pilih=document.createElement("button");pilih.type="button";pilih.className="pilih";pilih.textContent=tanpaHarga?"Tanya harga":"Pilih";
+  pilih.disabled=p.stok<=0;
+  pilih.onclick=tanpaHarga
+   ?()=>bukaWA("https://wa.me/"+WA+"?text="+encodeURIComponent("Halo JSTORE, saya mau tanya harga "+p.nama))
+   :()=>openSheet(p.id);
+  const plus=document.createElement("button");plus.type="button";plus.className="cartbtn";plus.textContent="🛒";
+  plus.setAttribute("aria-label","Tambah ke keranjang");
+  plus.disabled=habis||tanpaHarga;
+  plus.onclick=()=>openSheet(p.id);
+  row.appendChild(pilih);row.appendChild(plus);
+
+  const meta=document.createElement("div");meta.className="meta";
+  if(p.terjual>0)meta.append(sold);
+  meta.append(badge);
+  card.append(thumb,h,meta,pil,dash,from,price,row,tanyaLink(p.nama));
+  g.appendChild(card);
+ });
+}
+renderKatalog();
+document.querySelectorAll("#gigFilter .chip").forEach(b=>{
+ b.onclick=()=>{
+  urutGIG=b.dataset.u;
+  document.querySelectorAll("#gigFilter .chip").forEach(x=>x.classList.toggle("on",x===b));
+  renderKatalog();cari();
+ };
+});
+
+/* ---------- Katalog Item Roblox ---------- */
+let urutItem="default";
+function daftarItem(){
+ let l=ITEM_PRODUK.slice();
+ if(urutItem==="ready")l=l.filter(p=>!p.po);
+ else if(urutItem==="po")l=l.filter(p=>p.po);
+ else if(urutItem==="murah")l.sort((a,b)=>a.varian[0].harga-b.varian[0].harga);
+ else if(urutItem==="mahal")l.sort((a,b)=>b.varian[0].harga-a.varian[0].harga);
+ l.sort((a,b)=>(a.stok>0?0:1)-(b.stok>0?0:1)); // stok ON tampil duluan
+ return l;
+}
+function renderItem(){
+ const g=$("gridItem");
+ g.innerHTML="";
+ const data=daftarItem();
+ if(data.length===0){
+  const k=document.createElement("div");k.className="kosong";k.textContent="Belum ada item yang cocok dengan filter ini.";
+  g.appendChild(k);return;
+ }
+ data.forEach(p=>{
+  const habis=p.stok<=0;
+  const card=document.createElement("div");card.className="prod";
+  const thumb=document.createElement("div");thumb.className="thumb";thumb.dataset.label=p.nama;
+  if(p.img){
+   const img=document.createElement("img");img.alt=p.nama;img.loading="lazy";img.decoding="async";
+   img.onerror=()=>{img.remove();thumb.classList.add("fb");};
+   img.src=p.img;thumb.appendChild(img);
+  }else thumb.classList.add("fb");
+  if(p.po){const po=document.createElement("span");po.className="po";po.textContent="PO 4-5 HARI";thumb.appendChild(po);}
+  const badge=document.createElement("span");
+  badge.className="badge"+(habis?" bad":"");
+  badge.textContent=habis?"Habis":(p.stok>=999?"ON":"Stok: "+p.stok);
+
+  const h=document.createElement("h3");h.className="l2";h.textContent=p.nama;h.title=p.nama;
+  const dash=document.createElement("div");dash.className="dash";
+  const from=document.createElement("div");from.className="from";from.textContent="HARGA";
+  const price=document.createElement("div");price.className="harga";price.textContent=rp(p.varian[0].harga);
+  const row=document.createElement("div");row.className="row";
+  const pilih=document.createElement("button");pilih.type="button";pilih.className="pilih";pilih.textContent="Beli";
+  pilih.disabled=habis;
+  pilih.onclick=()=>beliLangsung(p.id,0);
+  const plus=document.createElement("button");plus.type="button";plus.className="cartbtn";plus.textContent="🛒";
+  plus.setAttribute("aria-label","Tambah ke keranjang");
+  plus.disabled=habis;
+  plus.onclick=()=>{addCart(p.id,0);};
+  row.append(pilih,plus);
+  const meta=document.createElement("div");meta.className="meta";
+  if(p.terjual>0){const sold=document.createElement("div");sold.className="sold";sold.textContent="Terjual: "+p.terjual;meta.append(sold);}
+  meta.append(badge);
+  card.append(thumb,h,meta,dash,from,price,row,tanyaLink(p.nama));
+  g.appendChild(card);
+ });
+}
+renderItem();
+document.querySelectorAll("#itemFilter .chip").forEach(b=>{
+ b.onclick=()=>{
+  urutItem=b.dataset.u;
+  document.querySelectorAll("#itemFilter .chip").forEach(x=>x.classList.toggle("on",x===b));
+  renderItem();cari();
+ };
+});
+
+/* ---------- Testimoni ---------- */
+function renderTesti(){
+ if(!TESTIMONI.length&&!(STAT_TRANSAKSI>0))return;
+ $("testi").classList.remove("hide");
+ if(STAT_TRANSAKSI>0){
+  const st=$("testiStat");
+  st.textContent="✅ "+STAT_TRANSAKSI.toLocaleString("id-ID")+"+ transaksi sukses";
+  st.classList.remove("hide");
+ }
+ const g=$("testiGrid");
+ if(!TESTIMONI.length){g.classList.add("hide");return;}
+ TESTIMONI.forEach(t=>{
+  const c=document.createElement("div");c.className="testi";
+  if(t.img){
+   const im=document.createElement("img");im.alt="Bukti transaksi "+(t.nama||"");
+   im.loading="lazy";im.decoding="async";im.onerror=()=>im.remove();im.src=t.img;
+   c.appendChild(im);
+  }
+  const st=document.createElement("div");st.className="st";st.textContent="★★★★★";
+  const p=document.createElement("p");p.textContent=t.teks||"";
+  const n=document.createElement("b");n.textContent=t.nama||"Pembeli";
+  c.append(st,p,n);
+  if(t.produk){const sm=document.createElement("small");sm.textContent=" · "+t.produk;c.appendChild(sm);}
+  g.appendChild(c);
+ });
+}
+renderTesti();
+muatStok();
+
+/* ---------- Sheet pilihan varian ---------- */
+function totalQtyProduk(pid){
+ return Object.keys(cart).filter(k=>k.split("|")[0]===pid).reduce((a,k)=>a+cart[k],0);
+}
+function openSheet(pid){
+ const p=produkById(pid);if(!p)return;
+ $("sheetTitle").textContent=p.nama+" · pilih varian";
+ const list=$("sheetList");list.innerHTML="";
+ const sisa=p.stok-totalQtyProduk(pid);
+ p.varian.forEach((v,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="opt";
+  b.disabled=sisa<=0||v.harga<=0;
+  const n=document.createElement("span");n.className="on-nama";n.textContent=v.nama;
+  const h=document.createElement("span");h.className="on-harga";h.textContent=rp(v.harga);
+  b.append(n,h);
+  b.onclick=()=>{addCart(pid,i);closeSheet();goKeranjang();};
+  list.appendChild(b);
+ });
+ $("overlay").classList.remove("hide");
+}
+function closeSheet(){$("overlay").classList.add("hide");}
+
+/* ---------- Keranjang ---------- */
+function setMsgKatalog(t){$("msgKatalog").textContent=t;}
+function addCart(pid,vi){
+ const p=produkById(pid);if(!p||p.stok<=0||p.varian[vi].harga<=0)return;
+ if(totalQtyProduk(pid)>=p.stok){setMsgKatalog("Stok "+p.nama+" tinggal "+p.stok+".");return;}
+ const key=pid+"|"+vi;
+ cart[key]=(cart[key]||0)+1;
+ setMsgKatalog("");
+ renderCart();
+}
+function changeCart(key,d){
+ const [pid]=key.split("|");const p=produkById(pid);if(!p)return;
+ const n=(cart[key]||0)+d;
+ if(n<=0){delete cart[key];renderCart();return;}
+ if(d>0&&totalQtyProduk(pid)>=p.stok){setMsgKatalog("Stok "+p.nama+" tinggal "+p.stok+".");return;}
+ cart[key]=n;
+ setMsgKatalog("");
+ renderCart();
+}
+function removeCart(key){delete cart[key];renderCart();}
+function parseKey(key){
+ const [pid,vi]=key.split("|");
+ const p=produkById(pid);
+ return {p,v:p.varian[parseInt(vi)]};
+}
+function renderCart(){
+ const list=$("cartList");list.innerHTML="";
+ const keys=Object.keys(cart);
+ let totalQty=0,totalRp=0;
+ if(keys.length===0){
+  const k=document.createElement("div");k.className="kosong";k.textContent="Keranjang masih kosong. Pilih gig di katalog.";
+  list.appendChild(k);
+ }
+ keys.forEach(key=>{
+  const {p,v}=parseKey(key);const q=cart[key];
+  totalQty+=q;totalRp+=q*v.harga;
+  const row=document.createElement("div");row.className="citem";
+  const cn=document.createElement("div");cn.className="cn";
+  const b=document.createElement("b");b.textContent=p.nama;
+  const s=document.createElement("small");s.textContent=v.nama+" · "+rp(v.harga)+" · subtotal "+rp(v.harga*q);
+  cn.append(b,s);
+  const minus=document.createElement("button");minus.type="button";minus.className="qbtn";minus.textContent="−";
+  minus.onclick=()=>changeCart(key,-1);
+  const qv=document.createElement("span");qv.className="qv";qv.textContent=q;
+  const plus=document.createElement("button");plus.type="button";plus.className="qbtn";plus.textContent="+";
+  plus.onclick=()=>changeCart(key,1);
+  const del=document.createElement("button");del.type="button";del.className="del";del.textContent="✕";
+  del.setAttribute("aria-label","Hapus");
+  del.onclick=()=>removeCart(key);
+  row.append(cn,minus,qv,plus,del);
+  list.appendChild(row);
+ });
+ $("keranjang").classList.toggle("hide",totalQty===0||modeTopup);
+ $("cartQty").textContent=totalQty;
+ $("cartTotal").textContent=rp(totalRp);
+ ["badgeTop","badgeFab"].forEach(id=>{
+  const b=$(id);b.textContent=totalQty;b.classList.toggle("hide",totalQty===0);
+ });
+}
+renderCart();
+
+function checkoutKatalog(){
+ const keys=Object.keys(cart);
+ if(!TOKO_BUKA){setMsgKatalog("Toko sedang tutup. Pesan lagi saat buka (09.00 – 24.00 WIB).");return;}
+ if(keys.length===0){setMsgKatalog("Keranjang masih kosong.");return;}
+ let total=0,qty=0,baris=[];
+ keys.forEach(key=>{
+  const {p,v}=parseKey(key);const q=cart[key];
+  total+=q*v.harga;qty+=q;
+  baris.push("- "+p.nama+" · "+v.nama+" x"+q+" = "+rp(v.harga*q));
+ });
+ kodeOrder=buatKode();
+ const t="Halo JSTORE, saya mau pesan:\n"+baris.join("\n")+"\nTotal: "+rp(total)+"\nKode order: "+kodeOrder;
+ sendLog({user:"Katalog",world:"",produk:baris.join(", "),jumlah:qty,paket:"-",bayar:"-",harga:rp(total)});
+ kurangStok(keys.map(k=>{const {p}=parseKey(k);return {nama:p.nama,qty:cart[k]};}));
+ setMsgKatalog("Mengarahkan ke WhatsApp...");
+ bukaWA("https://wa.me/"+WA+"?text="+encodeURIComponent(t));
+}
+
+/* ---------- Pembayaran (popup) ---------- */
+let bayarCtx=null,payPilih="",jenisBayar="";
+function hitungTotalKat(){
+ return Object.keys(cart).reduce((a,k)=>{const {v}=parseKey(k);return a+cart[k]*v.harga;},0);
+}
+function goBayar(){
+ const keys=Object.keys(cart);
+ if(keys.length===0){setMsgKatalog("Keranjang masih kosong.");return;}
+ const total=hitungTotalKat();
+ perluTumbal=keys.some(k=>k.indexOf("item")===0);
+ jenisBayar=keys.every(k=>k.indexOf("item")===0)?"item":"campur";
+ bukaBayar(rp(total),
+  pay=>{
+   let baris=[];
+   keys.forEach(key=>{const {p,v}=parseKey(key);const q=cart[key];baris.push("- "+p.nama+" · "+v.nama+" x"+q+" = "+rp(v.harga*q));});
+   return "Halo JSTORE, saya mau pesan:\n"+baris.join("\n")+"\nTotal: "+rp(total)+"\nBayar via: "+pay;
+  },
+  pay=>{
+   let qty=0,produk=[];
+   keys.forEach(key=>{const {p,v}=parseKey(key);const q=cart[key];qty+=q;produk.push(p.nama+" · "+v.nama+" x"+q);});
+   sendLog({user:"Katalog",world:"",produk:produk.join(", "),jumlah:qty,paket:"-",bayar:pay,harga:rp(total)});
+   kurangStok(keys.map(k=>{const {p}=parseKey(k);return {nama:p.nama,qty:cart[k]};}));
+  });
+}
+/* Beli: tidak masuk keranjang. Tampil detail dulu, payment baru muncul setelah tombol Pembayaran ditekan */
+let beliCtx=null;
+function beliLangsung(pid,vi){
+ const p=produkById(pid);if(!p||p.stok<=0||p.varian[vi].harga<=0)return;
+ const v=p.varian[vi];
+ beliCtx={p,v};
+ $("beliNama").textContent=p.nama+" · "+v.nama;
+ $("beliTotal").textContent=rp(v.harga);
+ $("ovBeli").classList.remove("hide");
+}
+function closeBeli(){$("ovBeli").classList.add("hide");}
+function lanjutBeli(){
+ if(!beliCtx)return;
+ const {p,v}=beliCtx;
+ closeBeli();
+ perluTumbal=p.id.indexOf("item")===0;
+ jenisBayar=perluTumbal?"item":"gig";
+ bukaBayar(rp(v.harga),
+  pay=>"Halo JSTORE, saya mau pesan:\n- "+p.nama+" · "+v.nama+" x1 = "+rp(v.harga)+"\nTotal: "+rp(v.harga)+"\nBayar via: "+pay,
+  pay=>{sendLog({user:"Katalog",world:"",produk:p.nama+" · "+v.nama+" x1",jumlah:1,paket:"-",bayar:pay,harga:rp(v.harga)});kurangStok([{nama:p.nama,qty:1}]);});
+}
+const KAT_BAYAR=[
+ ["E-Wallet",["GoPay","DANA","ShopeePay"]],
+ ["Transfer Bank / Virtual Account",["SeaBank"]],
+ ["QRIS",["QRIS"]]
+];
+function renderMetodeBayar(){
+ const box=$("bayarMetode");box.innerHTML="";
+ KAT_BAYAR.forEach(([judul,daftar],k)=>{
+  const wrap=document.createElement("div");wrap.className="acc";
+  const head=document.createElement("button");head.type="button";head.className="acc-h";
+  head.innerHTML="<span>"+judul+"</span><span class=\"chev\">▾</span>";
+  const body=document.createElement("div");body.className="acc-b hide";
+  head.onclick=()=>{
+   const buka=body.classList.contains("hide");
+   box.querySelectorAll(".acc").forEach(a=>{a.classList.remove("open");a.querySelector(".acc-b").classList.add("hide");});
+   if(buka){body.classList.remove("hide");wrap.classList.add("open");}
+  };
+  const grid=document.createElement("div");grid.className="pay";
+  daftar.forEach(nama=>{
+   const pm=PAY.find(x=>x[1]===nama);if(!pm)return;
+   const [file,,warna]=pm;
+   const b=document.createElement("div");b.className="pm";
+   const img=document.createElement("img");img.alt=nama;
+   loadImg(img,cands(file),()=>{b.classList.add("fb");b.style.background=warna;b.textContent=nama;});
+   b.appendChild(img);
+   const l=document.createElement("span");l.textContent=nama;b.appendChild(l);
+   b.onclick=()=>{
+    box.querySelectorAll(".pm").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    payPilih=nama;$("bayarSel").textContent=nama;
+    $("bayarMsg").textContent="";
+    tampilBayar("bayar",nama);
+   };
+   grid.appendChild(b);
+  });
+  body.appendChild(grid);wrap.appendChild(head);wrap.appendChild(body);box.appendChild(wrap);
+ });
+}
+/* ---------- Salin kode promo dari banner ---------- */
+function salinKode(k,btn){
+ const done=()=>{btn.classList.add("ok");const t=btn.textContent;btn.textContent="Disalin ✓";setTimeout(()=>{btn.textContent=t;btn.classList.remove("ok");},1200);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(k).then(done).catch(()=>{});}
+ else{const ta=document.createElement("textarea");ta.value=k;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}ta.remove();}
+}
+/* ---------- Kode promo: ganti/tambah kode di bawah ---------- */
+const PROMO={"JSTORE1":{pct:10,limit:1,utk:"robux"},"JSTORE2":{pct:10,limit:1,utk:"robux"},"JSTORE3":{pct:10,limit:1,utk:"robux"},"JSTORE4":{pct:10,limit:1,utk:"robux"},"JSTORE5":{pct:10,limit:1,utk:"robux"},"JSTORE6":{pct:5,limit:1,utk:"item"},"JSTORE7":{pct:5,limit:1,utk:"item"},"JSTORE8":{pct:5,limit:1,utk:"item"},"JSTORE9":{pct:5,limit:1,utk:"item"},"JSTORE10":{pct:5,limit:1,utk:"item"},"BARU5":{pct:5,limit:Infinity}};   // utk = hanya berlaku untuk "robux" atau "item" (hapus utk = berlaku semua). pct = diskon %, limit = jumlah pemakaian (per browser)
+// MASA BERLAKU: semua kode hangus setelah tanggal ini (format YYYY-MM-DD, sampai jam 23:59 WIB). Bisa diganti per kode dengan menambah exp:"2026-12-31" di dalam PROMO.
+const PROMO_EXP="2026-12-22";
+function promoExpTgl(k){return (PROMO[k]&&PROMO[k].exp)||PROMO_EXP||"";}
+function promoHangus(k){const e=promoExpTgl(k);return !!e&&Date.now()>new Date(e+"T23:59:59+07:00").getTime();}
+function promoExpTeks(k){const e=promoExpTgl(k);if(!e)return "";const d=new Date(e+"T12:00:00+07:00");return d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Jakarta"});}
+function promoDipakai(k){let d={};try{d=JSON.parse(localStorage.getItem("jsPromoPakai")||"{}");}catch(e){}return d[k]||0;}
+function promoSisa(k){return PROMO[k].limit-promoDipakai(k);}
+function catatPromo(k){let d={};try{d=JSON.parse(localStorage.getItem("jsPromoPakai")||"{}");}catch(e){}d[k]=(d[k]||0)+1;try{localStorage.setItem("jsPromoPakai",JSON.stringify(d));}catch(e){}}
+// RESET PEMAKAIAN: naikkan angkanya (mis. JSTORE1:2) supaya kode itu bisa dipakai lagi oleh browser yang sudah pernah memakainya.
+const PROMO_RESET={"JSTORE1":1};
+(function(){try{
+ let d=JSON.parse(localStorage.getItem("jsPromoPakai")||"{}"),v=JSON.parse(localStorage.getItem("jsPromoReset")||"{}"),ubah=false;
+ for(const k in PROMO_RESET){if((v[k]||0)<PROMO_RESET[k]){delete d[k];v[k]=PROMO_RESET[k];ubah=true;}}
+ if(ubah){localStorage.setItem("jsPromoPakai",JSON.stringify(d));localStorage.setItem("jsPromoReset",JSON.stringify(v));}
+}catch(e){}})();
+let promoAktif=null,bayarBase="";
+function updateTotalBayar(){
+ const n=Number(String(bayarBase).replace(/[^0-9]/g,""))||0;
+ if(promoAktif){const diskon=Math.floor(n*promoAktif.pct/100);$("bayarTotal").textContent=rp(n-diskon)+" (promo "+promoAktif.kode+")";}
+ else $("bayarTotal").textContent=bayarBase;
+}
+function pakaiPromo(){
+ const k=$("kPromo").value.trim().toUpperCase(),m=$("promoMsg");
+ if(!k){promoAktif=null;m.textContent="Isi kode promo dulu.";updateTotalBayar();return;}
+ if(!(k in PROMO)){promoAktif=null;m.textContent="Kode promo tidak valid.";updateTotalBayar();return;}
+ if(promoHangus(k)){promoAktif=null;m.textContent="Kode promo "+k+" sudah hangus (berlaku sampai "+promoExpTeks(k)+").";updateTotalBayar();return;}
+ if(promoSisa(k)<=0){promoAktif=null;m.textContent="Kuota promo "+k+" sudah habis.";updateTotalBayar();return;}
+ if(PROMO[k].utk&&PROMO[k].utk!==jenisBayar){
+  promoAktif=null;
+  m.textContent=jenisBayar==="campur"?"Kode "+k+" tidak bisa dipakai di keranjang campuran. Bayar "+(PROMO[k].utk==="robux"?"Robux":"Item Limited")+" secara terpisah.":"Kode "+k+" hanya berlaku untuk "+(PROMO[k].utk==="robux"?"pembelian Robux":"Item Limited")+".";
+  updateTotalBayar();return;
+ }
+ promoAktif={kode:k,pct:PROMO[k].pct};
+ m.textContent="Promo "+k+" dipakai, diskon "+PROMO[k].pct+"%."+(isFinite(PROMO[k].limit)?" Sisa kuota: "+promoSisa(k)+".":"");
+ updateTotalBayar();
+}
+let perluTumbal=false;
+function bukaBayar(total,buildMsg,log){
+ bayarCtx={buildMsg,log};payPilih="";
+ kodeOrder=buatKode();
+ $("warnTumbal").classList.toggle("hide",!perluTumbal);
+ $("cekTumbal").checked=false;perluTumbal=false;
+ bayarBase=total;promoAktif=null;$("kPromo").value="";$("promoMsg").textContent="";updateTotalBayar();
+ $("bayarSel").textContent="Belum dipilih";
+ $("bayarInfo").classList.add("hide");$("bayarInfo").innerHTML="";
+ $("bayarMsg").textContent="";
+ renderMetodeBayar();
+ $("ovBayar").classList.remove("hide");
+}
+function closeBayar(){$("ovBayar").classList.add("hide");}
+function kirimBayar(){
+ const msg=$("bayarMsg");
+ if(!bayarCtx)return;
+ if(!TOKO_BUKA){msg.textContent="Toko sedang tutup. Pesan lagi saat buka (09.00 – 24.00 WIB).";return;}
+ if(!payPilih){msg.textContent="Pilih metode pembayaran dulu.";return;}
+ if(!$("warnTumbal").classList.contains("hide")&&!$("cekTumbal").checked){msg.textContent="Centang dulu: tumbal hold 7 hari sudah siap.";return;}
+ if(promoAktif){
+  if(promoHangus(promoAktif.kode)){msg.textContent="Kode promo "+promoAktif.kode+" sudah hangus.";promoAktif=null;updateTotalBayar();return;}
+  if(promoSisa(promoAktif.kode)<=0){msg.textContent="Kuota promo "+promoAktif.kode+" sudah habis.";promoAktif=null;updateTotalBayar();return;}
+  catatPromo(promoAktif.kode);
+ }
+ bayarCtx.log(payPilih);
+ msg.textContent="Mengarahkan ke WhatsApp...";
+ const em=$("kEmail").value.trim(),hp=$("kHP").value.trim();
+ let extra="";if(em)extra+="\nEmail: "+em;if(hp)extra+="\nNo HP: +62"+hp.replace(/^0/,"");if(promoAktif)extra+="\nKode promo: "+promoAktif.kode+"\nTotal bayar: "+$("bayarTotal").textContent;
+ bukaWA("https://wa.me/"+WA+"?text="+encodeURIComponent(bayarCtx.buildMsg(payPilih)+extra+"\nKode order: "+kodeOrder));
+}
+
+/* ---------- Pengaturan form pesanan ---------- */
+function setItem(i){
+ item=i;
+ $("iBGL").classList.toggle("on",i==="BGL");
+ $("iDL").classList.toggle("on",i==="DL");
+ updateGT();
+}
+
+/* ---------- Jumlah ---------- */
+function clampQty(v,max){
+ if(max<=0)return 0;
+ const n=Math.floor(Number(v));
+ return Math.min(Number.isFinite(n)&&n>=1?n:1,max);
+}
+function rbMax(){return rb?Math.floor(stokOf("RBX")/rb.q):0;}
+function normQty(id){
+ if(id==="qty"){$("qty").value=clampQty($("qty").value,stokOf(item));updateGT();}
+ else{$("rqty").value=clampQty($("rqty").value,rbMax());updateRB();}
+}
+function chg(d){$("qty").value=clampQty((parseInt($("qty").value)||1)+d,stokOf(item));updateGT();}
+function chgR(d){$("rqty").value=clampQty((parseInt($("rqty").value)||1)+d,rbMax());updateRB();}
+function updateGT(){
+ const max=stokOf(item);
+ if(max===0){$("sumGT").textContent="Stok habis";$("totalGT").textContent="Rp0";return;}
+ const q=clampQty($("qty").value,max);
+ $("sumGT").textContent=q+" "+item;
+ $("totalGT").textContent=rp(q*HARGA[item]);
+}
+function updateRB(){
+ if(!rb){$("sumRB").textContent="-";$("totalRB").textContent="Rp0";return;}
+ const max=rbMax();
+ if(max===0){$("sumRB").textContent="Stok habis";$("totalRB").textContent="Rp0";return;}
+ const n=clampQty($("rqty").value,max);
+ $("sumRB").textContent=(rb.q*n)+" Robux"+(n>1?" ("+n+"×"+rb.q+")":"");
+ $("totalRB").textContent=rp(rb.p*n);
+}
+ROBUX.forEach(([q,p])=>{
+ const b=document.createElement("button");
+ b.type="button";b.className="it";
+ const t=document.createElement("b");
+ const im=document.createElement("img");im.className="ic";im.alt="";setImg(im,"RBX");
+ t.appendChild(im);t.appendChild(document.createTextNode(q+" Robux"));
+ const s=document.createElement("span");s.className="pr";s.textContent=rp(p);
+ b.appendChild(t);b.appendChild(s);
+ b.onclick=()=>{
+  document.querySelectorAll("#rbItems .it").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");rb={q,p};updateRB();
+ };
+ $("rbItems").appendChild(b);
+});
+function quick(i){
+ if(i==="RBX"){$("pesanRB").scrollIntoView({behavior:"smooth"});}
+ else{setItem(i);$("pesanGT").scrollIntoView({behavior:"smooth"});}
+}
+
+/* ---------- Metode pembayaran + info pembayaran ---------- */
+/* ---------- Salin teks (tetap jalan di http / browser dalam aplikasi) ---------- */
+function salinTeks(t){
+ return new Promise((ok,gagal)=>{
+  const lama=()=>{
+   try{
+    const ta=document.createElement("textarea");
+    ta.value=t;ta.setAttribute("readonly","");
+    ta.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.appendChild(ta);
+    ta.focus();ta.select();ta.setSelectionRange(0,t.length);
+    const b=document.execCommand("copy");
+    ta.remove();
+    b?ok():gagal();
+   }catch(e){gagal(e);}
+  };
+  if(navigator.clipboard&&window.isSecureContext){
+   navigator.clipboard.writeText(t).then(ok).catch(lama);
+  }else lama();
+ });
+}
+function tampilBayar(boxId,nama){
+ const info=$(boxId+"Info");
+ info.innerHTML="";
+
+ // QRIS: kode QR dikirim admin lewat WhatsApp
+ if(nama==="QRIS"){
+  const t=document.createElement("div");t.className="bayar-t";t.textContent="Bayar lewat QRIS";
+  const n=document.createElement("div");n.className="note";
+  n.textContent="Kode QRIS dikirim admin lewat WhatsApp setelah pesanan dikirim. Scan, bayar, lalu kirim bukti pembayaran.";
+  info.append(t,n);
+  info.classList.remove("hide");
+  return;
+ }
+
+ // Metode lain: tampilkan nomor transfer
+ const r=REKENING[nama];
+ if(!r){info.classList.add("hide");return;}
+ const t=document.createElement("div");t.className="bayar-t";t.textContent="Transfer ke "+nama;
+ const n=document.createElement("div");n.className="bayar-no";n.textContent=r.no;
+ const a=document.createElement("div");a.className="note";a.textContent="a.n. "+r.atas;
+ const c=document.createElement("button");c.type="button";c.className="btn";c.textContent="Salin nomor";
+ c.onclick=()=>{
+  salinTeks(r.no)
+   .then(()=>{c.textContent="Tersalin ✓";setTimeout(()=>{c.textContent="Salin nomor";},2000);})
+   .catch(()=>{
+    // fallback terakhir: blok nomor supaya tinggal tekan Salin di HP
+    const rg=document.createRange();rg.selectNodeContents(n);
+    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg);
+    c.textContent="Nomor sudah diblok, tekan Salin";
+   });
+ };
+ info.append(t,n,a,c);
+ info.classList.remove("hide");
+}
+/* ---------- Buka WhatsApp (tahan popup blocker) ---------- */
+function bukaWA(url){
+ let w=null;
+ try{w=window.open(url,"_blank");}catch(e){}
+ if(!w||w.closed)window.location.href=url; // diblokir: pindah di tab yang sama
+ return true;
+}
+
+/* ---------- Log pesanan ---------- */
+let kodeOrder="";
+function buatKode(){
+ const d=new Date(),p=n=>String(n).padStart(2,"0");
+ const r=Math.random().toString(36).slice(2,6).toUpperCase();
+ return "JS-"+p(d.getDate())+p(d.getMonth()+1)+"-"+r;
+}
+function muatStok(){
+ if(!STOK_URL)return;
+ fetch(STOK_URL+"?action=list").then(r=>r.json()).then(d=>{
+  [...PRODUK,...ITEM_PRODUK].forEach(p=>{if(d[p.nama]!==undefined)p.stok=Number(d[p.nama]);});
+  renderKatalog();renderItem();
+ }).catch(()=>{});
+}
+function kurangStok(list){
+ if(!STOK_URL)return;
+ const data=list.map(x=>({nama:x.nama,qty:x.qty||1}));
+ fetch(STOK_URL+"?action=kurang&token="+encodeURIComponent(STOK_TOKEN)+"&data="+encodeURIComponent(JSON.stringify(data))).catch(()=>{});
+ [...PRODUK,...ITEM_PRODUK].forEach(p=>{const x=data.find(d=>d.nama===p.nama);if(x)p.stok=Math.max(0,p.stok-x.qty);});
+ renderKatalog();renderItem();
+}
+function sendLog(d){
+ if(!LOG_ENDPOINT)return;
+ fetch(LOG_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:true,
+  body:JSON.stringify({...d,kode:kodeOrder,tanggal:new Date().toISOString()})}).catch(()=>{});
+}
+
+/* ---------- Form Growtopia: validasi lalu pembayaran ---------- */
+function lanjutGT(e){
+ e.preventDefault();
+ const msg=$("msgGT");
+ const user=$("userGT").value.trim();
+ const world=$("world").value.trim();
+ if(stokOf(item)===0){msg.textContent="Stok "+NAMA[item]+" sedang habis.";return;}
+ if(!user){msg.textContent="Isi GrowID dulu.";return;}
+ if(!world){msg.textContent="Isi nama World dulu.";return;}
+ const jumlah=clampQty($("qty").value,stokOf(item));
+ const sumTxt=$("sumGT").textContent;
+ const totalTxt=$("totalGT").textContent;
+ msg.textContent="";
+ jenisBayar="gt";
+ bukaBayar(totalTxt,
+  pay=>"Halo JSTORE, saya mau top up Growtopia\nGrowID: "+user+"\nWorld: "+world+"\nPesanan: "+sumTxt+"\nTotal: "+totalTxt+"\nBayar via: "+pay,
+  pay=>sendLog({user:user,world:world,produk:NAMA[item],jumlah:jumlah,paket:item,bayar:pay,harga:totalTxt}));
+};
+
+/* ---------- Form Roblox: validasi lalu pembayaran ---------- */
+function lanjutRB(e){
+ e.preventDefault();
+ const msg=$("msgRB");
+ const user=$("userRB").value.trim();
+ if(!rb){msg.textContent="Pilih paket dulu.";return;}
+ if(rbMax()===0){msg.textContent="Stok Robux sedang habis.";return;}
+ if(!user){msg.textContent="Isi username Roblox dulu.";return;}
+ const jumlah=clampQty($("rqty").value,rbMax());
+ const sumTxt=$("sumRB").textContent;
+ const totalTxt=$("totalRB").textContent;
+ msg.textContent="";
+ jenisBayar="robux";
+ bukaBayar(totalTxt,
+  pay=>"Halo JSTORE, saya mau top up Roblox\nUsername: "+user+"\nPesanan: "+sumTxt+"\nTotal: "+totalTxt+"\nBayar via: "+pay,
+  pay=>sendLog({user:user,world:"",produk:"Robux (Roblox)",jumlah:jumlah,paket:rb.q+" Robux",bayar:pay,harga:totalTxt}));
+};
+
+$("formGT").onsubmit=lanjutGT;
+$("formRB").onsubmit=lanjutRB;
+
+/* ---------- Discord, Esc, klik luar menu, kunci scroll ---------- */
+$("dcLink").href=DISCORD;
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape")return;
+ closeSheet();closeBeli();closeBayar();$("menuDd").classList.add("hide");
+});
+document.addEventListener("click",e=>{
+ const m=$("menuDd");
+ if(!m.classList.contains("hide")&&!m.contains(e.target)&&!e.target.closest(".iconbtn"))m.classList.add("hide");
+});
+(function(){
+ const ovs=["overlay","ovBeli","ovBayar"].map($);
+ const cek=()=>document.body.classList.toggle("lock",ovs.some(o=>!o.classList.contains("hide")));
+ const mo=new MutationObserver(cek);
+ ovs.forEach(o=>mo.observe(o,{attributes:true,attributeFilter:["class"]}));
+})();
+
+/* ---------- Status toko ---------- */
+function sisaDetik(){
+ const ov=overrideToko();
+ if(ov)return ov.sampai?Math.max(0,Math.ceil((ov.sampai-Date.now())/1000)):-1;
+ const w=new Date(Date.now()+7*3600000);
+ const sod=w.getUTCHours()*3600+w.getUTCMinutes()*60+w.getUTCSeconds();
+ return tokoBukaSekarang()?86400-sod:(32400-sod+86400)%86400;   // tutup jam 24.00, buka jam 09.00 WIB
+}
+function fmtDurasi(d){const h=Math.floor(d/86400),j=Math.floor(d%86400/3600),m=Math.floor(d%3600/60),t=d%60,p=n=>String(n).padStart(2,"0");return (h?h+" hari ":"")+p(j)+":"+p(m)+":"+p(t);}
+function tickTimer(){
+ if(tokoBukaSekarang()!==TOKO_BUKA||sisaDetik()===0){updateStatusToko();return;}
+ const e=$("cd");if(e)e.textContent=fmtDurasi(sisaDetik());
+}
+function updateStatusToko(){
+ const tadiBuka=TOKO_BUKA;
+ TOKO_BUKA=tokoBukaSekarang();
+ $("stat").classList.toggle("closed",!TOKO_BUKA);
+ const ov=overrideToko(),adaTimer=!ov||!!ov.sampai;
+ const cd=' <b id="cd"></b>';
+ if(TOKO_BUKA){
+  $("stText").innerHTML="Toko buka · "+(adaTimer?"tutup dalam"+cd:"bisa pesan sekarang");
+ }else{
+  $("stText").innerHTML=(ov?"Toko tutup sementara":"Toko tutup")+(adaTimer?" · buka otomatis dalam"+cd:" · buka lagi 09.00 WIB");
+ }
+ tickTimer();
+ // toko baru saja buka: hapus pesan "toko tutup" yang masih tertinggal
+ if(TOKO_BUKA&&!tadiBuka){
+  ["bayarMsg","msgKatalog"].forEach(id=>{const e=$(id);if(e&&e.textContent.indexOf("Toko sedang tutup")===0)e.textContent="";});
+ }
+}
+/* ---------- Admin: tombol buka/tutup (buka halaman dengan #admin) ---------- */
+function adminUI(){
+ const c=$("adminCard");if(!c)return;
+ const m=manualToko();
+ $("adminTitle").textContent="Status Toko: "+(TOKO_BUKA?"Buka":"Tutup");
+ $("adminSub").textContent=m===null?"Otomatis (09.00–24.00 WIB)":"Manual aktif";
+ $("adminBtn").textContent=TOKO_BUKA?"Ubah ke Tutup":"Ubah ke Buka";
+}
+function adminInit(){
+ if(location.hash!=="#admin")return;
+ let ok=false;try{ok=sessionStorage.getItem("jsAdmin")==="1";}catch(e){}
+ if(!ok){if(prompt("PIN admin:")!==ADMIN_PIN)return;try{sessionStorage.setItem("jsAdmin","1");}catch(e){}}
+ $("adminCard").classList.add("show");
+ $("adminBtn").onclick=function(){
+  const mau=!TOKO_BUKA;   // keadaan yang akan dipasang: true=buka, false=tutup
+  const jawab=prompt((mau?"Buka toko":"Tutup toko")+" selama berapa menit? Setelah itu "+(mau?"toko kembali ke jadwal otomatis":"toko BUKA otomatis lagi")+".\nKosongkan = tanpa timer.");
+  if(jawab===null)return;
+  const mnt=parseFloat(jawab.replace(",","."));
+  try{
+   localStorage.setItem("jsTokoManual",mau?"1":"0");
+   if(mnt>0)localStorage.setItem("jsTokoSampai",String(Date.now()+Math.round(mnt*60000)));else localStorage.removeItem("jsTokoSampai");
+  }catch(e){}
+  updateStatusToko();
+ };
+ $("adminBtn").ondblclick=function(){try{localStorage.removeItem("jsTokoManual");localStorage.removeItem("jsTokoSampai");}catch(e){}updateStatusToko();};
+ adminUI();
+}
+const _ust=updateStatusToko;
+updateStatusToko=function(){_ust();adminUI();};
+updateStatusToko();
+adminInit();
+setInterval(updateStatusToko,30000);setInterval(tickTimer,1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateStatusToko();});
+/* ---------- Trending Now: render dari HOT_LIST ---------- */
+function renderTrending(){
+ const g=$("trendGrid");if(!g)return;
+ g.innerHTML="";
+ HOT_LIST.forEach(nama=>{
+  const p=PRODUK.find(x=>x.nama===nama);
+  if(!p)return;
+  const habis=p.stok<=0;
+  const b=document.createElement("button");
+  b.type="button";b.className="tcard";
+  b.disabled=habis;
+  b.onclick=()=>openSheet(p.id);
+
+  const th=document.createElement("div");th.className="tth";
+  if(p.img){
+   const im=document.createElement("img");im.alt=p.nama;im.loading="lazy";
+   im.onerror=()=>{im.remove();if(!th.querySelector(".tfb")){const f=document.createElement("span");f.className="tfb";f.textContent=p.nama;th.prepend(f);}};
+   im.src=p.img;th.appendChild(im);
+  }else{
+   const f=document.createElement("span");f.className="tfb";f.textContent=p.nama;th.appendChild(f);
+  }
+
+  const hb=document.createElement("span");hb.className="hot";hb.textContent="HOT";th.appendChild(hb);
+  const ob=document.createElement("span");ob.className="badge"+(habis?" bad":"");ob.textContent=habis?"Habis":(p.stok>=999?"ON":"Stok: "+p.stok);th.appendChild(ob);
+  if(TREND_LIST.includes(p.nama)){const tr=document.createElement("span");tr.className="trend";tr.textContent="TRENDING #1";th.appendChild(tr);}
+
+  const body=document.createElement("div");body.className="tbody";
+  const t=document.createElement("b");t.textContent=p.nama;
+  const s=document.createElement("small");
+  s.textContent=habis?"Habis":(p.varian.length+" pilihan");
+  body.append(t,s);
+
+  b.append(th,body);
+  g.appendChild(b);
+ });
+ $("trendTitle").classList.toggle("hide",!g.children.length);
+}
+renderTrending();
+/* ---------- Banner slider: ganti otomatis tiap 4 detik ---------- */
+(function(){
+ const sl=$("slides"), dots=$("sdots");
+ const n=sl.children.length;let i=0,t;
+ for(let k=0;k<n;k++){
+  const d=document.createElement("button");d.type="button";
+  d.className="sdot"+(k===0?" on":"");d.setAttribute("aria-label","Banner "+(k+1));
+  d.onclick=()=>{go(k);reset();};dots.appendChild(d);
+ }
+ function go(k){
+  i=k;sl.style.transform="translateX(-"+(i*100)+"%)";
+  [...dots.children].forEach((d,x)=>d.classList.toggle("on",x===i));
+ }
+ function reset(){clearInterval(t);t=setInterval(()=>go((i+1)%n),4000);}
+ if(n>1)reset();
+})();
+updateGT();updateRB();
 </script>
-</body></html>
+</body>
+</html>
