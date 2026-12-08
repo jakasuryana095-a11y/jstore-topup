@@ -2720,12 +2720,15 @@ const RBX_PROXY="https://rbx.jakasuryana095.workers.dev/?url=";
 const RBX_FALLBACK=["https://corsproxy.io/?url=","https://api.allorigins.win/raw?url="];
 let rbxState="idle"; // idle | loading | ok | notfound | error
 let rbxTimer=null,rbxSeq=0,rbxData=null;
-function rbxFetch(url){
+let rbxErr="";
+function rbxFetch(url,body){
  const list=(RBX_PROXY?[RBX_PROXY]:[]).concat(RBX_FALLBACK);
  let p=Promise.reject();
  list.forEach(px=>{p=p.catch(()=>{
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
-  return fetch(px+encodeURIComponent(url),{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw 0;return r.json()});
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  const o={signal:c.signal};
+  if(body){o.method="POST";o.headers={"Content-Type":"text/plain"};o.body=JSON.stringify(body)}
+  return fetch(px+encodeURIComponent(url),o).then(r=>{clearTimeout(t);if(!r.ok){rbxErr="kode "+r.status;throw 0}return r.json()}).catch(e=>{clearTimeout(t);if(!rbxErr||e)rbxErr=rbxErr||"koneksi";throw e});
  })});
  return p;
 }
@@ -2740,13 +2743,20 @@ function rbxShow(mode,d){
 }
 async function cekRBX(){
  const name=$("userRB").value.trim(),seq=++rbxSeq;
- rbxData=null;
+ rbxData=null;rbxErr="";
  if(name.length<3||!/^[A-Za-z0-9_]+$/.test(name)){rbxState="idle";rbxShow("hide");return}
  rbxState="loading";rbxShow("load");
  try{
-  const s=await rbxFetch("https://users.roblox.com/v1/users/search?keyword="+encodeURIComponent(name)+"&limit=10");
+  let u=null,ok=false;
+  try{
+   const r=await rbxFetch("https://users.roblox.com/v1/usernames/users",{usernames:[name],excludeBannedUsers:false});
+   ok=true;u=(r.data||[])[0]||null;
+  }catch(e){}
+  if(!ok){
+   const s=await rbxFetch("https://users.roblox.com/v1/users/search?keyword="+encodeURIComponent(name)+"&limit=10");
+   ok=true;u=(s.data||[]).find(x=>x.name.toLowerCase()===name.toLowerCase())||null;
+  }
   if(seq!==rbxSeq)return;
-  const u=(s.data||[]).find(x=>x.name.toLowerCase()===name.toLowerCase());
   if(!u){rbxState="notfound";rbxShow("err","Username tidak ditemukan");return}
   let img="";
   try{
@@ -2758,7 +2768,7 @@ async function cekRBX(){
   rbxState="ok";rbxShow("ok",rbxData);
  }catch(e){
   if(seq!==rbxSeq)return;
-  rbxState="error";rbxShow("err","Gagal memuat avatar (cek koneksi)");
+  rbxState="error";rbxShow("err","Gagal memuat avatar ("+(rbxErr||"koneksi")+")");
  }
 }
 $("userRB").addEventListener("input",()=>{clearTimeout(rbxTimer);rbxState="idle";rbxSeq++;rbxTimer=setTimeout(cekRBX,600)});
