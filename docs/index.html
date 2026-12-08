@@ -522,6 +522,20 @@ header.top .in{padding-top:8px;padding-bottom:8px}
 .pt-kode b{display:block;font-size:15px;letter-spacing:1px;color:#ffd34d}
 .pt-kode span{font-size:11.5px;color:#b9cbf0}
 .pt-kode button{border:0;background:#2f7dff;color:#fff;font-weight:700;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;font-family:inherit}
+/* ---------- Kartu profil Roblox (preview avatar) ---------- */
+.rbx-card{display:flex;align-items:center;gap:14px;margin:10px 0 4px;padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0c1c44,#071535)}
+.rbx-card.hide{display:none}
+.rbx-ava{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#0a1a40;flex-shrink:0;border:1px solid var(--line)}
+.rbx-info{min-width:0;flex:1}
+.rbx-un{display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px;color:#fff;word-break:break-all}
+.rbx-ok{width:18px;height:18px;color:#2ee59d;flex-shrink:0}
+.rbx-dn{font-size:14px;color:#cfe0ff;margin-top:2px;word-break:break-word}
+.rbx-id{font-size:12px;color:#8fa6d0;margin-top:2px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.rbx-card.load .rbx-ava{animation:rbxp 1s infinite}
+.rbx-card.err{border-color:#ff6b6b66}
+.rbx-card.err .rbx-ava,.rbx-card.load .rbx-ava:not([src]){display:none}
+.rbx-card.err .rbx-un{color:#ff9b9b}.rbx-card.err .rbx-ok{display:none}
+@keyframes rbxp{50%{opacity:.35}}
 </style>
 </head>
 <body>
@@ -728,6 +742,14 @@ header.top .in{padding-top:8px;padding-bottom:8px}
 
    <label for="userRB">Username Roblox</label>
    <input id="userRB" placeholder="Masukkan username Roblox" required autocomplete="off">
+   <div class="rbx-card hide" id="rbxCard" aria-live="polite">
+    <img id="rbxAva" class="rbx-ava" alt="Avatar Roblox" width="64" height="64">
+    <div class="rbx-info">
+     <div class="rbx-un"><span id="rbxUser">-</span><svg class="rbx-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+     <div class="rbx-dn" id="rbxDisp">-</div>
+     <div class="rbx-id" id="rbxId">ID: -</div>
+    </div>
+   </div>
 
    <div class="sum">
     <div><span>Pesanan</span><b id="sumRB">-</b></div>
@@ -2691,6 +2713,56 @@ function lanjutGT(e){
   [["Kategori Layanan","Growtopia"],["Nominal Layanan",sumTxt],["GrowID",user],["World",world]]));
 };
 
+/* ---------- Preview avatar Roblox saat username diketik ---------- */
+// Roblox API tidak mengizinkan CORS dari browser, jadi lewat proxy.
+// Paling stabil: isi RBX_PROXY dengan URL Cloudflare Worker milikmu (lihat worker.js), contoh "https://rbx.namamu.workers.dev/?url="
+const RBX_PROXY="https://rbx.jakasuryana095.workers.dev/?url=";
+const RBX_FALLBACK=["https://corsproxy.io/?url=","https://api.allorigins.win/raw?url="];
+let rbxState="idle"; // idle | loading | ok | notfound | error
+let rbxTimer=null,rbxSeq=0,rbxData=null;
+function rbxFetch(url){
+ const list=(RBX_PROXY?[RBX_PROXY]:[]).concat(RBX_FALLBACK);
+ let p=Promise.reject();
+ list.forEach(px=>{p=p.catch(()=>{
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
+  return fetch(px+encodeURIComponent(url),{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw 0;return r.json()});
+ })});
+ return p;
+}
+function rbxShow(mode,d){
+ const c=$("rbxCard");
+ c.classList.remove("hide","load","err");
+ if(mode==="hide"){c.classList.add("hide");return}
+ if(mode==="load"){c.classList.add("load");$("rbxUser").textContent="Mencari akun...";$("rbxDisp").textContent="";$("rbxId").textContent="";$("rbxAva").removeAttribute("src");return}
+ if(mode==="err"){c.classList.add("err");$("rbxUser").textContent=d;$("rbxDisp").textContent="";$("rbxId").textContent="";$("rbxAva").removeAttribute("src");return}
+ $("rbxUser").textContent="@"+d.name;$("rbxDisp").textContent=d.displayName||d.name;$("rbxId").textContent="ID: "+d.id;
+ $("rbxAva").src=d.img||"";
+}
+async function cekRBX(){
+ const name=$("userRB").value.trim(),seq=++rbxSeq;
+ rbxData=null;
+ if(name.length<3||!/^[A-Za-z0-9_]+$/.test(name)){rbxState="idle";rbxShow("hide");return}
+ rbxState="loading";rbxShow("load");
+ try{
+  const s=await rbxFetch("https://users.roblox.com/v1/users/search?keyword="+encodeURIComponent(name)+"&limit=10");
+  if(seq!==rbxSeq)return;
+  const u=(s.data||[]).find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!u){rbxState="notfound";rbxShow("err","Username tidak ditemukan");return}
+  let img="";
+  try{
+   const t=await rbxFetch("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="+u.id+"&size=150x150&format=Png&isCircular=false");
+   img=(t.data&&t.data[0]&&t.data[0].imageUrl)||"";
+  }catch(e){}
+  if(seq!==rbxSeq)return;
+  rbxData={id:u.id,name:u.name,displayName:u.displayName,img:img};
+  rbxState="ok";rbxShow("ok",rbxData);
+ }catch(e){
+  if(seq!==rbxSeq)return;
+  rbxState="error";rbxShow("err","Gagal memuat avatar (cek koneksi)");
+ }
+}
+$("userRB").addEventListener("input",()=>{clearTimeout(rbxTimer);rbxState="idle";rbxSeq++;rbxTimer=setTimeout(cekRBX,600)});
+
 /* ---------- Form Roblox: validasi lalu pembayaran ---------- */
 function lanjutRB(e){
  e.preventDefault();
@@ -2699,6 +2771,7 @@ function lanjutRB(e){
  if(!rb){msg.textContent="Pilih paket dulu.";return;}
  if(rbMax()===0){msg.textContent="Stok Robux sedang habis.";return;}
  if(!user){msg.textContent="Isi username Roblox dulu.";return;}
+ if(rbxState==="notfound"){msg.textContent="Username Roblox tidak ditemukan, cek lagi ejaannya.";return;}
  const jumlah=clampQty($("rqty").value,rbMax());
  const sumTxt=$("sumRB").textContent;
  const totalTxt=$("totalRB").textContent;
