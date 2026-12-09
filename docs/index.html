@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<style>html.lr body{visibility:hidden}</style>
+<script>try{if(sessionStorage.getItem("jsLR"))document.documentElement.className+=" lr";}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JSTORE - GIFT IN GAME, Item, Growtopia & Roblox</title>
@@ -4244,11 +4246,7 @@ function renderRiw(){
  function tutup(){if(menu){menu.remove();menu=null;}}
  function pilih(k){
   var prev=lang; lang=k;try{localStorage.setItem("jsLang",k);}catch(e){}
-  if(prev!==k){try{if(typeof renderTrending==="function")renderTrending();}catch(e){}
-   try{if(typeof renderKatalog==="function")renderKatalog();}catch(e){}
-   try{if(typeof cari==="function"&&$("cari")&&$("cari").value)cari();}catch(e){}
-   try{if(typeof updateGT==="function")updateGT();}catch(e){}
-   try{if(typeof updateRB==="function")updateRB();}catch(e){}}
+  if(prev!==k){try{sessionStorage.setItem("jsLR","1");}catch(e){} setTimeout(function(){location.reload();},30);}
   document.documentElement.lang=k==="fil"?"fil":k;
   label();tutup();scan(document.body);
  }
@@ -4953,5 +4951,6 @@ html,body,.pg{scrollbar-width:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,.pg::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;background:transparent!important}
 </style>
 <script>updateTrendTimer();setInterval(updateTrendTimer,60000);</script>
+<script>(function(){function show(){try{sessionStorage.removeItem("jsLR");}catch(e){}document.documentElement.classList.remove("lr");}window.addEventListener("load",show);setTimeout(show,2500);})();</script>
 </body>
 </html>
