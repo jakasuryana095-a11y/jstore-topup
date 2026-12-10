@@ -914,6 +914,8 @@ header.top .in{padding-top:8px;padding-bottom:8px}
       <div class="rbx-un"><span id="rbxUser">-</span><svg class="rbx-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="rbx-dn" id="rbxDisp">-</div>
       <div class="rbx-id" id="rbxId">ID: -</div>
+     
+     <button type="button" id="rbxDl" class="hide" style="margin-top:6px;padding:6px 10px;border-radius:8px;border:1px solid #5aa8ff;background:#1d3f8f;color:#fff;font-size:12px;cursor:pointer">⬇️ Unduh gambar</button>
      </div>
     </div>
    </section>
@@ -1942,15 +1944,17 @@ const PAY=[
 ];
 const WA_IMG="33774243261bd5d796a3b6087636cbd0.jpg";
 
-const CURMAP={id:{s:"Rp",r:1,st:1},en:{s:"$",r:16000,st:0.01},fil:{s:"₱",r:280,st:10},th:{s:"฿",r:480,st:10},vi:{s:"₫",r:0.63,st:1000},ja:{s:"¥",r:105,st:10},ko:{s:"₩",r:11.5,st:100}};
+const CURMAP={id:{s:"Rp",r:1,st:1},en:{s:"$",r:16000,st:0.01},fil:{s:"₱",r:280,st:10},th:{s:"฿",r:480,st:10},vi:{s:"₫",r:0.63,st:1000},ja:{s:"¥",r:105,st:10},ko:{s:"₩",r:11.5,st:100},ms:{s:"RM",r:3500,st:0.01}};
 function curLang(){try{return localStorage.getItem("jsLang")||"id";}catch(e){return "id";}}
 function rpConv(n){
   const k=curLang(); const c=CURMAP[k];
   if(!c||k==="id")return "Rp"+Math.round(n).toLocaleString("id-ID");
   let v=Math.round((n/c.r)/c.st)*c.st;
-  return c.s+(k==="en"?v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v).toLocaleString("id-ID"));
+  return c.s+((k==="en"||k==="ms")?v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v).toLocaleString("id-ID"));
 }
 const rp=n=>rpConv(n);
+const rpid=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+const rmid=n=>"RM"+(Math.round((n/3500)/0.01)*0.01).toFixed(2);
 const $=id=>document.getElementById(id);
 let item="BGL",rb=null,payGT="",payRB="",payKat="";
 let modeTopup=false; // true saat sedang mencari Growtopia / Roblox
@@ -2092,7 +2096,7 @@ function bukaRGC(){
 }
 RGC.forEach(([q,harga,bonus])=>{
  const c=document.createElement("button");c.type="button";c.className="rgc-card";
- c.innerHTML="<img alt=''><b>"+q.toLocaleString("id-ID")+" Robux</b><small>"+(bonus||"")+"</small><span>Rp"+harga.toLocaleString("id-ID")+"</span>";
+ c.innerHTML="<img alt=''><b>"+q.toLocaleString("id-ID")+" Robux</b><small>"+(bonus||"")+"</small><span>"+rp(harga)+"</span>";
  setImg(c.querySelector("img"),"RGCCOIN");
  c.onclick=()=>window.rgcPilih(q);
  c.dataset.q=q;
@@ -2343,7 +2347,7 @@ function checkoutKatalog(){
   baris.push("- "+p.nama+" · "+v.nama+" x"+q+" = "+rp(v.harga*q));
  });
  kodeOrder=buatKode();
- const t="Halo JSTORE, saya mau pesan:\n"+baris.join("\n")+"\nTotal: "+rp(total)+"\nKode order: "+kodeOrder+"\nToken status: "+window.tokenOrder;
+ const t="Halo JSTORE, saya mau pesan:\n"+baris.join("\n")+"\nTotal: "+rpid(total)+"\nKode order: "+kodeOrder+"\nToken status: "+window.tokenOrder;
  sendLog({user:"Katalog",world:"",produk:baris.join(", "),jumlah:qty,paket:"-",bayar:"-",harga:rp(total)});
  kurangStok(keys.map(k=>{const {p}=parseKey(k);return {nama:p.nama,qty:cart[k]};}));
  setMsgKatalog("Mengarahkan ke WhatsApp...");
@@ -2365,7 +2369,7 @@ function goBayar(){
   pay=>{
    let baris=[];
    keys.forEach(key=>{const {p,v}=parseKey(key);const q=cart[key];baris.push("- "+p.nama+" · "+v.nama+" x"+q+" = "+rp(v.harga*q));});
-   return "Halo JSTORE, saya mau pesan:\n"+baris.join("\n")+"\nTotal: "+rp(total)+"\nBayar via: "+pay;
+   return "Halo JSTORE, saya mau pesan:\n"+baris.join("\n")+"\nTotal: "+rpid(total)+"\nBayar via: "+pay;
   },
   pay=>{
    let qty=0,produk=[];
@@ -2395,7 +2399,7 @@ function lanjutBeli(){
  const perluTumbal0=perluTumbal;
  jenisBayar=perluTumbal?"item":"gig";
  bukaBayar(rp(v.harga),
-  pay=>"Halo JSTORE, saya mau pesan:\n- "+p.nama+" · "+v.nama+" x1 = "+rp(v.harga)+"\nTotal: "+rp(v.harga)+"\nBayar via: "+pay,
+  pay=>"Halo JSTORE, saya mau pesan:\n- "+p.nama+" · "+v.nama+" x1 = "+rpid(v.harga)+"\nTotal: "+rpid(v.harga)+"\nBayar via: "+pay,
   pay=>{sendLog({user:"Katalog",world:"",produk:p.nama+" · "+v.nama+" x1",jumlah:1,paket:"-",bayar:pay,harga:rp(v.harga)});kurangStok([{nama:p.nama,qty:1}]);},
   [["Kategori Layanan",perluTumbal0?"Limited Items":(p.id.indexOf("akun")===0?"Accounts":"Gamepass / GIG")],["Nominal Layanan",p.nama+" · "+v.nama]]);
 }
@@ -2450,7 +2454,7 @@ function kirimBuktiFoto(){
  if(!bayarCtx)return;
  const msg=$("bayarMsg");
  if(!TOKO_BUKA){msg.textContent="Toko sedang tutup. Kirim lagi saat buka (09.00 – 24.00 WIB).";return;}
- const pesan="Halo JSTORE, saya sudah bayar. Foto bukti transfer saya lampirkan di chat ini.\nKode order: "+kodeOrder+"\nToken status: "+window.tokenOrder+"\nMetode: "+payPilih+"\nTotal bayar: "+$("bayarTotal").textContent;
+ const pesan="Halo JSTORE, saya sudah bayar. Foto bukti transfer saya lampirkan di chat ini.\nKode order: "+kodeOrder+"\nToken status: "+window.tokenOrder+"\nMetode: "+payPilih+"\nTotal bayar: "+rpid(window.bayarRp||0);
  msg.textContent="Mengarahkan ke WhatsApp. Lampirkan foto bukti transfer di chat.";
  bukaWA("https://wa.me/"+WA+"?text="+encodeURIComponent(pesan));
 }
@@ -2495,8 +2499,9 @@ const PROMO_RESET={"JSTORE1":1};
 let promoAktif=null,bayarBase="";
 function updateTotalBayar(){
  const h=hitungBayar();
+ window.bayarRp=h.total;
  $("bayarTotal").textContent=rp(h.total);
-  {const bt=$("bayarTotal"); let nt=$("bayarIDR"); if(!nt){nt=document.createElement("div");nt.id="bayarIDR";nt.style.cssText="font-size:12px;color:#8fbcff;margin-top:4px";bt.parentNode.appendChild(nt);} nt.textContent=(curLang()==="id")?"":"Dibayar dalam Rupiah: Rp"+Math.round(h.total).toLocaleString("id-ID")+" (kurs perkiraan)";}
+  {const bt=$("bayarTotal"); let nt=$("bayarIDR"); if(!nt){nt=document.createElement("div");nt.id="bayarIDR";nt.style.cssText="font-size:12px;color:#8fbcff;margin-top:4px";bt.parentNode.appendChild(nt);} nt.textContent=(curLang()==="id")?"":(curLang()==="ms"?"Dibayar dalam Ringgit: ":"Dibayar dalam Rupiah: ")+rp(Math.round(h.total))+" (kurs perkiraan)";}
  $("invUnik").textContent="+"+rp(h.unik);
  $("invUnik").parentNode.classList.toggle("hide",h.unik===0);
  const dr=$("invDiskonRow");
@@ -2587,7 +2592,7 @@ async function konfirmasiKirim(){
  if(window.jsTandaiVerif)window.jsTandaiVerif(kodeOrder,window.tokenOrder);
  msg.textContent="Mengarahkan ke WhatsApp...";setStatusBayar("verif");
  const em=$("kEmail").value.trim(),hp=$("kHP").value.trim();
- let extra="";if(em)extra+="\nEmail: "+em;if(hp)extra+="\nNo HP: +62"+hp.replace(/^0/,"");if(promoAktif)extra+="\nKode promo: "+promoAktif.kode;if(window.rbKabar)extra+="\nKirim kabar pesanan ke WhatsApp: ya";extra+="\nKode unik: "+rp(kodeUnik)+"\nTotal bayar: "+$("bayarTotal").textContent;
+ let extra="";if(em)extra+="\nEmail: "+em;if(hp)extra+="\nNo HP: +62"+hp.replace(/^0/,"");if(promoAktif)extra+="\nKode promo: "+promoAktif.kode;if(window.rbKabar)extra+="\nKirim kabar pesanan ke WhatsApp: ya";extra+="\nKode unik: "+rpid(kodeUnik)+"\nTotal bayar: "+rpid(window.bayarRp||0);
  bukaWA("https://wa.me/"+WA+"?text="+encodeURIComponent(bayarCtx.buildMsg(payPilih)+extra+"\nKode order: "+kodeOrder+"\nToken status: "+window.tokenOrder));
 }
 
@@ -2761,7 +2766,7 @@ function updateGT(){
  if(max===0){$("sumGT").textContent="Stok habis";$("totalGT").textContent=rpConv(0);return;}
  const q=clampQty($("qty").value,max);
  $("sumGT").textContent=q+" "+item;
- $("totalGT").textContent=rp(q*HARGA[item]);
+ window.gtRaw=q*HARGA[item];$("totalGT").textContent=rp(q*HARGA[item]);
 }
 const RBX_MIN=10,RBX_RATE=ROBUX[1]?ROBUX[1][1]/ROBUX[1][0]:160;
 function rbxNum(n){return Number(n).toLocaleString("id-ID");}
@@ -2773,7 +2778,7 @@ function flashAktif(){const t=Date.now();return t>=FLASH.awal&&t<FLASH.akhir;}
 (function(){
  const wadah=document.getElementById("flashSale");if(!wadah)return;
  const dua=n=>String(n).padStart(2,"0");
- const duit=n=>"Rp. "+n.toLocaleString("id-ID");
+ const duit=n=>rp(n);
  wadah.innerHTML='<h2 class="fs-h"><span>⚡</span> Flash Sale</h2><p class="fs-ket" id="fsKet"></p><div class="fs-jam"><div><b id="fsH">00</b><small>Hari</small></div><div><b id="fsJ">00</b><small>Jam</small></div><div><b id="fsM">00</b><small>Menit</small></div><div><b id="fsD">00</b><small>Detik</small></div></div><div class="fs-list" id="fsList"></div>';
  [100,250,500,1000,2500,5000,10000].forEach(q=>{
   const P=ROBUX[0],paket=!!(P&&P[2]&&q===P[0]),harga=paket?P[1]:q*FLASH.harga,asli=paket?P[2]:q*RBX_RATE;   // 100 ke bawah: harga biasa
@@ -2975,7 +2980,7 @@ function lanjutGT(e){
  msg.textContent="";
  jenisBayar="gt";
  tampilInfo("gt",()=>bukaBayar(totalTxt,
-  pay=>"Halo JSTORE, saya mau top up Growtopia\nGrowID: "+user+"\nWorld: "+world+"\nPesanan: "+sumTxt+"\nTotal: "+totalTxt+"\nBayar via: "+pay,
+  pay=>"Halo JSTORE, saya mau top up Growtopia\nGrowID: "+user+"\nWorld: "+world+"\nPesanan: "+sumTxt+"\nTotal: "+rpid(window.gtRaw||0)+"\nBayar via: "+pay,
   pay=>sendLog({user:user,world:world,produk:NAMA[item],jumlah:jumlah,paket:item,bayar:pay,harga:totalTxt}),
   [["Kategori Layanan","Growtopia"],["Nominal Layanan",sumTxt],["GrowID",user],["World",world]]));
 };
@@ -3001,13 +3006,24 @@ function rbxFetch(url,body){
 }
 function rbxShow(mode,d){
  const c=$("rbxCard");
+ $("rbxDl").classList.add("hide");
  c.classList.remove("hide","load","err");
  if(mode==="hide"){c.classList.add("hide");return}
  if(mode==="load"){c.classList.add("load");$("rbxUser").textContent="Mencari akun...";$("rbxDisp").textContent="";$("rbxId").textContent="";$("rbxAva").removeAttribute("src");return}
  if(mode==="err"){c.classList.add("err");$("rbxUser").textContent=d;$("rbxDisp").textContent="";$("rbxId").textContent="";$("rbxAva").removeAttribute("src");return}
  $("rbxUser").textContent="@"+d.name;$("rbxDisp").textContent=d.displayName||d.name;$("rbxId").textContent="ID: "+d.id;
  $("rbxAva").src=d.img||"";
+ $("rbxDl").classList.toggle("hide",!d.img);
 }
+$("rbxDl").onclick=async()=>{
+ const src=$("rbxAva").src;if(!src)return;
+ const nama=(rbxData&&rbxData.name)||"avatar";
+ try{
+  const r=await fetch(src);const b=await r.blob();const u=URL.createObjectURL(b);
+  const a=document.createElement("a");a.href=u;a.download="avatar-"+nama+".png";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+ }catch(e){window.open(src,"_blank");}
+};
 async function cekRBX(){
  const name=$("userRB").value.trim(),seq=++rbxSeq;
  rbxData=null;rbxErr="";
@@ -3056,7 +3072,7 @@ function lanjutRB(e){
  jenisBayar="robux";
  window.tanpaPromo=!!rb.old;
  tampilInfo("robux",()=>bukaBayar(totalTxt,
-  pay=>"Halo JSTORE, saya mau top up Roblox\nUsername: "+user+"\nPesanan: "+sumTxt+"\nTotal: "+totalTxt+"\nBayar via: "+pay,
+  pay=>"Halo JSTORE, saya mau top up Roblox\nUsername: `"+user+"`\nPesanan: "+sumTxt+"\nTotal: "+rpid(rb?rb.p:0)+"\nBayar via: "+pay,
   pay=>sendLog({user:user,world:"",produk:"Robux (Roblox)",jumlah:jumlah,paket:rb.q+" Robux",bayar:pay,harga:totalTxt}),
   [["Kategori Layanan","Roblox Username"],["Nominal Layanan",sumTxt],["UserID",user]]));
 };
@@ -4125,260 +4141,260 @@ function renderRiw(){
 <script>
 /* ---------- Pilihan bahasa: ID, EN, PH, TH, VN, JP, KR ---------- */
 (function(){
- const LANGS=[["id","ID","🇮🇩","Indonesia"],["en","EN","🇬🇧","English"],["fil","PH","🇵🇭","Filipino"],["th","TH","🇹🇭","ไทย"],["vi","VN","🇻🇳","Tiếng Việt"],["ja","JP","🇯🇵","日本語"],["ko","KR","🇰🇷","한국어"]];
+ const LANGS=[["id","ID","🇮🇩","Indonesia"],["en","EN","🇬🇧","English"],["ms","MS","🇲🇾","Bahasa Melayu"],["fil","PH","🇵🇭","Filipino"],["th","TH","🇹🇭","ไทย"],["vi","VN","🇻🇳","Tiếng Việt"],["ja","JP","🇯🇵","日本語"],["ko","KR","🇰🇷","한국어"]];
  /* [Indonesia, English, Filipino, Thai, Vietnam, Jepang, Korea] */
  const D=[
- ["Beranda","Home","Home","หน้าแรก","Trang chủ","ホーム","홈"],
- ["Komunitas","Community","Komunidad","ชุมชน","Cộng đồng","コミュニティ","커뮤니티"],
- ["Belanja","Shop","Mamili","ช้อป","Mua sắm","ショップ","쇼핑"],
- ["Transaksi","Orders","Transaksyon","ธุรกรรม","Giao dịch","取引","거래"],
- ["Akun","Account","Account","บัญชี","Tài khoản","アカウント","계정"],
- ["Semua","All","Lahat","ทั้งหมด","Tất cả","すべて","전체"],
- ["BARU","NEW","BAGO","ใหม่","MỚI","新着","신규"],
- ["Limited Items","Limited Items","Limited Items","ไอเทมลิมิเต็ด","Vật phẩm giới hạn","限定アイテム","한정 아이템"],
- ["Cari gig, item, Growtopia, Roblox...","Search gigs, items, Growtopia, Roblox...","Maghanap ng gig, item, Growtopia, Roblox...","ค้นหา gig ไอเทม Growtopia Roblox...","Tìm gig, vật phẩm, Growtopia, Roblox...","gig・アイテム・Growtopia・Robloxを検索...","gig, 아이템, Growtopia, Roblox 검색..."],
- ["Keranjang","Cart","Cart","ตะกร้า","Giỏ hàng","カート","장바구니"],
- ["🛒 Keranjang","🛒 Cart","🛒 Cart","🛒 ตะกร้า","🛒 Giỏ hàng","🛒 カート","🛒 장바구니"],
- ["Toko buka · bisa pesan sekarang","Store open · you can order now","Bukas ang tindahan · pwede nang umorder","ร้านเปิด · สั่งซื้อได้ตอนนี้","Cửa hàng đang mở · có thể đặt ngay","営業中・今すぐ注文できます","영업 중 · 지금 주문 가능"],
- ["Toko buka · tutup dalam","Store open · closes in","Bukas ang tindahan · magsasara sa","ร้านเปิด · ปิดใน","Đang mở · đóng cửa sau","営業中・閉店まで","영업 중 · 마감까지"],
- ["Toko tutup","Store closed","Sarado ang tindahan","ร้านปิด","Cửa hàng đã đóng","休業中","영업 종료"],
- ["Toko tutup sementara","Store temporarily closed","Pansamantalang sarado ang tindahan","ร้านปิดชั่วคราว","Cửa hàng tạm đóng","一時休業中","임시 휴업"],
- ["Toko tutup · buka lagi 09.00 WIB","Store closed · reopens 09:00 WIB","Sarado · bukas muli 09:00 WIB","ร้านปิด · เปิดอีกครั้ง 09:00 WIB","Đã đóng · mở lại 09:00 WIB","休業中・09:00 WIBに再開","영업 종료 · 09:00 WIB 재개"],
- ["Toko tutup · buka otomatis dalam","Store closed · opens automatically in","Sarado · awtomatikong bubukas sa","ร้านปิด · เปิดอัตโนมัติใน","Đã đóng · tự động mở sau","休業中・自動で再開まで","영업 종료 · 자동 오픈까지"],
- ["Toko tutup sementara · buka otomatis dalam","Temporarily closed · opens automatically in","Pansamantalang sarado · awtomatikong bubukas sa","ปิดชั่วคราว · เปิดอัตโนมัติใน","Tạm đóng · tự động mở sau","一時休業・自動で再開まで","임시 휴업 · 자동 오픈까지"],
- ["🕘 Online 09.00 – 24.00 WIB","🕘 Online 09:00 – 24:00 WIB","🕘 Online 09:00 – 24:00 WIB","🕘 ออนไลน์ 09:00 – 24:00 WIB","🕘 Trực tuyến 09:00 – 24:00 WIB","🕘 オンライン 09:00～24:00 WIB","🕘 온라인 09:00 – 24:00 WIB"],
- ["Proses cepat · Aman · Terpercaya","Fast · Safe · Trusted","Mabilis · Ligtas · Mapagkakatiwalaan","รวดเร็ว · ปลอดภัย · น่าเชื่อถือ","Nhanh chóng · An toàn · Uy tín","迅速・安全・安心","빠르고 · 안전하고 · 믿을 수 있는"],
- ["🔥 Trending Now","🔥 Trending Now","🔥 Trending Ngayon","🔥 กำลังมาแรง","🔥 Đang thịnh hành","🔥 トレンド","🔥 지금 인기"],
- ["Kategori Pilihan","Featured Categories","Mga Piniling Kategorya","หมวดหมู่แนะนำ","Danh mục nổi bật","おすすめカテゴリ","추천 카테고리"],
- ["Nyari apa nih? Pilih yang kamu suka!","Looking for something? Pick what you like!","Ano'ng hanap mo? Piliin ang gusto mo!","หาอะไรอยู่? เลือกที่ชอบได้เลย!","Bạn tìm gì? Chọn cái bạn thích!","何をお探し？お好きなものを選んでね！","뭐 찾으세요? 마음에 드는 걸 골라보세요!"],
- ["Top Up Robux","Top Up Robux","Top Up ng Robux","เติม Robux","Nạp Robux","Robuxチャージ","Robux 충전"],
- ["Pilih Paket Robux →","Choose Robux Package →","Pumili ng Robux Package →","เลือกแพ็กเกจ Robux →","Chọn gói Robux →","Robuxパッケージを選ぶ →","Robux 패키지 선택 →"],
- ["ITEM LIMITED","LIMITED ITEMS","LIMITED ITEMS","ไอเทมลิมิเต็ด","VẬT PHẨM GIỚI HẠN","限定アイテム","한정 아이템"],
- ["Pilih item limited favorit kamu","Pick your favorite limited item","Piliin ang paborito mong limited item","เลือกไอเทมลิมิเต็ดที่ชอบ","Chọn vật phẩm giới hạn yêu thích","お気に入りの限定アイテムを選ぼう","마음에 드는 한정 아이템을 골라보세요"],
- ["Pilih game favorit kamu","Pick your favorite game","Piliin ang paborito mong laro","เลือกเกมที่ชอบ","Chọn game yêu thích","お気に入りのゲームを選ぼう","좋아하는 게임을 골라보세요"],
- ["Termurah","Cheapest","Pinakamura","ถูกที่สุด","Rẻ nhất","安い順","최저가"],
- ["Termahal","Most expensive","Pinakamahal","แพงที่สุด","Đắt nhất","高い順","최고가"],
- ["Terlaris / HOT","Best seller / HOT","Pinakabenta / HOT","ขายดี / HOT","Bán chạy / HOT","人気 / HOT","베스트 / HOT"],
- ["Ada stok","In stock","May stock","มีสต็อก","Còn hàng","在庫あり","재고 있음"],
- ["Ready","Ready","Ready","พร้อมส่ง","Sẵn sàng","即納","바로 가능"],
- ["Habis","Sold out","Ubos na","หมด","Hết hàng","売り切れ","품절"],
- ["Lanjut ke Pembayaran","Continue to Payment","Magpatuloy sa Pagbabayad","ไปชำระเงิน","Tiếp tục thanh toán","お支払いへ進む","결제로 계속"],
- ["Jumlah","Quantity","Dami","จำนวน","Số lượng","数量","수량"],
- ["Jumlah paket","Package quantity","Dami ng package","จำนวนแพ็กเกจ","Số lượng gói","パッケージ数","패키지 수량"],
- ["Pesanan","Order","Order","คำสั่งซื้อ","Đơn hàng","注文","주문"],
- ["Total","Total","Kabuuan","รวม","Tổng","合計","합계"],
- ["Username Roblox","Roblox Username","Roblox Username","ชื่อผู้ใช้ Roblox","Tên người dùng Roblox","Robloxユーザー名","Roblox 사용자 이름"],
- ["Jangan pernah memberikan password akun. Nomor tujuan pembayaran tampil di langkah Pembayaran.","Never share your account password. The payment destination is shown at the Payment step.","Huwag ibigay ang password ng account. Makikita ang pagbabayaran sa hakbang ng Pagbabayad.","อย่าให้รหัสผ่านบัญชีกับใคร ปลายทางการชำระเงินจะแสดงในขั้นตอนชำระเงิน","Đừng bao giờ chia sẻ mật khẩu tài khoản. Nơi nhận thanh toán hiển thị ở bước Thanh toán.","アカウントのパスワードは絶対に教えないでください。支払い先は支払いステップで表示されます。","계정 비밀번호는 절대 알려주지 마세요. 결제 정보는 결제 단계에서 표시됩니다."],
- ["Cara Beli","How to Buy","Paano Bumili","วิธีสั่งซื้อ","Cách mua","購入方法","구매 방법"],
- ["1. Pilih kategori: Growtopia, Roblox, Gig, atau Limited Items.","1. Choose a category: Growtopia, Roblox, Gig, or Limited Items.","1. Pumili ng kategorya: Growtopia, Roblox, Gig, o Limited Items.","1. เลือกหมวดหมู่: Growtopia, Roblox, Gig หรือไอเทมลิมิเต็ด","1. Chọn danh mục: Growtopia, Roblox, Gig hoặc Vật phẩm giới hạn.","1. カテゴリを選択：Growtopia、Roblox、Gig、限定アイテム。","1. 카테고리 선택: Growtopia, Roblox, Gig 또는 한정 아이템."],
- ["4. Kirim pesanan ke WhatsApp admin.","4. Send your order to the admin on WhatsApp.","4. Ipadala ang order sa admin sa WhatsApp.","4. ส่งคำสั่งซื้อไปที่ WhatsApp ของแอดมิน","4. Gửi đơn hàng cho admin qua WhatsApp.","4. 注文を管理者にWhatsAppで送信。","4. 주문을 WhatsApp으로 관리자에게 보내세요."],
- ["5. Bayar sesuai arahan admin, kirim bukti pembayaran, lalu pesanan diproses.","5. Pay as instructed by the admin, send proof of payment, and your order will be processed.","5. Magbayad ayon sa utos ng admin, ipadala ang patunay, at ipoproseso ang order.","5. ชำระเงินตามที่แอดมินแจ้ง ส่งหลักฐานการชำระเงิน แล้วระบบจะดำเนินการ","5. Thanh toán theo hướng dẫn của admin, gửi bằng chứng thanh toán, đơn sẽ được xử lý.","5. 管理者の案内どおりに支払い、証拠を送ると注文が処理されます。","5. 관리자 안내에 따라 결제하고 증빙을 보내면 주문이 처리됩니다."],
- ["⭐ Testimoni Pembeli","⭐ Buyer Testimonials","⭐ Testimonya ng mga Mamimili","⭐ รีวิวจากผู้ซื้อ","⭐ Đánh giá từ người mua","⭐ お客様の声","⭐ 구매자 후기"],
- ["❓ FAQ & Ketentuan","❓ FAQ & Terms","❓ FAQ at Mga Tuntunin","❓ คำถามที่พบบ่อยและเงื่อนไข","❓ FAQ & Điều khoản","❓ FAQ・利用規約","❓ FAQ 및 이용 약관"],
- ["Gabung Discord JSTORE","Join JSTORE Discord","Sumali sa JSTORE Discord","เข้าร่วม Discord JSTORE","Tham gia Discord JSTORE","JSTORE Discordに参加","JSTORE Discord 참여"],
- ["Pilih akun game favorit kamu","Pick your favorite game account","Piliin ang paborito mong game account","เลือกไอดีเกมที่ชอบ","Chọn tài khoản game yêu thích","お気に入りのゲームアカウントを選ぼう","마음에 드는 게임 계정을 골라보세요"],
- ["Belum ada akun yang tersedia saat ini. Tanya admin untuk stok terbaru.","No accounts available right now. Ask the admin for the latest stock.","Walang available na account ngayon. Magtanong sa admin para sa pinakabagong stock.","ตอนนี้ยังไม่มีไอดีเกม สอบถามแอดมินเพื่อดูสต็อกล่าสุด","Hiện chưa có tài khoản nào. Hỏi admin để biết hàng mới nhất.","現在購入できるアカウントはありません。最新の在庫は管理者にお問い合わせください。","현재 판매 중인 계정이 없습니다. 최신 재고는 관리자에게 문의하세요."],
- ["💬 Tanya admin","💬 Ask admin","💬 Magtanong sa admin","💬 ถามแอดมิน","💬 Hỏi admin","💬 管理者に質問","💬 관리자에게 문의"],
- ["Growtopia","Growtopia","Growtopia","Growtopia","Growtopia","Growtopia","Growtopia"],
- ["Accounts","Accounts","Accounts","ไอดีเกม","Tài khoản game","アカウント販売","계정 판매"],
- ["👤 ACCOUNTS","👤 ACCOUNTS","👤 ACCOUNTS","👤 ไอดีเกม","👤 TÀI KHOẢN GAME","👤 アカウント販売","👤 계정 판매"],
+ ["Beranda", "Home", "Home", "หน้าแรก", "Trang chủ", "ホーム", "홈", "Laman Utama"],
+ ["Komunitas", "Community", "Komunidad", "ชุมชน", "Cộng đồng", "コミュニティ", "커뮤니티", "Komuniti"],
+ ["Belanja", "Shop", "Mamili", "ช้อป", "Mua sắm", "ショップ", "쇼핑", "Beli-belah"],
+ ["Transaksi", "Orders", "Transaksyon", "ธุรกรรม", "Giao dịch", "取引", "거래", "Transaksi"],
+ ["Akun", "Account", "Account", "บัญชี", "Tài khoản", "アカウント", "계정", "Akaun"],
+ ["Semua", "All", "Lahat", "ทั้งหมด", "Tất cả", "すべて", "전체", "Semua"],
+ ["BARU", "NEW", "BAGO", "ใหม่", "MỚI", "新着", "신규", "BARU"],
+ ["Limited Items", "Limited Items", "Limited Items", "ไอเทมลิมิเต็ด", "Vật phẩm giới hạn", "限定アイテム", "한정 아이템", "Limited Items"],
+ ["Cari gig, item, Growtopia, Roblox...", "Search gigs, items, Growtopia, Roblox...", "Maghanap ng gig, item, Growtopia, Roblox...", "ค้นหา gig ไอเทม Growtopia Roblox...", "Tìm gig, vật phẩm, Growtopia, Roblox...", "gig・アイテム・Growtopia・Robloxを検索...", "gig, 아이템, Growtopia, Roblox 검색...", "Cari gig, item, Growtopia, Roblox..."],
+ ["Keranjang", "Cart", "Cart", "ตะกร้า", "Giỏ hàng", "カート", "장바구니", "Troli"],
+ ["🛒 Keranjang", "🛒 Cart", "🛒 Cart", "🛒 ตะกร้า", "🛒 Giỏ hàng", "🛒 カート", "🛒 장바구니", "🛒 Troli"],
+ ["Toko buka · bisa pesan sekarang", "Store open · you can order now", "Bukas ang tindahan · pwede nang umorder", "ร้านเปิด · สั่งซื้อได้ตอนนี้", "Cửa hàng đang mở · có thể đặt ngay", "営業中・今すぐ注文できます", "영업 중 · 지금 주문 가능", "Kedai dibuka · boleh tempah sekarang"],
+ ["Toko buka · tutup dalam", "Store open · closes in", "Bukas ang tindahan · magsasara sa", "ร้านเปิด · ปิดใน", "Đang mở · đóng cửa sau", "営業中・閉店まで", "영업 중 · 마감까지", "Toko buka · tutup dalam"],
+ ["Toko tutup", "Store closed", "Sarado ang tindahan", "ร้านปิด", "Cửa hàng đã đóng", "休業中", "영업 종료", "Kedai tutup"],
+ ["Toko tutup sementara", "Store temporarily closed", "Pansamantalang sarado ang tindahan", "ร้านปิดชั่วคราว", "Cửa hàng tạm đóng", "一時休業中", "임시 휴업", "Kedai ditutup buat sementara"],
+ ["Toko tutup · buka lagi 09.00 WIB", "Store closed · reopens 09:00 WIB", "Sarado · bukas muli 09:00 WIB", "ร้านปิด · เปิดอีกครั้ง 09:00 WIB", "Đã đóng · mở lại 09:00 WIB", "休業中・09:00 WIBに再開", "영업 종료 · 09:00 WIB 재개", "Toko tutup · buka lagi 09.00 WIB"],
+ ["Toko tutup · buka otomatis dalam", "Store closed · opens automatically in", "Sarado · awtomatikong bubukas sa", "ร้านปิด · เปิดอัตโนมัติใน", "Đã đóng · tự động mở sau", "休業中・自動で再開まで", "영업 종료 · 자동 오픈까지", "Toko tutup · buka otomatis dalam"],
+ ["Toko tutup sementara · buka otomatis dalam", "Temporarily closed · opens automatically in", "Pansamantalang sarado · awtomatikong bubukas sa", "ปิดชั่วคราว · เปิดอัตโนมัติใน", "Tạm đóng · tự động mở sau", "一時休業・自動で再開まで", "임시 휴업 · 자동 오픈까지", "Toko tutup sementara · buka otomatis dalam"],
+ ["🕘 Online 09.00 – 24.00 WIB", "🕘 Online 09:00 – 24:00 WIB", "🕘 Online 09:00 – 24:00 WIB", "🕘 ออนไลน์ 09:00 – 24:00 WIB", "🕘 Trực tuyến 09:00 – 24:00 WIB", "🕘 オンライン 09:00～24:00 WIB", "🕘 온라인 09:00 – 24:00 WIB", "🕘 Online 09.00 – 24.00 WIB"],
+ ["Proses cepat · Aman · Terpercaya", "Fast · Safe · Trusted", "Mabilis · Ligtas · Mapagkakatiwalaan", "รวดเร็ว · ปลอดภัย · น่าเชื่อถือ", "Nhanh chóng · An toàn · Uy tín", "迅速・安全・安心", "빠르고 · 안전하고 · 믿을 수 있는", "Proses pantas · Selamat · Dipercayai"],
+ ["🔥 Trending Now", "🔥 Trending Now", "🔥 Trending Ngayon", "🔥 กำลังมาแรง", "🔥 Đang thịnh hành", "🔥 トレンド", "🔥 지금 인기", "🔥 Sedang Popular"],
+ ["Kategori Pilihan", "Featured Categories", "Mga Piniling Kategorya", "หมวดหมู่แนะนำ", "Danh mục nổi bật", "おすすめカテゴリ", "추천 카테고리", "Kategori Pilihan"],
+ ["Nyari apa nih? Pilih yang kamu suka!", "Looking for something? Pick what you like!", "Ano'ng hanap mo? Piliin ang gusto mo!", "หาอะไรอยู่? เลือกที่ชอบได้เลย!", "Bạn tìm gì? Chọn cái bạn thích!", "何をお探し？お好きなものを選んでね！", "뭐 찾으세요? 마음에 드는 걸 골라보세요!", "Cari apa? Pilih yang anda suka!"],
+ ["Top Up Robux", "Top Up Robux", "Top Up ng Robux", "เติม Robux", "Nạp Robux", "Robuxチャージ", "Robux 충전", "Top Up Robux"],
+ ["Pilih Paket Robux →", "Choose Robux Package →", "Pumili ng Robux Package →", "เลือกแพ็กเกจ Robux →", "Chọn gói Robux →", "Robuxパッケージを選ぶ →", "Robux 패키지 선택 →", "Pilih Pakej Robux →"],
+ ["ITEM LIMITED", "LIMITED ITEMS", "LIMITED ITEMS", "ไอเทมลิมิเต็ด", "VẬT PHẨM GIỚI HẠN", "限定アイテム", "한정 아이템", "ITEM LIMITED"],
+ ["Pilih item limited favorit kamu", "Pick your favorite limited item", "Piliin ang paborito mong limited item", "เลือกไอเทมลิมิเต็ดที่ชอบ", "Chọn vật phẩm giới hạn yêu thích", "お気に入りの限定アイテムを選ぼう", "마음에 드는 한정 아이템을 골라보세요", "Pilih item limited kegemaran anda"],
+ ["Pilih game favorit kamu", "Pick your favorite game", "Piliin ang paborito mong laro", "เลือกเกมที่ชอบ", "Chọn game yêu thích", "お気に入りのゲームを選ぼう", "좋아하는 게임을 골라보세요", "Pilih permainan kegemaran anda"],
+ ["Termurah", "Cheapest", "Pinakamura", "ถูกที่สุด", "Rẻ nhất", "安い順", "최저가", "Paling Murah"],
+ ["Termahal", "Most expensive", "Pinakamahal", "แพงที่สุด", "Đắt nhất", "高い順", "최고가", "Paling Mahal"],
+ ["Terlaris / HOT", "Best seller / HOT", "Pinakabenta / HOT", "ขายดี / HOT", "Bán chạy / HOT", "人気 / HOT", "베스트 / HOT", "Paling Laris / HOT"],
+ ["Ada stok", "In stock", "May stock", "มีสต็อก", "Còn hàng", "在庫あり", "재고 있음", "Ada stok"],
+ ["Ready", "Ready", "Ready", "พร้อมส่ง", "Sẵn sàng", "即納", "바로 가능", "Sedia"],
+ ["Habis", "Sold out", "Ubos na", "หมด", "Hết hàng", "売り切れ", "품절", "Habis"],
+ ["Lanjut ke Pembayaran", "Continue to Payment", "Magpatuloy sa Pagbabayad", "ไปชำระเงิน", "Tiếp tục thanh toán", "お支払いへ進む", "결제로 계속", "Teruskan ke Pembayaran"],
+ ["Jumlah", "Quantity", "Dami", "จำนวน", "Số lượng", "数量", "수량", "Kuantiti"],
+ ["Jumlah paket", "Package quantity", "Dami ng package", "จำนวนแพ็กเกจ", "Số lượng gói", "パッケージ数", "패키지 수량", "Kuantiti pakej"],
+ ["Pesanan", "Order", "Order", "คำสั่งซื้อ", "Đơn hàng", "注文", "주문", "Pesanan"],
+ ["Total", "Total", "Kabuuan", "รวม", "Tổng", "合計", "합계", "Jumlah"],
+ ["Username Roblox", "Roblox Username", "Roblox Username", "ชื่อผู้ใช้ Roblox", "Tên người dùng Roblox", "Robloxユーザー名", "Roblox 사용자 이름", "Nama Pengguna Roblox"],
+ ["Jangan pernah memberikan password akun. Nomor tujuan pembayaran tampil di langkah Pembayaran.", "Never share your account password. The payment destination is shown at the Payment step.", "Huwag ibigay ang password ng account. Makikita ang pagbabayaran sa hakbang ng Pagbabayad.", "อย่าให้รหัสผ่านบัญชีกับใคร ปลายทางการชำระเงินจะแสดงในขั้นตอนชำระเงิน", "Đừng bao giờ chia sẻ mật khẩu tài khoản. Nơi nhận thanh toán hiển thị ở bước Thanh toán.", "アカウントのパスワードは絶対に教えないでください。支払い先は支払いステップで表示されます。", "계정 비밀번호는 절대 알려주지 마세요. 결제 정보는 결제 단계에서 표시됩니다.", "Jangan pernah memberikan password akun. Nomor tujuan pembayaran tampil di langkah Pembayaran."],
+ ["Cara Beli", "How to Buy", "Paano Bumili", "วิธีสั่งซื้อ", "Cách mua", "購入方法", "구매 방법", "Cara Beli"],
+ ["1. Pilih kategori: Growtopia, Roblox, Gig, atau Limited Items.", "1. Choose a category: Growtopia, Roblox, Gig, or Limited Items.", "1. Pumili ng kategorya: Growtopia, Roblox, Gig, o Limited Items.", "1. เลือกหมวดหมู่: Growtopia, Roblox, Gig หรือไอเทมลิมิเต็ด", "1. Chọn danh mục: Growtopia, Roblox, Gig hoặc Vật phẩm giới hạn.", "1. カテゴリを選択：Growtopia、Roblox、Gig、限定アイテム。", "1. 카테고리 선택: Growtopia, Roblox, Gig 또는 한정 아이템.", "1. Pilih kategori: Growtopia, Roblox, Gig, atau Limited Items."],
+ ["4. Kirim pesanan ke WhatsApp admin.", "4. Send your order to the admin on WhatsApp.", "4. Ipadala ang order sa admin sa WhatsApp.", "4. ส่งคำสั่งซื้อไปที่ WhatsApp ของแอดมิน", "4. Gửi đơn hàng cho admin qua WhatsApp.", "4. 注文を管理者にWhatsAppで送信。", "4. 주문을 WhatsApp으로 관리자에게 보내세요.", "4. Kirim pesanan ke WhatsApp admin."],
+ ["5. Bayar sesuai arahan admin, kirim bukti pembayaran, lalu pesanan diproses.", "5. Pay as instructed by the admin, send proof of payment, and your order will be processed.", "5. Magbayad ayon sa utos ng admin, ipadala ang patunay, at ipoproseso ang order.", "5. ชำระเงินตามที่แอดมินแจ้ง ส่งหลักฐานการชำระเงิน แล้วระบบจะดำเนินการ", "5. Thanh toán theo hướng dẫn của admin, gửi bằng chứng thanh toán, đơn sẽ được xử lý.", "5. 管理者の案内どおりに支払い、証拠を送ると注文が処理されます。", "5. 관리자 안내에 따라 결제하고 증빙을 보내면 주문이 처리됩니다.", "5. Bayar sesuai arahan admin, kirim bukti pembayaran, lalu pesanan diproses."],
+ ["⭐ Testimoni Pembeli", "⭐ Buyer Testimonials", "⭐ Testimonya ng mga Mamimili", "⭐ รีวิวจากผู้ซื้อ", "⭐ Đánh giá từ người mua", "⭐ お客様の声", "⭐ 구매자 후기", "⭐ Testimoni Pembeli"],
+ ["❓ FAQ & Ketentuan", "❓ FAQ & Terms", "❓ FAQ at Mga Tuntunin", "❓ คำถามที่พบบ่อยและเงื่อนไข", "❓ FAQ & Điều khoản", "❓ FAQ・利用規約", "❓ FAQ 및 이용 약관", "❓ FAQ & Syarat"],
+ ["Gabung Discord JSTORE", "Join JSTORE Discord", "Sumali sa JSTORE Discord", "เข้าร่วม Discord JSTORE", "Tham gia Discord JSTORE", "JSTORE Discordに参加", "JSTORE Discord 참여", "Sertai Discord JSTORE"],
+ ["Pilih akun game favorit kamu", "Pick your favorite game account", "Piliin ang paborito mong game account", "เลือกไอดีเกมที่ชอบ", "Chọn tài khoản game yêu thích", "お気に入りのゲームアカウントを選ぼう", "마음에 드는 게임 계정을 골라보세요", "Pilih akun game favorit kamu"],
+ ["Belum ada akun yang tersedia saat ini. Tanya admin untuk stok terbaru.", "No accounts available right now. Ask the admin for the latest stock.", "Walang available na account ngayon. Magtanong sa admin para sa pinakabagong stock.", "ตอนนี้ยังไม่มีไอดีเกม สอบถามแอดมินเพื่อดูสต็อกล่าสุด", "Hiện chưa có tài khoản nào. Hỏi admin để biết hàng mới nhất.", "現在購入できるアカウントはありません。最新の在庫は管理者にお問い合わせください。", "현재 판매 중인 계정이 없습니다. 최신 재고는 관리자에게 문의하세요.", "Belum ada akaun tersedia buat masa ini. Tanya admin untuk stok terkini."],
+ ["💬 Tanya admin", "💬 Ask admin", "💬 Magtanong sa admin", "💬 ถามแอดมิน", "💬 Hỏi admin", "💬 管理者に質問", "💬 관리자에게 문의", "💬 Tanya admin"],
+ ["Growtopia", "Growtopia", "Growtopia", "Growtopia", "Growtopia", "Growtopia", "Growtopia", "Growtopia"],
+ ["Accounts", "Accounts", "Accounts", "ไอดีเกม", "Tài khoản game", "アカウント販売", "계정 판매", "Akaun"],
+ ["👤 ACCOUNTS", "👤 ACCOUNTS", "👤 ACCOUNTS", "👤 ไอดีเกม", "👤 TÀI KHOẢN GAME", "👤 アカウント販売", "👤 계정 판매", "👤 AKAUN"],
  /* Akun */
- ["Tamu","Guest","Bisita","ผู้เยี่ยมชม","Khách","ゲスト","게스트"],
- ["Belum masuk","Not signed in","Hindi pa naka-sign in","ยังไม่ได้เข้าสู่ระบบ","Chưa đăng nhập","未ログイン","로그인 안 됨"],
- ["Masuk dulu yuk","Sign in first","Mag-sign in muna","เข้าสู่ระบบก่อนนะ","Đăng nhập trước nhé","まずログインしよう","먼저 로그인하세요"],
-["Masuk atau daftar untuk melihat riwayat pembelian.","Sign in or sign up to view your purchase history and redeem points.","Mag-sign in o mag-sign up para makita ang kasaysayan ng pagbili at ma-redeem ang points.","เข้าสู่ระบบหรือสมัครเพื่อดูประวัติการซื้อและแลกแต้ม","Đăng nhập hoặc đăng ký để xem lịch sử mua hàng và đổi điểm.","ログインまたは登録して、購入履歴の確認とポイント交換をしましょう。","로그인하거나 가입하여 구매 내역을 확인하고 포인트를 교환하세요."],
- ["Masuk / Daftar ›","Sign in / Sign up ›","Mag-sign in / Mag-sign up ›","เข้าสู่ระบบ / สมัคร ›","Đăng nhập / Đăng ký ›","ログイン / 登録 ›","로그인 / 가입 ›"],
- ["Riwayat Pembelian","Purchase History","Kasaysayan ng Pagbili","ประวัติการซื้อ","Lịch sử mua hàng","購入履歴","구매 내역"],
- ["Lihat Semua ›","View All ›","Tingnan Lahat ›","ดูทั้งหมด ›","Xem tất cả ›","すべて見る ›","전체 보기 ›"],
- ["Belum Bayar","Unpaid","Hindi pa Bayad","ยังไม่ชำระ","Chưa thanh toán","未払い","미결제"],
- ["Dikemas","Packing","Pini-pack","กำลังแพ็ก","Đang đóng gói","梱包中","포장 중"],
- ["Dikirim","Shipped","Naipadala","จัดส่งแล้ว","Đã gửi","発送済み","배송 중"],
- ["Selesai","Completed","Tapos na","สำเร็จ","Hoàn tất","完了","완료"],
- ["Belum ada pesanan di sini.","No orders here yet.","Wala pang order dito.","ยังไม่มีออเดอร์ที่นี่","Chưa có đơn hàng nào.","まだ注文はありません。","아직 주문이 없습니다."],
- ["Belanjamu","Your Shopping","Ang Pinamili Mo","การช้อปของคุณ","Mua sắm của bạn","あなたの購入","나의 쇼핑"],
- ["Belum ada pesanan lunas. Total belanja dan pesananmu muncul di sini setelah pesanan pertama dikonfirmasi.","No paid orders yet. Your total spending and orders appear here after your first order is confirmed.","Wala pang bayad na order. Lalabas dito ang kabuuang gastos at order mo pagkatapos makumpirma ang una.","ยังไม่มีออเดอร์ที่ชำระแล้ว ยอดซื้อรวมและออเดอร์จะแสดงที่นี่หลังยืนยันออเดอร์แรก","Chưa có đơn đã thanh toán. Tổng chi tiêu và đơn hàng sẽ hiển thị ở đây sau khi đơn đầu tiên được xác nhận.","支払い済みの注文はまだありません。最初の注文が確認されるとここに表示されます。","결제 완료된 주문이 아직 없습니다. 첫 주문이 확인되면 여기에 표시됩니다."],
- ["Mulai belanja ›","Start shopping ›","Mamili na ›","เริ่มช้อป ›","Bắt đầu mua sắm ›","買い物を始める ›","쇼핑 시작 ›"],
- ["Keluar dari akun","Sign out","Mag-sign out","ออกจากระบบ","Đăng xuất","ログアウト","로그아웃"],
- ["Total pesanan","Total orders","Kabuuang order","ออเดอร์ทั้งหมด","Tổng đơn","注文合計","총 주문"],
- ["Total belanja","Total spent","Kabuuang nagastos","ยอดซื้อรวม","Tổng chi tiêu","購入合計","총 구매액"],
- ["Metode Pembayaran","Payment Method","Paraan ng Pagbabayad","วิธีชำระเงิน","Phương thức thanh toán","お支払い方法","결제 수단"],
- ["Masuk","Incoming","Pumasok","เข้า","Tiền vào","入金","들어옴"],
- ["Keluar","Outgoing","Lumabas","ออก","Tiền ra","出金","나감"],
- ["Tutup","Close","Isara","ปิด","Đóng","閉じる","닫기"],
- ["Salin","Copy","Kopyahin","คัดลอก","Sao chép","コピー","복사"],
- ["Terjual","Sold","Nabili","ขายแล้ว","Đã bán","販売済み","판매됨"],
- ["Beli","Buy","Bumili","ซื้อ","Mua","購入","구매"],
- ["Buka", "Open", "Buksan", "Open", "Open", "Open", "Open"],
- ["DISKON 9%", "DISCOUNT 9%", "DISKWENTO 9%", "DISCOUNT 9%", "DISCOUNT 9%", "DISCOUNT 9%", "DISCOUNT 9%"],
- ["Baru", "New", "Bago", "New", "New", "New", "New"],
- ["👤 Masuk / Daftar", "👤 Log in / Sign up", "👤 Mag-log in / Mag-sign up", "👤 Log in / Sign up", "👤 Log in / Sign up", "👤 Log in / Sign up", "👤 Log in / Sign up"],
- ["🧭 Kategori", "🧭 Categories", "🧭 Mga Kategorya", "🧭 Categories", "🧭 Categories", "🧭 Categories", "🧭 Categories"],
- ["🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕"],
- ["📋 Cara Beli", "📋 How to Buy", "📋 Paano Bumili", "📋 How to Buy", "📋 How to Buy", "📋 How to Buy", "📋 How to Buy"],
- ["Status Toko: Buka", "Store status: Open", "Status ng Tindahan: Bukas", "Store status: Open", "Store status: Open", "Store status: Open", "Store status: Open"],
- ["Ubah ke Tutup", "Switch to Closed", "Ilipat sa Sarado", "Switch to Closed", "Switch to Closed", "Switch to Closed", "Switch to Closed"],
- ["⚡ Estimasi proses 1–10 menit setelah bukti bayar diterima", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Tinatayang proseso 1–10 minuto matapos matanggap ang patunay ng bayad", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Estimated processing 1–10 minutes after payment proof is received"],
- ["ketuk untuk lihat", "tap to view", "i-tap para makita", "tap to view", "tap to view", "tap to view", "tap to view"],
- ["2. Pilih produk atau varian yang diinginkan, lalu tekan", "2. Choose the product or variant you want, then tap", "2. Piliin ang produkto o variant na gusto mo, saka i-tap ang", "2. Choose the product or variant you want, then tap", "2. Choose the product or variant you want, then tap", "2. Choose the product or variant you want, then tap", "2. Choose the product or variant you want, then tap"],
- ["Pembayaran", "Payment", "Pagbabayad", "Payment", "Payment", "Payment", "Payment"],
- ["dan pilih metode bayar (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "at pumili ng paraan ng bayad (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA)."],
- ["⚠️ Wajib untuk Limited Items", "⚠️ Required for Limited Items", "⚠️ Kailangan para sa Limited Items", "⚠️ Required for Limited Items", "⚠️ Required for Limited Items", "⚠️ Required for Limited Items", "⚠️ Required for Limited Items"],
- ["Sediakan", "Prepare", "Maghanda", "Prepare", "Prepare", "Prepare", "Prepare"],
- ["tumbal hold 7 hari", "7-day hold scapegoat account", "7-araw na hold na tumbal na account", "7-day hold scapegoat account", "7-day hold scapegoat account", "7-day hold scapegoat account", "7-day hold scapegoat account"],
- ["sebelum order. Pesanan Limited Items hanya bisa diproses ke tumbal tersebut. Pastikan tumbal siap sebelum melakukan pembayaran ya.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "bago mag-order. Ang order ng Limited Items ay maipoproseso lang sa account na iyon. Siguraduhing handa ito bago magbayad.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay."],
- ["Terjual: 3", "Sold: 3", "Naibenta: 3", "Sold: 3", "Sold: 3", "Sold: 3", "Sold: 3"],
- ["Terjual: 5", "Sold: 5", "Naibenta: 5", "Sold: 5", "Sold: 5", "Sold: 5", "Sold: 5"],
- ["Terjual: 1", "Sold: 1", "Naibenta: 1", "Sold: 1", "Sold: 1", "Sold: 1", "Sold: 1"],
- ["← Kembali ke Kategori", "← Back to Categories", "← Bumalik sa Mga Kategorya", "← Back to Categories", "← Back to Categories", "← Back to Categories", "← Back to Categories"],
- ["Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux"],
- ["Username", "Username", "Username", "Username", "Username", "Username", "Username"],
- ["Pengiriman Instan", "Instant Delivery", "Instant na Paghahatid", "Instant Delivery", "Instant Delivery", "Instant Delivery", "Instant Delivery"],
- ["per 100 Robux (mulai dari)", "per 100 Robux (starting at)", "bawat 100 Robux (magsisimula sa)", "per 100 Robux (starting at)", "per 100 Robux (starting at)", "per 100 Robux (starting at)", "per 100 Robux (starting at)"],
- ["Stok: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux"],
- ["HARGA", "PRICE", "PRESYO", "PRICE", "PRICE", "PRICE", "PRICE"],
- ["MULAI DARI", "STARTING FROM", "MAGSISIMULA SA", "STARTING FROM", "STARTING FROM", "STARTING FROM", "STARTING FROM"],
- ["Pilih", "Select", "Piliin", "Select", "Select", "Select", "Select"],
- ["Keranjang masih kosong. Pilih gig di katalog.", "Your cart is empty. Pick a gig from the catalog.", "Walang laman ang cart mo. Pumili ng gig sa catalog.", "Your cart is empty. Pick a gig from the catalog.", "Your cart is empty. Pick a gig from the catalog.", "Your cart is empty. Pick a gig from the catalog.", "Your cart is empty. Pick a gig from the catalog."],
- ["Pesan", "Order", "Order", "Order", "Order", "Order", "Order"],
- ["Berapa lama proses pesanan?", "How long does processing take?", "Gaano katagal ang proseso ng order?", "How long does processing take?", "How long does processing take?", "How long does processing take?", "How long does processing take?"],
- ["Pesanan diproses setelah bukti pembayaran diterima admin pada jam online (09.00 – 24.00 WIB). Item PO butuh waktu sesuai label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Pinoproseso ang order matapos matanggap ng admin ang patunay ng bayad sa oras ng online (09.00–24.00 WIB). Ang PO items ay tumatagal ayon sa nakasulat sa label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label."],
- ["Apakah perlu memberi password akun?", "Do I need to give my account password?", "Kailangan ko bang ibigay ang password ng account?", "Do I need to give my account password?", "Do I need to give my account password?", "Do I need to give my account password?", "Do I need to give my account password?"],
- ["Tidak. JSTORE tidak pernah meminta password. Jangan berikan password ke siapa pun.", "No. JSTORE never asks for your password. Never give your password to anyone.", "Hindi. Hindi kailanman humihingi ng password ang JSTORE. Huwag ibigay ang password kaninuman.", "No. JSTORE never asks for your password. Never give your password to anyone.", "No. JSTORE never asks for your password. Never give your password to anyone.", "No. JSTORE never asks for your password. Never give your password to anyone.", "No. JSTORE never asks for your password. Never give your password to anyone."],
- ["Salah isi data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Nagkamali sa data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Entered the wrong data (GrowID / username)?"],
- ["Cek ulang data sebelum membayar. Pesanan yang sudah diproses ke data yang salah tidak bisa dibatalkan.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "I-double check ang data bago magbayad. Ang order na naipadala na sa maling data ay hindi na maaaring kanselahin.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled."],
- ["Metode pembayaran apa saja?", "What payment methods are available?", "Anong mga paraan ng pagbabayad ang available?", "What payment methods are available?", "What payment methods are available?", "What payment methods are available?", "What payment methods are available?"],
- ["QRIS, GoPay, DANA, ShopeePay, SeaBank, dan BCA. Nomor tujuan tampil di langkah Pembayaran, jadi pastikan nominal dan nama penerima sesuai sebelum transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, at BCA. Makikita ang numero ng padala sa hakbang ng Pagbabayad, kaya siguraduhing tama ang halaga at pangalan ng tatanggap bago mag-transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer."],
- ["Bagaimana cara tahu stok tersedia?", "How do I know what is in stock?", "Paano ko malalaman kung may stock?", "How do I know what is in stock?", "How do I know what is in stock?", "How do I know what is in stock?", "How do I know what is in stock?"],
- ["Produk berlabel", "Products labeled", "Mga produktong may label na", "Products labeled", "Products labeled", "Products labeled", "Products labeled"],
- ["tidak bisa dibeli. Label", "cannot be bought. The label", "hindi mabibili. Ang label na", "cannot be bought. The label", "cannot be bought. The label", "cannot be bought. The label", "cannot be bought. The label"],
- ["artinya pre-order dan butuh waktu sesuai tulisan di kartunya. Kalau ragu, tekan Tanya admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "ay ibig sabihin pre-order at tumatagal ayon sa nakasulat sa card nito. Kung nag-aalinlangan, i-tap ang Magtanong sa admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin."],
- ["Bagaimana cara memakai kode promo?", "How do I use a promo code?", "Paano gamitin ang promo code?", "How do I use a promo code?", "How do I use a promo code?", "How do I use a promo code?", "How do I use a promo code?"],
- ["Isi kode di kolom Kode Promo pada halaman Pembayaran. Tiap kode punya kuota dan masa berlaku, serta hanya berlaku untuk kategori yang tertulis di banner promo.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Ilagay ang code sa Promo Code field sa pahina ng Pagbabayad. May limitasyon at petsa ng expiry ang bawat code, at para lang sa mga kategoryang nakasulat sa promo banner.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner."],
- ["Garansi & pengembalian dana", "Guarantee & refunds", "Garantiya at refund", "Guarantee & refunds", "Guarantee & refunds", "Guarantee & refunds", "Guarantee & refunds"],
- ["Jika pesanan gagal diproses karena kendala dari pihak JSTORE (stok kosong atau kesalahan sistem), dana dikembalikan penuh atau pesanan diganti. Tidak ada pengembalian untuk kesalahan data dari pembeli atau pesanan yang sudah berhasil diproses.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "Kung hindi maproseso ang order dahil sa problema sa panig ng JSTORE (walang stock o system error), ibabalik nang buo ang pera o papalitan ang order. Walang refund para sa pagkakamali sa data ng bumibili o sa mga order na matagumpay nang naproseso.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed."],
- ["Bagaimana kalau pesanan belum masuk?", "What if my order has not arrived?", "Paano kung hindi pa dumarating ang order ko?", "What if my order has not arrived?", "What if my order has not arrived?", "What if my order has not arrived?", "What if my order has not arrived?"],
- ["Kirim bukti pembayaran beserta detail pesanan ke admin lewat WhatsApp atau Discord. Admin akan mengecek dan memberi kabar secepatnya pada jam online.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Ipadala ang patunay ng bayad at detalye ng order sa admin sa WhatsApp o Discord. Susuriin at sasagot ang admin sa lalong madaling panahon sa oras ng online.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours."],
- ["Wajib menyediakan tumbal hold 7 hari. Pesanan hanya diproses ke tumbal tersebut.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "Kailangan mong magbigay ng 7-araw na hold na tumbal na account. Ang order ay ipoproseso lang sa account na iyon.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account."],
- ["JSTORE adalah tempat top up Growtopia, Robux, Gift In Game, dan Limited Items yang aman, murah, dan terpercaya. Proses cepat. Online 09.00 – 24.00 WIB. Payment lengkap. Jika ada kendala silakan klik tombol WhatsApp atau chat bot di website ini.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "Ang JSTORE ay ligtas, abot-kaya, at pinagkakatiwalaang top-up para sa Growtopia, Robux, Gift In Game, at Limited Items. Mabilis ang proseso. Online 09.00–24.00 WIB. Kumpletong opsyon sa bayad. Kung may problema, i-tap ang WhatsApp button o chat bot sa website na ito.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website."],
- ["Cek Transaksi", "Check Orders", "Tingnan ang Orders", "Check Orders", "Check Orders", "Check Orders", "Check Orders"],
- ["Dukungan", "Support", "Suporta", "Support", "Support", "Support", "Support"],
- ["Garansi & Refund", "Guarantee & Refund", "Garantiya at Refund", "Guarantee & Refund", "Guarantee & Refund", "Guarantee & Refund", "Guarantee & Refund"],
- ["Masuk Akun", "Log in to Account", "Mag-log in sa Account", "Log in to Account", "Log in to Account", "Log in to Account", "Log in to Account"],
- ["Masuk menggunakan akun terdaftarmu.", "Log in with your registered account.", "Mag-log in gamit ang nakarehistrong account mo.", "Log in with your registered account.", "Log in with your registered account.", "Log in with your registered account.", "Log in with your registered account."],
- ["Password", "Password", "Password", "Password", "Password", "Password", "Password"],
- ["Lupa Password", "Forgot Password", "Nakalimutan ang Password", "Forgot Password", "Forgot Password", "Forgot Password", "Forgot Password"],
- ["Belum punya akun?", "Don't have an account?", "Wala ka pang account?", "Don't have an account?", "Don't have an account?", "Don't have an account?", "Don't have an account?"],
- ["Daftar Sekarang", "Sign Up Now", "Mag-sign Up Ngayon", "Sign Up Now", "Sign Up Now", "Sign Up Now", "Sign Up Now"],
- ["Kamu masuk sebagai", "You are logged in as", "Naka-log in ka bilang", "You are logged in as", "You are logged in as", "You are logged in as", "You are logged in as"],
- ["Lihat tampilan akun (mode demo)", "View account layout (demo mode)", "Tingnan ang layout ng account (demo mode)", "View account layout (demo mode)", "View account layout (demo mode)", "View account layout (demo mode)", "View account layout (demo mode)"],
- ["Produk", "Product", "Produkto", "Product", "Product", "Product", "Product"],
- ["Informasi Produk", "Product Info", "Impormasyon ng Produkto", "Product Info", "Product Info", "Product Info", "Product Info"],
- ["Saya mengerti", "I understand", "Naiintindihan ko", "I understand", "I understand", "I understand", "I understand"],
- ["Pastikan data game Anda sudah benar. Kesalahan input data game bukan tanggung jawab kami.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Siguraduhing tama ang iyong game data. Hindi kami responsable sa pagkakamali sa pag-input ng game data.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Make sure your game data is correct. We are not responsible for game data entry mistakes."],
- ["BATAL", "CANCEL", "KANSELAHIN", "CANCEL", "CANCEL", "CANCEL", "CANCEL"],
- ["Bayar Sekarang", "Pay Now", "Magbayad Ngayon", "Pay Now", "Pay Now", "Pay Now", "Pay Now"],
- ["Token status:", "Status token:", "Status token:", "Status token:", "Status token:", "Status token:", "Status token:"],
- ["Menunggu pembayaran", "Waiting for payment", "Naghihintay ng bayad", "Waiting for payment", "Waiting for payment", "Waiting for payment", "Waiting for payment"],
- ["Wajib punya", "Must have", "Dapat meron ng", "Must have", "Must have", "Must have", "Must have"],
- [". Pesanan hanya diproses ke tumbal tersebut.", ". Orders are only processed to that account.", ". Ang order ay ipoproseso lang sa account na iyon.", ". Orders are only processed to that account.", ". Orders are only processed to that account.", ". Orders are only processed to that account.", ". Orders are only processed to that account."],
- ["Saya sudah menyiapkan tumbal hold 7 hari", "I have prepared a 7-day hold scapegoat account", "Naihanda ko na ang 7-araw na hold na tumbal na account", "I have prepared a 7-day hold scapegoat account", "I have prepared a 7-day hold scapegoat account", "I have prepared a 7-day hold scapegoat account", "I have prepared a 7-day hold scapegoat account"],
- ["Kode unik", "Unique code", "Unique na code", "Unique code", "Unique code", "Unique code", "Unique code"],
- ["Total bayar", "Total to pay", "Kabuuang babayaran", "Total to pay", "Total to pay", "Total to pay", "Total to pay"],
- ["Salin nominal", "Copy amount", "Kopyahin ang halaga", "Copy amount", "Copy amount", "Copy amount", "Copy amount"],
- ["🏷️ Kode Promo", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Promo Code"],
- ["Pakai", "Apply", "Gamitin", "Apply", "Apply", "Apply", "Apply"],
- ["Pilih cara bayar", "Choose a payment method", "Pumili ng paraan ng bayad", "Choose a payment method", "Choose a payment method", "Choose a payment method", "Choose a payment method"],
- ["Agar pengiriman Robux lancar, pastikan akun sudah terverifikasi umur dan menautkan 2FA. Akun di bawah 18 tahun wajib ditautkan ke akun orang tua.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "Para maayos ang paghahatid ng Robux, siguraduhing na-verify ang edad ng account at naka-link sa 2FA. Ang account na wala pang 18 taong gulang ay dapat naka-link sa parent account.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account."],
- ["Verifikasi Umur", "Age Verification", "Pag-verify ng Edad", "Age Verification", "Age Verification", "Age Verification", "Age Verification"],
- ["Tautkan 2FA", "Link 2FA", "I-link ang 2FA", "Link 2FA", "Link 2FA", "Link 2FA", "Link 2FA"],
- ["Akun Orang Tua", "Parent Account", "Parent Account", "Parent Account", "Parent Account", "Parent Account", "Parent Account"],
- ["Cek Limit Robux", "Check Robux Limit", "Tingnan ang Robux Limit", "Check Robux Limit", "Check Robux Limit", "Check Robux Limit", "Check Robux Limit"],
- ["Terima Robux", "Receive Robux", "Tumanggap ng Robux", "Receive Robux", "Receive Robux", "Receive Robux", "Receive Robux"],
- ["Cara Verifikasi Umur Akun Roblox", "How to Verify Roblox Account Age", "Paano i-verify ang edad ng Roblox account", "How to Verify Roblox Account Age", "How to Verify Roblox Account Age", "How to Verify Roblox Account Age", "How to Verify Roblox Account Age"],
- ["Login ke akun Roblox kamu di browser atau aplikasi.", "Log in to your Roblox account in the browser or app.", "Mag-log in sa iyong Roblox account sa browser o app.", "Log in to your Roblox account in the browser or app.", "Log in to your Roblox account in the browser or app.", "Log in to your Roblox account in the browser or app.", "Log in to your Roblox account in the browser or app."],
- ["Buka menu Pengaturan dari profil kamu.", "Open Settings from your profile.", "Buksan ang Settings mula sa iyong profile.", "Open Settings from your profile.", "Open Settings from your profile.", "Open Settings from your profile.", "Open Settings from your profile."],
- ["Pilih Bantuan & Keamanan.", "Choose Help & Security.", "Piliin ang Help & Security.", "Choose Help & Security.", "Choose Help & Security.", "Choose Help & Security.", "Choose Help & Security."],
- ["Pilih Verifikasi Umur, lalu pilih cara: selfie untuk estimasi usia, atau ID untuk mencocokkan tanggal lahir.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Piliin ang Age Verification, saka pumili ng paraan: selfie para sa pagtantya ng edad, o ID para itugma sa petsa ng kapanganakan.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth."],
- ["Ikuti instruksi di layar sampai muncul status berhasil.", "Follow the on-screen steps until you see a success status.", "Sundin ang mga hakbang sa screen hanggang lumabas ang status na matagumpay.", "Follow the on-screen steps until you see a success status.", "Follow the on-screen steps until you see a success status.", "Follow the on-screen steps until you see a success status.", "Follow the on-screen steps until you see a success status."],
- ["Pastikan tanggal lahir yang diisi sesuai dengan dokumen.", "Make sure the date of birth you enter matches your document.", "Siguraduhing tugma ang petsa ng kapanganakan na ilalagay mo sa iyong dokumento.", "Make sure the date of birth you enter matches your document.", "Make sure the date of birth you enter matches your document.", "Make sure the date of birth you enter matches your document.", "Make sure the date of birth you enter matches your document."],
- ["Kalau akun di bawah 18 tahun, lanjut ke tab Akun Orang Tua.", "If the account is under 18, continue to the Parent Account tab.", "Kung wala pang 18 ang account, magpatuloy sa tab na Parent Account.", "If the account is under 18, continue to the Parent Account tab.", "If the account is under 18, continue to the Parent Account tab.", "If the account is under 18, continue to the Parent Account tab.", "If the account is under 18, continue to the Parent Account tab."],
- ["💡 Akun yang belum terverifikasi umur bisa membuat Robux gagal diterima.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Maaaring hindi matanggap ang Robux ng account na hindi pa na-verify ang edad.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Accounts that are not age-verified may fail to receive Robux."],
- ["Konfirmasi", "Confirm", "Kumpirmahin", "Confirm", "Confirm", "Confirm", "Confirm"],
- ["📇 Kontak (opsional)", "📇 Contact (optional)", "📇 Kontak (opsional)", "📇 Contact (optional)", "📇 Contact (optional)", "📇 Contact (optional)", "📇 Contact (optional)"],
- ["Sudah bayar, kirim bukti", "Paid, send proof", "Nabayaran na, ipadala ang patunay", "Paid, send proof", "Paid, send proof", "Paid, send proof", "Paid, send proof"],
- ["Kirim foto bukti transfer (opsional)", "Send a photo of the transfer proof (optional)", "Magpadala ng larawan ng patunay ng transfer (opsional)", "Send a photo of the transfer proof (optional)", "Send a photo of the transfer proof (optional)", "Send a photo of the transfer proof (optional)", "Send a photo of the transfer proof (optional)"],
- ["Foto bukti membantu admin mengecek lebih cepat.", "A proof photo helps the admin check faster.", "Nakakatulong ang larawan ng patunay para mas mabilis na masuri ng admin.", "A proof photo helps the admin check faster.", "A proof photo helps the admin check faster.", "A proof photo helps the admin check faster.", "A proof photo helps the admin check faster."],
- ["Setelah bayar, tekan tombol di atas lalu lampirkan screenshot bukti bayar di chat WhatsApp. Admin akan mengecek pembayaran dan memproses pesananmu.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "Pagkatapos magbayad, i-tap ang button sa itaas at ilakip ang screenshot ng patunay ng bayad sa WhatsApp chat. Susuriin ng admin ang bayad at ipoproseso ang order mo.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order."],
- ["Kode pesanan:", "Order code:", "Order code:", "Order code:", "Order code:", "Order code:", "Order code:"],
- ["Salin kode", "Copy code", "Kopyahin ang code", "Copy code", "Copy code", "Copy code", "Copy code"],
- ["Salin token", "Copy token", "Kopyahin ang token", "Copy token", "Copy token", "Copy token", "Copy token"],
- ["Cek status", "Check status", "Tingnan ang status", "Check status", "Check status", "Check status", "Check status"],
- ["Hubungi admin", "Contact admin", "Makipag-ugnayan sa admin", "Contact admin", "Contact admin", "Contact admin", "Contact admin"],
- ["WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin"],
- ["Buka profil", "Open profile", "Buksan ang profile", "Open profile", "Open profile", "Open profile", "Open profile"],
- ["Kirim pesan ke admin", "Send a message to the admin", "Magpadala ng mensahe sa admin", "Send a message to the admin", "Send a message to the admin", "Send a message to the admin", "Send a message to the admin"],
- ["Pesanmu dikirim lewat WhatsApp ke admin. Admin membalas ke nomor yang kamu isi.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Ipinadala ang mensahe mo sa admin sa WhatsApp. Sasagot ang admin sa numerong inilagay mo.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered."],
- ["Nama", "Name", "Pangalan", "Name", "Name", "Name", "Name"],
- ["Nomor WhatsApp", "WhatsApp Number", "Numero ng WhatsApp", "WhatsApp Number", "WhatsApp Number", "WhatsApp Number", "WhatsApp Number"],
- ["Topik", "Topic", "Paksa", "Topic", "Topic", "Topic", "Topic"],
- ["Gig Growtopia", "Growtopia Gig", "Growtopia Gig", "Growtopia Gig", "Growtopia Gig", "Growtopia Gig", "Growtopia Gig"],
- ["Bukti bayar / komplain", "Payment proof / complaint", "Patunay ng bayad / reklamo", "Payment proof / complaint", "Payment proof / complaint", "Payment proof / complaint", "Payment proof / complaint"],
- ["Lainnya", "Other", "Iba pa", "Other", "Other", "Other", "Other"],
- ["Kirim pesan", "Send message", "Ipadala ang mensahe", "Send message", "Send message", "Send message", "Send message"],
- ["Cek Pesanan", "Check Orders", "Tingnan ang Orders", "Check Orders", "Check Orders", "Check Orders", "Check Orders"],
- ["Tampilan", "Display", "Display", "Display", "Display", "Display", "Display"],
- ["Pesanan Saya", "My Orders", "Aking Mga Order", "My Orders", "My Orders", "My Orders", "My Orders"],
- ["Ganti", "Change", "Palitan", "Change", "Change", "Change", "Change"],
- ["Masuk atau daftar untuk melihat pesanan, status, dan status live. Sudah punya kode order dan token? Cek di bagian bawah.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Mag-log in o mag-sign up para makita ang mga order, status, at live status. May order code at token ka na? Tingnan sa ibaba.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom."],
- ["Semua pesanan", "All orders", "Lahat ng order", "All orders", "All orders", "All orders", "All orders"],
- ["Status live", "Live status", "Live status", "Live status", "Live status", "Live status", "Live status"],
- ["Cek pesanan", "Check orders", "Tingnan ang mga order", "Check orders", "Check orders", "Check orders", "Check orders"],
- ["Pakai kode order dan token status.", "Use your order code and status token.", "Gamitin ang order code at status token mo.", "Use your order code and status token.", "Use your order code and status token.", "Use your order code and status token.", "Use your order code and status token."],
- ["Cek", "Check", "Tingnan", "Check", "Check", "Check", "Check"],
- ["Selamat datang di JSTORE", "Welcome to JSTORE", "Maligayang pagdating sa JSTORE", "Welcome to JSTORE", "Welcome to JSTORE", "Welcome to JSTORE", "Welcome to JSTORE"],
- ["Top up game dan item favoritmu dengan proses yang cepat dan aman.", "Top up your favorite games and items with fast and safe processing.", "I-top up ang paborito mong laro at item nang mabilis at ligtas.", "Top up your favorite games and items with fast and safe processing.", "Top up your favorite games and items with fast and safe processing.", "Top up your favorite games and items with fast and safe processing.", "Top up your favorite games and items with fast and safe processing."],
- ["✅ Proses cepat dan terpercaya", "✅ Fast and trusted processing", "✅ Mabilis at pinagkakatiwalaang proseso", "✅ Fast and trusted processing", "✅ Fast and trusted processing", "✅ Fast and trusted processing", "✅ Fast and trusted processing"],
- ["🎁 Ikuti IG JSTORE untuk giveaway 1000 Robux", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Sundan ang JSTORE sa IG para sa giveaway na 1000 Robux", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway"],
- ["Sudah pernah pesan? Cek statusnya di tab Transaksi.", "Ordered before? Check the status in the Orders tab.", "Nakapag-order na dati? Tingnan ang status sa tab na Orders.", "Ordered before? Check the status in the Orders tab.", "Ordered before? Check the status in the Orders tab.", "Ordered before? Check the status in the Orders tab.", "Ordered before? Check the status in the Orders tab."],
- ["Mulai Belanja", "Start Shopping", "Magsimulang mamili", "Start Shopping", "Start Shopping", "Start Shopping", "Start Shopping"],
- ["Toko sedang tutup", "Store is closed", "Sarado ang tindahan", "Store is closed", "Store is closed", "Store is closed", "Store is closed"],
- ["Buka lagi pukul 09.00 WIB.", "Opens again at 09.00 WIB.", "Magbubukas ulit sa 09.00 WIB.", "Opens again at 09.00 WIB.", "Opens again at 09.00 WIB.", "Opens again at 09.00 WIB.", "Opens again at 09.00 WIB."],
- ["🛒 Pesanan baru belum bisa dibuat saat toko tutup", "🛒 New orders cannot be placed while the store is closed", "🛒 Hindi maaaring gumawa ng bagong order habang sarado ang tindahan", "🛒 New orders cannot be placed while the store is closed", "🛒 New orders cannot be placed while the store is closed", "🛒 New orders cannot be placed while the store is closed", "🛒 New orders cannot be placed while the store is closed"],
- ["🔎 Katalog dan harga tetap bisa dilihat", "🔎 The catalog and prices can still be viewed", "🔎 Maaari pa ring tingnan ang catalog at presyo", "🔎 The catalog and prices can still be viewed", "🔎 The catalog and prices can still be viewed", "🔎 The catalog and prices can still be viewed", "🔎 The catalog and prices can still be viewed"],
- ["📦 Status pesanan bisa dicek di tab Transaksi", "📦 Order status can be checked in the Orders tab", "📦 Maaaring tingnan ang status ng order sa tab na Orders", "📦 Order status can be checked in the Orders tab", "📦 Order status can be checked in the Orders tab", "📦 Order status can be checked in the Orders tab", "📦 Order status can be checked in the Orders tab"],
- ["Oke, mengerti", "Okay, got it", "Sige, naintindihan ko", "Okay, got it", "Okay, got it", "Okay, got it", "Okay, got it"],
- ["Cek status pesanan", "Check order status", "Tingnan ang status ng order", "Check order status", "Check order status", "Check order status", "Check order status"],
- ["Hemat daya", "Battery saver", "Battery saver", "Battery saver", "Battery saver", "Battery saver", "Battery saver"],
- ["Semua animasi & efek berat mati. Warna tetap biru.", "All heavy animations and effects are off. Colors stay blue.", "Naka-off ang lahat ng mabibigat na animation at effect. Mananatiling asul ang kulay.", "All heavy animations and effects are off. Colors stay blue.", "All heavy animations and effects are off. Colors stay blue.", "All heavy animations and effects are off. Colors stay blue.", "All heavy animations and effects are off. Colors stay blue."],
- ["Kurangi animasi", "Reduce motion", "Bawasan ang galaw", "Reduce motion", "Reduce motion", "Reduce motion", "Reduce motion"],
- ["Matikan gerakan, kilau & efek berkedip.", "Turn off motion, shine & blinking effects.", "I-off ang galaw, kislap, at kumikislap na effect.", "Turn off motion, shine & blinking effects.", "Turn off motion, shine & blinking effects.", "Turn off motion, shine & blinking effects.", "Turn off motion, shine & blinking effects."],
- ["Tombol Tampilan di layar", "Display button on screen", "Display button sa screen", "Display button on screen", "Display button on screen", "Display button on screen", "Display button on screen"],
- ["Matikan untuk menyembunyikan. Buka lagi lewat menu Akun.", "Turn off to hide it. Reopen via the Account menu.", "I-off para itago. Buksan ulit sa Account menu.", "Turn off to hide it. Reopen via the Account menu.", "Turn off to hide it. Reopen via the Account menu.", "Turn off to hide it. Reopen via the Account menu.", "Turn off to hide it. Reopen via the Account menu."],
- ["Pilihan tersimpan di HP ini dan berlaku di semua halaman JSTORE.", "Choices are saved on this phone and apply to all JSTORE pages.", "Naka-save sa phone na ito ang mga pinili at ginagamit sa lahat ng pahina ng JSTORE.", "Choices are saved on this phone and apply to all JSTORE pages.", "Choices are saved on this phone and apply to all JSTORE pages.", "Choices are saved on this phone and apply to all JSTORE pages.", "Choices are saved on this phone and apply to all JSTORE pages."],
- ["Dicabut 100%", "Revoked 100%", "Naibawas 100%", "Revoked 100%", "Revoked 100%", "Revoked 100%", "Revoked 100%"],
- ["Masuk / Daftar", "Log in / Sign up", "Log in / Sign up", "Log in / Sign up", "Log in / Sign up", "Log in / Sign up", "Log in / Sign up"],
- ["Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu"],
- ["Kode promo JSTORE", "JSTORE promo code", "JSTORE promo code", "JSTORE promo code", "JSTORE promo code", "JSTORE promo code", "JSTORE promo code"],
- ["Cari gig, item limited, Growtopia, atau Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Hanapin ang gig, limited item, Growtopia, o Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Search gig, limited item, Growtopia, or Roblox..."],
- ["Tambah ke keranjang", "Add to cart", "Idagdag sa cart", "Add to cart", "Add to cart", "Add to cart", "Add to cart"],
- ["Kurangi", "Decrease", "Bawasan", "Decrease", "Decrease", "Decrease", "Decrease"],
- ["Tambah", "Increase", "Dagdagan", "Increase", "Increase", "Increase", "Increase"],
- ["Masukkan nama world", "Enter the world name", "Ilagay ang pangalan ng world", "Enter the world name", "Enter the world name", "Enter the world name", "Enter the world name"],
- ["Password (min. 6 karakter)", "Password (min. 6 characters)", "Password (min. 6 na character)", "Password (min. 6 characters)", "Password (min. 6 characters)", "Password (min. 6 characters)", "Password (min. 6 characters)"],
- ["Masukkan kode promo", "Enter promo code", "Ilagay ang promo code", "Enter promo code", "Enter promo code", "Enter promo code", "Enter promo code"],
- ["Kirim", "Send", "Ipadala", "Send", "Send", "Send", "Send"],
- ["Menu bawah", "Bottom menu", "Bottom menu", "Bottom menu", "Bottom menu", "Bottom menu", "Bottom menu"],
- ["Chat admin", "Chat admin", "Chat sa admin", "Chat admin", "Chat admin", "Chat admin", "Chat admin"],
- ["Segarkan status", "Refresh status", "I-refresh ang status", "Refresh status", "Refresh status", "Refresh status", "Refresh status"],
- ["Kode order", "Order code", "Order code", "Order code", "Order code", "Order code", "Order code"],
- ["Token status", "Status token", "Status token", "Status token", "Status token", "Status token", "Status token"],
- ["Top Up", "Top Up", "Top Up", "Top Up", "Top Up", "Top Up", "Top Up"],
- ["Growtopia.", "Growtopia.", "Growtopia.", "Growtopia.", "Growtopia.", "Growtopia.", "Growtopia."],
- ["Roblox.", "Roblox.", "Roblox.", "Roblox.", "Roblox.", "Roblox.", "Roblox."],
- ["Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia"],
- ["item)", "item)", "item)", "item)", "item)", "item)", "item)"]
+ ["Tamu", "Guest", "Bisita", "ผู้เยี่ยมชม", "Khách", "ゲスト", "게스트", "Tetamu"],
+ ["Belum masuk", "Not signed in", "Hindi pa naka-sign in", "ยังไม่ได้เข้าสู่ระบบ", "Chưa đăng nhập", "未ログイン", "로그인 안 됨", "Belum log masuk"],
+ ["Masuk dulu yuk", "Sign in first", "Mag-sign in muna", "เข้าสู่ระบบก่อนนะ", "Đăng nhập trước nhé", "まずログインしよう", "먼저 로그인하세요", "Log masuk dulu"],
+["Masuk atau daftar untuk melihat riwayat pembelian.", "Sign in or sign up to view your purchase history and redeem points.", "Mag-sign in o mag-sign up para makita ang kasaysayan ng pagbili at ma-redeem ang points.", "เข้าสู่ระบบหรือสมัครเพื่อดูประวัติการซื้อและแลกแต้ม", "Đăng nhập hoặc đăng ký để xem lịch sử mua hàng và đổi điểm.", "ログインまたは登録して、購入履歴の確認とポイント交換をしましょう。", "로그인하거나 가입하여 구매 내역을 확인하고 포인트를 교환하세요.", "Masuk atau daftar untuk melihat riwayat pembelian."],
+ ["Masuk / Daftar ›", "Sign in / Sign up ›", "Mag-sign in / Mag-sign up ›", "เข้าสู่ระบบ / สมัคร ›", "Đăng nhập / Đăng ký ›", "ログイン / 登録 ›", "로그인 / 가입 ›", "Log Masuk / Daftar ›"],
+ ["Riwayat Pembelian", "Purchase History", "Kasaysayan ng Pagbili", "ประวัติการซื้อ", "Lịch sử mua hàng", "購入履歴", "구매 내역", "Sejarah Pembelian"],
+ ["Lihat Semua ›", "View All ›", "Tingnan Lahat ›", "ดูทั้งหมด ›", "Xem tất cả ›", "すべて見る ›", "전체 보기 ›", "Lihat Semua ›"],
+ ["Belum Bayar", "Unpaid", "Hindi pa Bayad", "ยังไม่ชำระ", "Chưa thanh toán", "未払い", "미결제", "Belum Bayar"],
+ ["Dikemas", "Packing", "Pini-pack", "กำลังแพ็ก", "Đang đóng gói", "梱包中", "포장 중", "Dibungkus"],
+ ["Dikirim", "Shipped", "Naipadala", "จัดส่งแล้ว", "Đã gửi", "発送済み", "배송 중", "Dihantar"],
+ ["Selesai", "Completed", "Tapos na", "สำเร็จ", "Hoàn tất", "完了", "완료", "Selesai"],
+ ["Belum ada pesanan di sini.", "No orders here yet.", "Wala pang order dito.", "ยังไม่มีออเดอร์ที่นี่", "Chưa có đơn hàng nào.", "まだ注文はありません。", "아직 주문이 없습니다.", "Belum ada pesanan di sini."],
+ ["Belanjamu", "Your Shopping", "Ang Pinamili Mo", "การช้อปของคุณ", "Mua sắm của bạn", "あなたの購入", "나의 쇼핑", "Belanja anda"],
+ ["Belum ada pesanan lunas. Total belanja dan pesananmu muncul di sini setelah pesanan pertama dikonfirmasi.", "No paid orders yet. Your total spending and orders appear here after your first order is confirmed.", "Wala pang bayad na order. Lalabas dito ang kabuuang gastos at order mo pagkatapos makumpirma ang una.", "ยังไม่มีออเดอร์ที่ชำระแล้ว ยอดซื้อรวมและออเดอร์จะแสดงที่นี่หลังยืนยันออเดอร์แรก", "Chưa có đơn đã thanh toán. Tổng chi tiêu và đơn hàng sẽ hiển thị ở đây sau khi đơn đầu tiên được xác nhận.", "支払い済みの注文はまだありません。最初の注文が確認されるとここに表示されます。", "결제 완료된 주문이 아직 없습니다. 첫 주문이 확인되면 여기에 표시됩니다.", "Belum ada pesanan lunas. Total belanja dan pesananmu muncul di sini setelah pesanan pertama dikonfirmasi."],
+ ["Mulai belanja ›", "Start shopping ›", "Mamili na ›", "เริ่มช้อป ›", "Bắt đầu mua sắm ›", "買い物を始める ›", "쇼핑 시작 ›", "Mula membeli ›"],
+ ["Keluar dari akun", "Sign out", "Mag-sign out", "ออกจากระบบ", "Đăng xuất", "ログアウト", "로그아웃", "Log keluar"],
+ ["Total pesanan", "Total orders", "Kabuuang order", "ออเดอร์ทั้งหมด", "Tổng đơn", "注文合計", "총 주문", "Jumlah pesanan"],
+ ["Total belanja", "Total spent", "Kabuuang nagastos", "ยอดซื้อรวม", "Tổng chi tiêu", "購入合計", "총 구매액", "Jumlah belanja"],
+ ["Metode Pembayaran", "Payment Method", "Paraan ng Pagbabayad", "วิธีชำระเงิน", "Phương thức thanh toán", "お支払い方法", "결제 수단", "Kaedah Pembayaran"],
+ ["Masuk", "Incoming", "Pumasok", "เข้า", "Tiền vào", "入金", "들어옴", "Log Masuk"],
+ ["Keluar", "Outgoing", "Lumabas", "ออก", "Tiền ra", "出金", "나감", "Log Keluar"],
+ ["Tutup", "Close", "Isara", "ปิด", "Đóng", "閉じる", "닫기", "Tutup"],
+ ["Salin", "Copy", "Kopyahin", "คัดลอก", "Sao chép", "コピー", "복사", "Salin"],
+ ["Terjual", "Sold", "Nabili", "ขายแล้ว", "Đã bán", "販売済み", "판매됨", "Terjual"],
+ ["Beli", "Buy", "Bumili", "ซื้อ", "Mua", "購入", "구매", "Beli"],
+ ["Buka", "Open", "Buksan", "Open", "Open", "Open", "Open", "Buka"],
+ ["DISKON 9%", "DISCOUNT 9%", "DISKWENTO 9%", "DISCOUNT 9%", "DISCOUNT 9%", "DISCOUNT 9%", "DISCOUNT 9%", "DISKON 9%"],
+ ["Baru", "New", "Bago", "New", "New", "New", "New", "Baru"],
+ ["👤 Masuk / Daftar", "👤 Log in / Sign up", "👤 Mag-log in / Mag-sign up", "👤 Log in / Sign up", "👤 Log in / Sign up", "👤 Log in / Sign up", "👤 Log in / Sign up", "👤 Log Masuk / Daftar"],
+ ["🧭 Kategori", "🧭 Categories", "🧭 Mga Kategorya", "🧭 Categories", "🧭 Categories", "🧭 Categories", "🧭 Categories", "🧭 Kategori"],
+ ["🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕", "🎮 GIFT IN GAME 〔GIG〕"],
+ ["📋 Cara Beli", "📋 How to Buy", "📋 Paano Bumili", "📋 How to Buy", "📋 How to Buy", "📋 How to Buy", "📋 How to Buy", "📋 Cara Beli"],
+ ["Status Toko: Buka", "Store status: Open", "Status ng Tindahan: Bukas", "Store status: Open", "Store status: Open", "Store status: Open", "Store status: Open", "Status Kedai: Dibuka"],
+ ["Ubah ke Tutup", "Switch to Closed", "Ilipat sa Sarado", "Switch to Closed", "Switch to Closed", "Switch to Closed", "Switch to Closed", "Tukar ke Tutup"],
+ ["⚡ Estimasi proses 1–10 menit setelah bukti bayar diterima", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Tinatayang proseso 1–10 minuto matapos matanggap ang patunay ng bayad", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Estimated processing 1–10 minutes after payment proof is received", "⚡ Estimasi proses 1–10 menit setelah bukti bayar diterima"],
+ ["ketuk untuk lihat", "tap to view", "i-tap para makita", "tap to view", "tap to view", "tap to view", "tap to view", "ketuk untuk lihat"],
+ ["2. Pilih produk atau varian yang diinginkan, lalu tekan", "2. Choose the product or variant you want, then tap", "2. Piliin ang produkto o variant na gusto mo, saka i-tap ang", "2. Choose the product or variant you want, then tap", "2. Choose the product or variant you want, then tap", "2. Choose the product or variant you want, then tap", "2. Choose the product or variant you want, then tap", "2. Pilih produk atau varian yang diinginkan, lalu tekan"],
+ ["Pembayaran", "Payment", "Pagbabayad", "Payment", "Payment", "Payment", "Payment", "Pembayaran"],
+ ["dan pilih metode bayar (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "at pumili ng paraan ng bayad (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "and choose a payment method (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA).", "dan pilih metode bayar (QRIS, GoPay, DANA, ShopeePay, SeaBank, BCA)."],
+ ["⚠️ Wajib untuk Limited Items", "⚠️ Required for Limited Items", "⚠️ Kailangan para sa Limited Items", "⚠️ Required for Limited Items", "⚠️ Required for Limited Items", "⚠️ Required for Limited Items", "⚠️ Required for Limited Items", "⚠️ Wajib untuk Limited Items"],
+ ["Sediakan", "Prepare", "Maghanda", "Prepare", "Prepare", "Prepare", "Prepare", "Sediakan"],
+ ["tumbal hold 7 hari", "7-day hold scapegoat account", "7-araw na hold na tumbal na account", "7-day hold scapegoat account", "7-day hold scapegoat account", "7-day hold scapegoat account", "7-day hold scapegoat account", "tumbal hold 7 hari"],
+ ["sebelum order. Pesanan Limited Items hanya bisa diproses ke tumbal tersebut. Pastikan tumbal siap sebelum melakukan pembayaran ya.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "bago mag-order. Ang order ng Limited Items ay maipoproseso lang sa account na iyon. Siguraduhing handa ito bago magbayad.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "before ordering. Limited Items orders can only be processed to that account. Make sure it is ready before you pay.", "sebelum order. Pesanan Limited Items hanya bisa diproses ke tumbal tersebut. Pastikan tumbal siap sebelum melakukan pembayaran ya."],
+ ["Terjual: 3", "Sold: 3", "Naibenta: 3", "Sold: 3", "Sold: 3", "Sold: 3", "Sold: 3", "Terjual: 3"],
+ ["Terjual: 5", "Sold: 5", "Naibenta: 5", "Sold: 5", "Sold: 5", "Sold: 5", "Sold: 5", "Terjual: 5"],
+ ["Terjual: 1", "Sold: 1", "Naibenta: 1", "Sold: 1", "Sold: 1", "Sold: 1", "Sold: 1", "Terjual: 1"],
+ ["← Kembali ke Kategori", "← Back to Categories", "← Bumalik sa Mga Kategorya", "← Back to Categories", "← Back to Categories", "← Back to Categories", "← Back to Categories", "← Kembali ke Kategori"],
+ ["Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux", "Topup Robux"],
+ ["Username", "Username", "Username", "Username", "Username", "Username", "Username", "Username"],
+ ["Pengiriman Instan", "Instant Delivery", "Instant na Paghahatid", "Instant Delivery", "Instant Delivery", "Instant Delivery", "Instant Delivery", "Penghantaran Segera"],
+ ["per 100 Robux (mulai dari)", "per 100 Robux (starting at)", "bawat 100 Robux (magsisimula sa)", "per 100 Robux (starting at)", "per 100 Robux (starting at)", "per 100 Robux (starting at)", "per 100 Robux (starting at)", "per 100 Robux (mulai dari)"],
+ ["Stok: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stock: 10000 Robux", "Stok: 10000 Robux"],
+ ["HARGA", "PRICE", "PRESYO", "PRICE", "PRICE", "PRICE", "PRICE", "HARGA"],
+ ["MULAI DARI", "STARTING FROM", "MAGSISIMULA SA", "STARTING FROM", "STARTING FROM", "STARTING FROM", "STARTING FROM", "BERMULA DARI"],
+ ["Pilih", "Select", "Piliin", "Select", "Select", "Select", "Select", "Pilih"],
+ ["Keranjang masih kosong. Pilih gig di katalog.", "Your cart is empty. Pick a gig from the catalog.", "Walang laman ang cart mo. Pumili ng gig sa catalog.", "Your cart is empty. Pick a gig from the catalog.", "Your cart is empty. Pick a gig from the catalog.", "Your cart is empty. Pick a gig from the catalog.", "Your cart is empty. Pick a gig from the catalog.", "Troli masih kosong. Pilih gig dalam katalog."],
+ ["Pesan", "Order", "Order", "Order", "Order", "Order", "Order", "Tempah"],
+ ["Berapa lama proses pesanan?", "How long does processing take?", "Gaano katagal ang proseso ng order?", "How long does processing take?", "How long does processing take?", "How long does processing take?", "How long does processing take?", "Berapa lama proses pesanan?"],
+ ["Pesanan diproses setelah bukti pembayaran diterima admin pada jam online (09.00 – 24.00 WIB). Item PO butuh waktu sesuai label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Pinoproseso ang order matapos matanggap ng admin ang patunay ng bayad sa oras ng online (09.00–24.00 WIB). Ang PO items ay tumatagal ayon sa nakasulat sa label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Orders are processed after the admin receives proof of payment during online hours (09.00–24.00 WIB). PO items take the time shown on their label.", "Pesanan diproses setelah bukti pembayaran diterima admin pada jam online (09.00 – 24.00 WIB). Item PO butuh waktu sesuai label."],
+ ["Apakah perlu memberi password akun?", "Do I need to give my account password?", "Kailangan ko bang ibigay ang password ng account?", "Do I need to give my account password?", "Do I need to give my account password?", "Do I need to give my account password?", "Do I need to give my account password?", "Apakah perlu memberi password akun?"],
+ ["Tidak. JSTORE tidak pernah meminta password. Jangan berikan password ke siapa pun.", "No. JSTORE never asks for your password. Never give your password to anyone.", "Hindi. Hindi kailanman humihingi ng password ang JSTORE. Huwag ibigay ang password kaninuman.", "No. JSTORE never asks for your password. Never give your password to anyone.", "No. JSTORE never asks for your password. Never give your password to anyone.", "No. JSTORE never asks for your password. Never give your password to anyone.", "No. JSTORE never asks for your password. Never give your password to anyone.", "Tidak. JSTORE tidak pernah meminta password. Jangan berikan password ke siapa pun."],
+ ["Salah isi data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Nagkamali sa data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Entered the wrong data (GrowID / username)?", "Salah isi data (GrowID / username)?"],
+ ["Cek ulang data sebelum membayar. Pesanan yang sudah diproses ke data yang salah tidak bisa dibatalkan.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "I-double check ang data bago magbayad. Ang order na naipadala na sa maling data ay hindi na maaaring kanselahin.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "Double-check your data before paying. Orders already processed to wrong data cannot be cancelled.", "Cek ulang data sebelum membayar. Pesanan yang sudah diproses ke data yang salah tidak bisa dibatalkan."],
+ ["Metode pembayaran apa saja?", "What payment methods are available?", "Anong mga paraan ng pagbabayad ang available?", "What payment methods are available?", "What payment methods are available?", "What payment methods are available?", "What payment methods are available?", "Metode pembayaran apa saja?"],
+ ["QRIS, GoPay, DANA, ShopeePay, SeaBank, dan BCA. Nomor tujuan tampil di langkah Pembayaran, jadi pastikan nominal dan nama penerima sesuai sebelum transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, at BCA. Makikita ang numero ng padala sa hakbang ng Pagbabayad, kaya siguraduhing tama ang halaga at pangalan ng tatanggap bago mag-transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, and BCA. The destination number appears in the Payment step, so make sure the amount and recipient name match before you transfer.", "QRIS, GoPay, DANA, ShopeePay, SeaBank, dan BCA. Nomor tujuan tampil di langkah Pembayaran, jadi pastikan nominal dan nama penerima sesuai sebelum transfer."],
+ ["Bagaimana cara tahu stok tersedia?", "How do I know what is in stock?", "Paano ko malalaman kung may stock?", "How do I know what is in stock?", "How do I know what is in stock?", "How do I know what is in stock?", "How do I know what is in stock?", "Bagaimana cara tahu stok tersedia?"],
+ ["Produk berlabel", "Products labeled", "Mga produktong may label na", "Products labeled", "Products labeled", "Products labeled", "Products labeled", "Produk berlabel"],
+ ["tidak bisa dibeli. Label", "cannot be bought. The label", "hindi mabibili. Ang label na", "cannot be bought. The label", "cannot be bought. The label", "cannot be bought. The label", "cannot be bought. The label", "tidak bisa dibeli. Label"],
+ ["artinya pre-order dan butuh waktu sesuai tulisan di kartunya. Kalau ragu, tekan Tanya admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "ay ibig sabihin pre-order at tumatagal ayon sa nakasulat sa card nito. Kung nag-aalinlangan, i-tap ang Magtanong sa admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "means pre-order and takes the time shown on its card. If you are unsure, tap Ask admin.", "artinya pre-order dan butuh waktu sesuai tulisan di kartunya. Kalau ragu, tekan Tanya admin."],
+ ["Bagaimana cara memakai kode promo?", "How do I use a promo code?", "Paano gamitin ang promo code?", "How do I use a promo code?", "How do I use a promo code?", "How do I use a promo code?", "How do I use a promo code?", "Bagaimana cara memakai kode promo?"],
+ ["Isi kode di kolom Kode Promo pada halaman Pembayaran. Tiap kode punya kuota dan masa berlaku, serta hanya berlaku untuk kategori yang tertulis di banner promo.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Ilagay ang code sa Promo Code field sa pahina ng Pagbabayad. May limitasyon at petsa ng expiry ang bawat code, at para lang sa mga kategoryang nakasulat sa promo banner.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Enter the code in the Promo Code field on the Payment page. Each code has a quota and an expiry date, and only applies to the categories written on the promo banner.", "Isi kode di kolom Kode Promo pada halaman Pembayaran. Tiap kode punya kuota dan masa berlaku, serta hanya berlaku untuk kategori yang tertulis di banner promo."],
+ ["Garansi & pengembalian dana", "Guarantee & refunds", "Garantiya at refund", "Guarantee & refunds", "Guarantee & refunds", "Guarantee & refunds", "Guarantee & refunds", "Garansi & pengembalian dana"],
+ ["Jika pesanan gagal diproses karena kendala dari pihak JSTORE (stok kosong atau kesalahan sistem), dana dikembalikan penuh atau pesanan diganti. Tidak ada pengembalian untuk kesalahan data dari pembeli atau pesanan yang sudah berhasil diproses.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "Kung hindi maproseso ang order dahil sa problema sa panig ng JSTORE (walang stock o system error), ibabalik nang buo ang pera o papalitan ang order. Walang refund para sa pagkakamali sa data ng bumibili o sa mga order na matagumpay nang naproseso.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "If an order fails due to a problem on JSTORE's side (empty stock or a system error), the funds are fully refunded or the order is replaced. No refunds are given for data mistakes by the buyer or for orders already successfully processed.", "Jika pesanan gagal diproses karena kendala dari pihak JSTORE (stok kosong atau kesalahan sistem), dana dikembalikan penuh atau pesanan diganti. Tidak ada pengembalian untuk kesalahan data dari pembeli atau pesanan yang sudah berhasil diproses."],
+ ["Bagaimana kalau pesanan belum masuk?", "What if my order has not arrived?", "Paano kung hindi pa dumarating ang order ko?", "What if my order has not arrived?", "What if my order has not arrived?", "What if my order has not arrived?", "What if my order has not arrived?", "Bagaimana kalau pesanan belum masuk?"],
+ ["Kirim bukti pembayaran beserta detail pesanan ke admin lewat WhatsApp atau Discord. Admin akan mengecek dan memberi kabar secepatnya pada jam online.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Ipadala ang patunay ng bayad at detalye ng order sa admin sa WhatsApp o Discord. Susuriin at sasagot ang admin sa lalong madaling panahon sa oras ng online.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Send proof of payment and order details to the admin via WhatsApp or Discord. The admin will check and reply as soon as possible during online hours.", "Kirim bukti pembayaran beserta detail pesanan ke admin lewat WhatsApp atau Discord. Admin akan mengecek dan memberi kabar secepatnya pada jam online."],
+ ["Wajib menyediakan tumbal hold 7 hari. Pesanan hanya diproses ke tumbal tersebut.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "Kailangan mong magbigay ng 7-araw na hold na tumbal na account. Ang order ay ipoproseso lang sa account na iyon.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "You must provide a 7-day hold scapegoat account. Orders are only processed to that account.", "Wajib menyediakan tumbal hold 7 hari. Pesanan hanya diproses ke tumbal tersebut."],
+ ["JSTORE adalah tempat top up Growtopia, Robux, Gift In Game, dan Limited Items yang aman, murah, dan terpercaya. Proses cepat. Online 09.00 – 24.00 WIB. Payment lengkap. Jika ada kendala silakan klik tombol WhatsApp atau chat bot di website ini.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "Ang JSTORE ay ligtas, abot-kaya, at pinagkakatiwalaang top-up para sa Growtopia, Robux, Gift In Game, at Limited Items. Mabilis ang proseso. Online 09.00–24.00 WIB. Kumpletong opsyon sa bayad. Kung may problema, i-tap ang WhatsApp button o chat bot sa website na ito.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "JSTORE is a safe, affordable, and trusted top-up place for Growtopia, Robux, Gift In Game, and Limited Items. Fast processing. Online 09.00–24.00 WIB. Full payment options. If you have a problem, tap the WhatsApp button or the chat bot on this website.", "JSTORE adalah tempat top up Growtopia, Robux, Gift In Game, dan Limited Items yang aman, murah, dan terpercaya. Proses cepat. Online 09.00 – 24.00 WIB. Payment lengkap. Jika ada kendala silakan klik tombol WhatsApp atau chat bot di website ini."],
+ ["Cek Transaksi", "Check Orders", "Tingnan ang Orders", "Check Orders", "Check Orders", "Check Orders", "Check Orders", "Semak Transaksi"],
+ ["Dukungan", "Support", "Suporta", "Support", "Support", "Support", "Support", "Sokongan"],
+ ["Garansi & Refund", "Guarantee & Refund", "Garantiya at Refund", "Guarantee & Refund", "Guarantee & Refund", "Guarantee & Refund", "Guarantee & Refund", "Jaminan & Bayaran Balik"],
+ ["Masuk Akun", "Log in to Account", "Mag-log in sa Account", "Log in to Account", "Log in to Account", "Log in to Account", "Log in to Account", "Log Masuk Akaun"],
+ ["Masuk menggunakan akun terdaftarmu.", "Log in with your registered account.", "Mag-log in gamit ang nakarehistrong account mo.", "Log in with your registered account.", "Log in with your registered account.", "Log in with your registered account.", "Log in with your registered account.", "Log masuk menggunakan akaun anda."],
+ ["Password", "Password", "Password", "Password", "Password", "Password", "Password", "Kata laluan"],
+ ["Lupa Password", "Forgot Password", "Nakalimutan ang Password", "Forgot Password", "Forgot Password", "Forgot Password", "Forgot Password", "Lupa Kata laluan"],
+ ["Belum punya akun?", "Don't have an account?", "Wala ka pang account?", "Don't have an account?", "Don't have an account?", "Don't have an account?", "Don't have an account?", "Belum ada akaun?"],
+ ["Daftar Sekarang", "Sign Up Now", "Mag-sign Up Ngayon", "Sign Up Now", "Sign Up Now", "Sign Up Now", "Sign Up Now", "Daftar Sekarang"],
+ ["Kamu masuk sebagai", "You are logged in as", "Naka-log in ka bilang", "You are logged in as", "You are logged in as", "You are logged in as", "You are logged in as", "Anda log masuk sebagai"],
+ ["Lihat tampilan akun (mode demo)", "View account layout (demo mode)", "Tingnan ang layout ng account (demo mode)", "View account layout (demo mode)", "View account layout (demo mode)", "View account layout (demo mode)", "View account layout (demo mode)", "Lihat tampilan akun (mode demo)"],
+ ["Produk", "Product", "Produkto", "Product", "Product", "Product", "Product", "Produk"],
+ ["Informasi Produk", "Product Info", "Impormasyon ng Produkto", "Product Info", "Product Info", "Product Info", "Product Info", "Maklumat Produk"],
+ ["Saya mengerti", "I understand", "Naiintindihan ko", "I understand", "I understand", "I understand", "I understand", "Saya faham"],
+ ["Pastikan data game Anda sudah benar. Kesalahan input data game bukan tanggung jawab kami.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Siguraduhing tama ang iyong game data. Hindi kami responsable sa pagkakamali sa pag-input ng game data.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Make sure your game data is correct. We are not responsible for game data entry mistakes.", "Pastikan data game Anda sudah benar. Kesalahan input data game bukan tanggung jawab kami."],
+ ["BATAL", "CANCEL", "KANSELAHIN", "CANCEL", "CANCEL", "CANCEL", "CANCEL", "BATAL"],
+ ["Bayar Sekarang", "Pay Now", "Magbayad Ngayon", "Pay Now", "Pay Now", "Pay Now", "Pay Now", "Bayar Sekarang"],
+ ["Token status:", "Status token:", "Status token:", "Status token:", "Status token:", "Status token:", "Status token:", "Token status:"],
+ ["Menunggu pembayaran", "Waiting for payment", "Naghihintay ng bayad", "Waiting for payment", "Waiting for payment", "Waiting for payment", "Waiting for payment", "Menunggu pembayaran"],
+ ["Wajib punya", "Must have", "Dapat meron ng", "Must have", "Must have", "Must have", "Must have", "Wajib punya"],
+ [". Pesanan hanya diproses ke tumbal tersebut.", ". Orders are only processed to that account.", ". Ang order ay ipoproseso lang sa account na iyon.", ". Orders are only processed to that account.", ". Orders are only processed to that account.", ". Orders are only processed to that account.", ". Orders are only processed to that account.", ". Pesanan hanya diproses ke tumbal tersebut."],
+ ["Saya sudah menyiapkan tumbal hold 7 hari", "I have prepared a 7-day hold scapegoat account", "Naihanda ko na ang 7-araw na hold na tumbal na account", "I have prepared a 7-day hold scapegoat account", "I have prepared a 7-day hold scapegoat account", "I have prepared a 7-day hold scapegoat account", "I have prepared a 7-day hold scapegoat account", "Saya sudah menyiapkan tumbal hold 7 hari"],
+ ["Kode unik", "Unique code", "Unique na code", "Unique code", "Unique code", "Unique code", "Unique code", "Kod unik"],
+ ["Total bayar", "Total to pay", "Kabuuang babayaran", "Total to pay", "Total to pay", "Total to pay", "Total to pay", "Jumlah bayar"],
+ ["Salin nominal", "Copy amount", "Kopyahin ang halaga", "Copy amount", "Copy amount", "Copy amount", "Copy amount", "Salin jumlah"],
+ ["🏷️ Kode Promo", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Promo Code", "🏷️ Kod Promo"],
+ ["Pakai", "Apply", "Gamitin", "Apply", "Apply", "Apply", "Apply", "Guna"],
+ ["Pilih cara bayar", "Choose a payment method", "Pumili ng paraan ng bayad", "Choose a payment method", "Choose a payment method", "Choose a payment method", "Choose a payment method", "Pilih cara bayar"],
+ ["Agar pengiriman Robux lancar, pastikan akun sudah terverifikasi umur dan menautkan 2FA. Akun di bawah 18 tahun wajib ditautkan ke akun orang tua.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "Para maayos ang paghahatid ng Robux, siguraduhing na-verify ang edad ng account at naka-link sa 2FA. Ang account na wala pang 18 taong gulang ay dapat naka-link sa parent account.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "For smooth Robux delivery, make sure the account is age-verified and linked to 2FA. Accounts under 18 must be linked to a parent account.", "Agar pengiriman Robux lancar, pastikan akun sudah terverifikasi umur dan menautkan 2FA. Akun di bawah 18 tahun wajib ditautkan ke akun orang tua."],
+ ["Verifikasi Umur", "Age Verification", "Pag-verify ng Edad", "Age Verification", "Age Verification", "Age Verification", "Age Verification", "Pengesahan Umur"],
+ ["Tautkan 2FA", "Link 2FA", "I-link ang 2FA", "Link 2FA", "Link 2FA", "Link 2FA", "Link 2FA", "Pautkan 2FA"],
+ ["Akun Orang Tua", "Parent Account", "Parent Account", "Parent Account", "Parent Account", "Parent Account", "Parent Account", "Akaun Ibu Bapa"],
+ ["Cek Limit Robux", "Check Robux Limit", "Tingnan ang Robux Limit", "Check Robux Limit", "Check Robux Limit", "Check Robux Limit", "Check Robux Limit", "Semak Had Robux"],
+ ["Terima Robux", "Receive Robux", "Tumanggap ng Robux", "Receive Robux", "Receive Robux", "Receive Robux", "Receive Robux", "Terima Robux"],
+ ["Cara Verifikasi Umur Akun Roblox", "How to Verify Roblox Account Age", "Paano i-verify ang edad ng Roblox account", "How to Verify Roblox Account Age", "How to Verify Roblox Account Age", "How to Verify Roblox Account Age", "How to Verify Roblox Account Age", "Cara Verifikasi Umur Akun Roblox"],
+ ["Login ke akun Roblox kamu di browser atau aplikasi.", "Log in to your Roblox account in the browser or app.", "Mag-log in sa iyong Roblox account sa browser o app.", "Log in to your Roblox account in the browser or app.", "Log in to your Roblox account in the browser or app.", "Log in to your Roblox account in the browser or app.", "Log in to your Roblox account in the browser or app.", "Login ke akun Roblox kamu di browser atau aplikasi."],
+ ["Buka menu Pengaturan dari profil kamu.", "Open Settings from your profile.", "Buksan ang Settings mula sa iyong profile.", "Open Settings from your profile.", "Open Settings from your profile.", "Open Settings from your profile.", "Open Settings from your profile.", "Buka menu Pengaturan dari profil kamu."],
+ ["Pilih Bantuan & Keamanan.", "Choose Help & Security.", "Piliin ang Help & Security.", "Choose Help & Security.", "Choose Help & Security.", "Choose Help & Security.", "Choose Help & Security.", "Pilih Bantuan & Keamanan."],
+ ["Pilih Verifikasi Umur, lalu pilih cara: selfie untuk estimasi usia, atau ID untuk mencocokkan tanggal lahir.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Piliin ang Age Verification, saka pumili ng paraan: selfie para sa pagtantya ng edad, o ID para itugma sa petsa ng kapanganakan.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Choose Age Verification, then pick a method: selfie for age estimation, or ID to match your date of birth.", "Pilih Pengesahan Umur, kemudian pilih cara: selfie untuk anggaran umur, atau ID untuk padankan tarikh lahir."],
+ ["Ikuti instruksi di layar sampai muncul status berhasil.", "Follow the on-screen steps until you see a success status.", "Sundin ang mga hakbang sa screen hanggang lumabas ang status na matagumpay.", "Follow the on-screen steps until you see a success status.", "Follow the on-screen steps until you see a success status.", "Follow the on-screen steps until you see a success status.", "Follow the on-screen steps until you see a success status.", "Ikuti instruksi di layar sampai muncul status berhasil."],
+ ["Pastikan tanggal lahir yang diisi sesuai dengan dokumen.", "Make sure the date of birth you enter matches your document.", "Siguraduhing tugma ang petsa ng kapanganakan na ilalagay mo sa iyong dokumento.", "Make sure the date of birth you enter matches your document.", "Make sure the date of birth you enter matches your document.", "Make sure the date of birth you enter matches your document.", "Make sure the date of birth you enter matches your document.", "Pastikan tanggal lahir yang diisi sesuai dengan dokumen."],
+ ["Kalau akun di bawah 18 tahun, lanjut ke tab Akun Orang Tua.", "If the account is under 18, continue to the Parent Account tab.", "Kung wala pang 18 ang account, magpatuloy sa tab na Parent Account.", "If the account is under 18, continue to the Parent Account tab.", "If the account is under 18, continue to the Parent Account tab.", "If the account is under 18, continue to the Parent Account tab.", "If the account is under 18, continue to the Parent Account tab.", "Kalau akun di bawah 18 tahun, lanjut ke tab Akun Orang Tua."],
+ ["💡 Akun yang belum terverifikasi umur bisa membuat Robux gagal diterima.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Maaaring hindi matanggap ang Robux ng account na hindi pa na-verify ang edad.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Accounts that are not age-verified may fail to receive Robux.", "💡 Akun yang belum terverifikasi umur bisa membuat Robux gagal diterima."],
+ ["Konfirmasi", "Confirm", "Kumpirmahin", "Confirm", "Confirm", "Confirm", "Confirm", "Sahkan"],
+ ["📇 Kontak (opsional)", "📇 Contact (optional)", "📇 Kontak (opsional)", "📇 Contact (optional)", "📇 Contact (optional)", "📇 Contact (optional)", "📇 Contact (optional)", "📇 Kontak (opsional)"],
+ ["Sudah bayar, kirim bukti", "Paid, send proof", "Nabayaran na, ipadala ang patunay", "Paid, send proof", "Paid, send proof", "Paid, send proof", "Paid, send proof", "Sudah bayar, hantar bukti"],
+ ["Kirim foto bukti transfer (opsional)", "Send a photo of the transfer proof (optional)", "Magpadala ng larawan ng patunay ng transfer (opsional)", "Send a photo of the transfer proof (optional)", "Send a photo of the transfer proof (optional)", "Send a photo of the transfer proof (optional)", "Send a photo of the transfer proof (optional)", "Hantar gambar bukti pindahan (pilihan)"],
+ ["Foto bukti membantu admin mengecek lebih cepat.", "A proof photo helps the admin check faster.", "Nakakatulong ang larawan ng patunay para mas mabilis na masuri ng admin.", "A proof photo helps the admin check faster.", "A proof photo helps the admin check faster.", "A proof photo helps the admin check faster.", "A proof photo helps the admin check faster.", "Gambar bukti membantu admin menyemak lebih pantas."],
+ ["Setelah bayar, tekan tombol di atas lalu lampirkan screenshot bukti bayar di chat WhatsApp. Admin akan mengecek pembayaran dan memproses pesananmu.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "Pagkatapos magbayad, i-tap ang button sa itaas at ilakip ang screenshot ng patunay ng bayad sa WhatsApp chat. Susuriin ng admin ang bayad at ipoproseso ang order mo.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "After paying, tap the button above and attach a screenshot of your payment proof in the WhatsApp chat. The admin will check the payment and process your order.", "Setelah bayar, tekan tombol di atas lalu lampirkan screenshot bukti bayar di chat WhatsApp. Admin akan mengecek pembayaran dan memproses pesananmu."],
+ ["Kode pesanan:", "Order code:", "Order code:", "Order code:", "Order code:", "Order code:", "Order code:", "Kod pesanan:"],
+ ["Salin kode", "Copy code", "Kopyahin ang code", "Copy code", "Copy code", "Copy code", "Copy code", "Salin kod"],
+ ["Salin token", "Copy token", "Kopyahin ang token", "Copy token", "Copy token", "Copy token", "Copy token", "Salin token"],
+ ["Cek status", "Check status", "Tingnan ang status", "Check status", "Check status", "Check status", "Check status", "Semak status"],
+ ["Hubungi admin", "Contact admin", "Makipag-ugnayan sa admin", "Contact admin", "Contact admin", "Contact admin", "Contact admin", "Hubungi admin"],
+ ["WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin", "WhatsApp Admin"],
+ ["Buka profil", "Open profile", "Buksan ang profile", "Open profile", "Open profile", "Open profile", "Open profile", "Buka profil"],
+ ["Kirim pesan ke admin", "Send a message to the admin", "Magpadala ng mensahe sa admin", "Send a message to the admin", "Send a message to the admin", "Send a message to the admin", "Send a message to the admin", "Hantar mesej ke admin"],
+ ["Pesanmu dikirim lewat WhatsApp ke admin. Admin membalas ke nomor yang kamu isi.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Ipinadala ang mensahe mo sa admin sa WhatsApp. Sasagot ang admin sa numerong inilagay mo.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Your message is sent to the admin via WhatsApp. The admin replies to the number you entered.", "Pesanmu dikirim lewat WhatsApp ke admin. Admin membalas ke nomor yang kamu isi."],
+ ["Nama", "Name", "Pangalan", "Name", "Name", "Name", "Name", "Nama"],
+ ["Nomor WhatsApp", "WhatsApp Number", "Numero ng WhatsApp", "WhatsApp Number", "WhatsApp Number", "WhatsApp Number", "WhatsApp Number", "Nombor WhatsApp"],
+ ["Topik", "Topic", "Paksa", "Topic", "Topic", "Topic", "Topic", "Topik"],
+ ["Gig Growtopia", "Growtopia Gig", "Growtopia Gig", "Growtopia Gig", "Growtopia Gig", "Growtopia Gig", "Growtopia Gig", "Gig Growtopia"],
+ ["Bukti bayar / komplain", "Payment proof / complaint", "Patunay ng bayad / reklamo", "Payment proof / complaint", "Payment proof / complaint", "Payment proof / complaint", "Payment proof / complaint", "Bukti bayar / aduan"],
+ ["Lainnya", "Other", "Iba pa", "Other", "Other", "Other", "Other", "Lain-lain"],
+ ["Kirim pesan", "Send message", "Ipadala ang mensahe", "Send message", "Send message", "Send message", "Send message", "Hantar mesej"],
+ ["Cek Pesanan", "Check Orders", "Tingnan ang Orders", "Check Orders", "Check Orders", "Check Orders", "Check Orders", "Semak Pesanan"],
+ ["Tampilan", "Display", "Display", "Display", "Display", "Display", "Display", "Paparan"],
+ ["Pesanan Saya", "My Orders", "Aking Mga Order", "My Orders", "My Orders", "My Orders", "My Orders", "Pesanan Saya"],
+ ["Ganti", "Change", "Palitan", "Change", "Change", "Change", "Change", "Tukar"],
+ ["Masuk atau daftar untuk melihat pesanan, status, dan status live. Sudah punya kode order dan token? Cek di bagian bawah.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Mag-log in o mag-sign up para makita ang mga order, status, at live status. May order code at token ka na? Tingnan sa ibaba.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Log in or sign up to see orders, status, and live status. Already have an order code and token? Check at the bottom.", "Masuk atau daftar untuk melihat pesanan, status, dan status live. Sudah punya kode order dan token? Cek di bagian bawah."],
+ ["Semua pesanan", "All orders", "Lahat ng order", "All orders", "All orders", "All orders", "All orders", "Semua pesanan"],
+ ["Status live", "Live status", "Live status", "Live status", "Live status", "Live status", "Live status", "Status langsung"],
+ ["Cek pesanan", "Check orders", "Tingnan ang mga order", "Check orders", "Check orders", "Check orders", "Check orders", "Semak pesanan"],
+ ["Pakai kode order dan token status.", "Use your order code and status token.", "Gamitin ang order code at status token mo.", "Use your order code and status token.", "Use your order code and status token.", "Use your order code and status token.", "Use your order code and status token.", "Guna kod pesanan dan token status."],
+ ["Cek", "Check", "Tingnan", "Check", "Check", "Check", "Check", "Semak"],
+ ["Selamat datang di JSTORE", "Welcome to JSTORE", "Maligayang pagdating sa JSTORE", "Welcome to JSTORE", "Welcome to JSTORE", "Welcome to JSTORE", "Welcome to JSTORE", "Selamat datang ke JSTORE"],
+ ["Top up game dan item favoritmu dengan proses yang cepat dan aman.", "Top up your favorite games and items with fast and safe processing.", "I-top up ang paborito mong laro at item nang mabilis at ligtas.", "Top up your favorite games and items with fast and safe processing.", "Top up your favorite games and items with fast and safe processing.", "Top up your favorite games and items with fast and safe processing.", "Top up your favorite games and items with fast and safe processing.", "Top up game dan item favoritmu dengan proses yang cepat dan aman."],
+ ["✅ Proses cepat dan terpercaya", "✅ Fast and trusted processing", "✅ Mabilis at pinagkakatiwalaang proseso", "✅ Fast and trusted processing", "✅ Fast and trusted processing", "✅ Fast and trusted processing", "✅ Fast and trusted processing", "✅ Proses cepat dan terpercaya"],
+ ["🎁 Ikuti IG JSTORE untuk giveaway 1000 Robux", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Sundan ang JSTORE sa IG para sa giveaway na 1000 Robux", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Follow JSTORE on IG for a 1000 Robux giveaway", "🎁 Ikuti IG JSTORE untuk giveaway 1000 Robux"],
+ ["Sudah pernah pesan? Cek statusnya di tab Transaksi.", "Ordered before? Check the status in the Orders tab.", "Nakapag-order na dati? Tingnan ang status sa tab na Orders.", "Ordered before? Check the status in the Orders tab.", "Ordered before? Check the status in the Orders tab.", "Ordered before? Check the status in the Orders tab.", "Ordered before? Check the status in the Orders tab.", "Sudah pernah pesan? Cek statusnya di tab Transaksi."],
+ ["Mulai Belanja", "Start Shopping", "Magsimulang mamili", "Start Shopping", "Start Shopping", "Start Shopping", "Start Shopping", "Mula Membeli"],
+ ["Toko sedang tutup", "Store is closed", "Sarado ang tindahan", "Store is closed", "Store is closed", "Store is closed", "Store is closed", "Kedai sedang tutup"],
+ ["Buka lagi pukul 09.00 WIB.", "Opens again at 09.00 WIB.", "Magbubukas ulit sa 09.00 WIB.", "Opens again at 09.00 WIB.", "Opens again at 09.00 WIB.", "Opens again at 09.00 WIB.", "Opens again at 09.00 WIB.", "Dibuka semula pukul 09.00 WIB."],
+ ["🛒 Pesanan baru belum bisa dibuat saat toko tutup", "🛒 New orders cannot be placed while the store is closed", "🛒 Hindi maaaring gumawa ng bagong order habang sarado ang tindahan", "🛒 New orders cannot be placed while the store is closed", "🛒 New orders cannot be placed while the store is closed", "🛒 New orders cannot be placed while the store is closed", "🛒 New orders cannot be placed while the store is closed", "🛒 Pesanan baru belum bisa dibuat saat toko tutup"],
+ ["🔎 Katalog dan harga tetap bisa dilihat", "🔎 The catalog and prices can still be viewed", "🔎 Maaari pa ring tingnan ang catalog at presyo", "🔎 The catalog and prices can still be viewed", "🔎 The catalog and prices can still be viewed", "🔎 The catalog and prices can still be viewed", "🔎 The catalog and prices can still be viewed", "🔎 Katalog dan harga tetap bisa dilihat"],
+ ["📦 Status pesanan bisa dicek di tab Transaksi", "📦 Order status can be checked in the Orders tab", "📦 Maaaring tingnan ang status ng order sa tab na Orders", "📦 Order status can be checked in the Orders tab", "📦 Order status can be checked in the Orders tab", "📦 Order status can be checked in the Orders tab", "📦 Order status can be checked in the Orders tab", "📦 Status pesanan bisa dicek di tab Transaksi"],
+ ["Oke, mengerti", "Okay, got it", "Sige, naintindihan ko", "Okay, got it", "Okay, got it", "Okay, got it", "Okay, got it", "Okey, faham"],
+ ["Cek status pesanan", "Check order status", "Tingnan ang status ng order", "Check order status", "Check order status", "Check order status", "Check order status", "Semak status pesanan"],
+ ["Hemat daya", "Battery saver", "Battery saver", "Battery saver", "Battery saver", "Battery saver", "Battery saver", "Jimat kuasa"],
+ ["Semua animasi & efek berat mati. Warna tetap biru.", "All heavy animations and effects are off. Colors stay blue.", "Naka-off ang lahat ng mabibigat na animation at effect. Mananatiling asul ang kulay.", "All heavy animations and effects are off. Colors stay blue.", "All heavy animations and effects are off. Colors stay blue.", "All heavy animations and effects are off. Colors stay blue.", "All heavy animations and effects are off. Colors stay blue.", "Semua animasi & efek berat mati. Warna tetap biru."],
+ ["Kurangi animasi", "Reduce motion", "Bawasan ang galaw", "Reduce motion", "Reduce motion", "Reduce motion", "Reduce motion", "Kurangkan animasi"],
+ ["Matikan gerakan, kilau & efek berkedip.", "Turn off motion, shine & blinking effects.", "I-off ang galaw, kislap, at kumikislap na effect.", "Turn off motion, shine & blinking effects.", "Turn off motion, shine & blinking effects.", "Turn off motion, shine & blinking effects.", "Turn off motion, shine & blinking effects.", "Matikan gerakan, kilau & efek berkedip."],
+ ["Tombol Tampilan di layar", "Display button on screen", "Display button sa screen", "Display button on screen", "Display button on screen", "Display button on screen", "Display button on screen", "Tombol Tampilan di layar"],
+ ["Matikan untuk menyembunyikan. Buka lagi lewat menu Akun.", "Turn off to hide it. Reopen via the Account menu.", "I-off para itago. Buksan ulit sa Account menu.", "Turn off to hide it. Reopen via the Account menu.", "Turn off to hide it. Reopen via the Account menu.", "Turn off to hide it. Reopen via the Account menu.", "Turn off to hide it. Reopen via the Account menu.", "Matikan untuk menyembunyikan. Buka lagi lewat menu Akun."],
+ ["Pilihan tersimpan di HP ini dan berlaku di semua halaman JSTORE.", "Choices are saved on this phone and apply to all JSTORE pages.", "Naka-save sa phone na ito ang mga pinili at ginagamit sa lahat ng pahina ng JSTORE.", "Choices are saved on this phone and apply to all JSTORE pages.", "Choices are saved on this phone and apply to all JSTORE pages.", "Choices are saved on this phone and apply to all JSTORE pages.", "Choices are saved on this phone and apply to all JSTORE pages.", "Pilihan tersimpan di HP ini dan berlaku di semua halaman JSTORE."],
+ ["Dicabut 100%", "Revoked 100%", "Naibawas 100%", "Revoked 100%", "Revoked 100%", "Revoked 100%", "Revoked 100%", "Dicabut 100%"],
+ ["Masuk / Daftar", "Log in / Sign up", "Log in / Sign up", "Log in / Sign up", "Log in / Sign up", "Log in / Sign up", "Log in / Sign up", "Log Masuk / Daftar"],
+ ["Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu"],
+ ["Kode promo JSTORE", "JSTORE promo code", "JSTORE promo code", "JSTORE promo code", "JSTORE promo code", "JSTORE promo code", "JSTORE promo code", "Kod promo JSTORE"],
+ ["Cari gig, item limited, Growtopia, atau Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Hanapin ang gig, limited item, Growtopia, o Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Search gig, limited item, Growtopia, or Roblox...", "Cari gig, item limited, Growtopia, atau Roblox..."],
+ ["Tambah ke keranjang", "Add to cart", "Idagdag sa cart", "Add to cart", "Add to cart", "Add to cart", "Add to cart", "Tambah ke troli"],
+ ["Kurangi", "Decrease", "Bawasan", "Decrease", "Decrease", "Decrease", "Decrease", "Kurangkan"],
+ ["Tambah", "Increase", "Dagdagan", "Increase", "Increase", "Increase", "Increase", "Tambah"],
+ ["Masukkan nama world", "Enter the world name", "Ilagay ang pangalan ng world", "Enter the world name", "Enter the world name", "Enter the world name", "Enter the world name", "Masukkan nama dunia"],
+ ["Password (min. 6 karakter)", "Password (min. 6 characters)", "Password (min. 6 na character)", "Password (min. 6 characters)", "Password (min. 6 characters)", "Password (min. 6 characters)", "Password (min. 6 characters)", "Kata laluan (min. 6 aksara)"],
+ ["Masukkan kode promo", "Enter promo code", "Ilagay ang promo code", "Enter promo code", "Enter promo code", "Enter promo code", "Enter promo code", "Masukkan kod promo"],
+ ["Kirim", "Send", "Ipadala", "Send", "Send", "Send", "Send", "Hantar"],
+ ["Menu bawah", "Bottom menu", "Bottom menu", "Bottom menu", "Bottom menu", "Bottom menu", "Bottom menu", "Menu bawah"],
+ ["Chat admin", "Chat admin", "Chat sa admin", "Chat admin", "Chat admin", "Chat admin", "Chat admin", "Chat admin"],
+ ["Segarkan status", "Refresh status", "I-refresh ang status", "Refresh status", "Refresh status", "Refresh status", "Refresh status", "Muat semula status"],
+ ["Kode order", "Order code", "Order code", "Order code", "Order code", "Order code", "Order code", "Kod pesanan"],
+ ["Token status", "Status token", "Status token", "Status token", "Status token", "Status token", "Status token", "Token status"],
+ ["Top Up", "Top Up", "Top Up", "Top Up", "Top Up", "Top Up", "Top Up", "Top Up"],
+ ["Growtopia.", "Growtopia.", "Growtopia.", "Growtopia.", "Growtopia.", "Growtopia.", "Growtopia.", "Growtopia."],
+ ["Roblox.", "Roblox.", "Roblox.", "Roblox.", "Roblox.", "Roblox.", "Roblox.", "Roblox."],
+ ["Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia", "Top Up Growtopia"],
+ ["item)", "item)", "item)", "item)", "item)", "item)", "item)", "item)"]
  ];
- const M={};D.forEach(r=>{M[r[0]]={en:r[1],fil:r[2],th:r[3],vi:r[4],ja:r[5],ko:r[6]};});
+ const M={};D.forEach(r=>{M[r[0]]={en:r[1],fil:r[2],th:r[3],vi:r[4],ja:r[5],ko:r[6],ms:r[7]};});
  const norm=s=>s.replace(/\s+/g," ").trim();
  let lang="id";try{lang=localStorage.getItem("jsLang")||"id";}catch(e){}
  if(!LANGS.some(l=>l[0]===lang))lang="id";
@@ -4386,7 +4402,7 @@ function renderRiw(){
  function tr(k){
   const m=M[k];if(m)return m[lang]||null;
   const p=k.match(/^Top up (.+)$/);
-  if(p){const r=M[p[1]];const pre={en:"Top up ",fil:"Top up ",th:"เติมเงิน ",vi:"Nạp ",ja:"チャージ ",ko:"충전 "}[lang];if(pre)return pre+(r?r[lang]:p[1]);}
+  if(p){const r=M[p[1]];const pre={en:"Top up ",ms:"Top up ",ms:"Top up ",fil:"Top up ",th:"เติมเงิน ",vi:"Nạp ",ja:"チャージ ",ko:"충전 "}[lang];if(pre)return pre+(r?r[lang]:p[1]);}
   return null;
  }
  const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1};
@@ -5878,7 +5894,7 @@ input,button,a{touch-action:manipulation}
    konfirmasiKirim();
   };
   bukaBayar(rp(tot),
-   function(pay){return "Halo JSTORE, saya mau pesan:\n- "+baris+" = "+rp(tot)+"\nTotal: "+rp(tot)+"\nBayar via: "+pay},
+   function(pay){return "Halo JSTORE, saya mau pesan:\n- "+baris+" = "+rpid(tot)+"\nTotal: "+rpid(tot)+"\nBayar via: "+pay},
    function(pay){sendLog({user:"Katalog",world:"",produk:baris,jumlah:q,paket:"-",bayar:pay,harga:rp(tot)});kurangStok([{nama:p.nama,qty:q}])},
    [["Kategori Layanan","Gamepass / GIG"],["Nominal Layanan",baris]],
    [[baris,tot]]);
@@ -5987,7 +6003,7 @@ input,button,a{touch-action:manipulation}
   const em=g("rgcEmail").value.trim(),hp=noWa(),n=nama(pilih),t=rp(pilih[1]);
   jenisBayar="rgc";window.tanpaPromo=true;perluTumbal=false;window.rbUnikPakai=unik;
   bukaBayar(t,
-   pay=>"Halo JSTORE, saya mau beli Robux RGC\nPesanan: "+n+"\nTotal: "+rp(total())+"\nBayar via: "+pay,
+   pay=>"Halo JSTORE, saya mau beli Robux RGC\nPesanan: "+n+"\nTotal: "+rpid(total())+"\nBayar via: "+pay,
    pay=>sendLog({user:em,world:"",produk:"Robux RGC",jumlah:1,paket:n,bayar:pay,harga:t}),
    [["Kategori Layanan","Robux RGC"],["Nominal Layanan",n],["UserID",em]]);
   g("kEmail").value=em;g("kHP").value=hp;   // ikut terkirim di pesan WhatsApp
