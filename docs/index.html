@@ -593,7 +593,6 @@ header.top .in{padding-top:8px;padding-bottom:8px}
 
 <section class="hero">
  <div class="status" id="stat"><span class="dot"></span><span id="stText">Toko buka · bisa pesan sekarang</span></div>
- <div class="statcard" id="adminCard"><div class="st-info"><b id="adminTitle">Status Toko: Buka</b><span id="adminSub">Mode admin · hanya terlihat olehmu</span></div><button type="button" id="adminBtn">Ubah ke Tutup</button></div>
  <div class="jam">🕘 Online 06.00 – 24.00 WIB</div>
  <div class="jam" id="estProses">⚡ Estimasi proses 1–10 menit setelah bukti bayar diterima</div>
  <p>Proses cepat · Aman · Terpercaya</p>
@@ -1046,8 +1045,9 @@ header.top .in{padding-top:8px;padding-bottom:8px}
     <span><img src="bca.png" alt="BCA" style="height:26px;width:auto;max-width:84%"></span>
    </div>
   </div>
-  <p class="ft-copy">© 2026 JSTORE. All Rights Reserved.</p>
+  <p class="ft-copy" onclick="ketukAdmin()" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">© 2026 JSTORE. All Rights Reserved.</p>
  </footer>
+ <div class="statcard" id="adminCard"><div class="st-info"><b id="adminTitle">Status Toko: Buka</b><span id="adminSub">Mode admin · hanya terlihat olehmu</span></div><button type="button" id="adminBtn">Ubah ke Tutup</button></div>
 </div>
 
 <!-- Sheet pilihan varian -->
@@ -3156,12 +3156,23 @@ function panelPesanan(){
  };
  t.click();
 }
-function adminInit(){
- if(location.hash!=="#admin")return;
- let ok=false;try{ok=sessionStorage.getItem("jsAdmin")==="1";}catch(e){}
- if(!ok){if(prompt("PIN admin:")!==ADMIN_PIN)return;try{sessionStorage.setItem("jsAdmin","1");}catch(e){}}
+let ketukN=0,ketukT=0;
+function ketukAdmin(){const t=Date.now();ketukN=t-ketukT<3000?ketukN+1:1;ketukT=t;if(ketukN>=5){ketukN=0;bukaAdmin();}}
+let adminOk=false;
+function mintaPin(){
+ if(document.getElementById("pinBox"))return;
+ const w=document.createElement("div");w.id="pinBox";w.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#000b;display:flex;align-items:center;justify-content:center;padding:24px";
+ w.innerHTML='<div style="background:#14255c;border-radius:18px;padding:20px;width:100%;max-width:320px;color:#fff"><b>PIN admin</b><input type="password" inputmode="numeric" autocomplete="off" style="box-sizing:border-box;width:100%;margin:12px 0 6px;padding:12px;border-radius:12px;border:0;font-size:18px"><div style="color:#ff8a8a;font-size:13px;min-height:18px"></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" style="flex:1;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:transparent;color:#fff">Batal</button><button type="button" style="flex:1;padding:12px;border-radius:12px;border:0;background:#2f6bff;color:#fff;font-weight:700">Masuk</button></div></div>';
+ document.body.appendChild(w);
+ const i=w.querySelector("input"),e=w.querySelector("input+div"),[batal,masuk]=w.querySelectorAll("button");
+ const cek=()=>{if(i.value!==ADMIN_PIN){e.textContent="PIN salah";i.value="";return;}adminOk=true;try{sessionStorage.setItem("jsAdmin","1");}catch(x){}w.remove();bukaAdmin();};
+ batal.onclick=()=>w.remove();masuk.onclick=cek;i.onkeydown=v=>{if(v.key==="Enter")cek();};i.focus();
+}
+function bukaAdmin(){
+ let ok=adminOk;try{ok=ok||sessionStorage.getItem("jsAdmin")==="1";}catch(e){}
+ if(!ok){mintaPin();return;}
  $("adminCard").classList.add("show");
- panelPesanan();
+ if($("pnlBtn"))$("pnlBtn").click();else panelPesanan();
  $("adminBtn").onclick=function(){
   const mau=!TOKO_BUKA;   // keadaan yang akan dipasang: true=buka, false=tutup
   const jawab=prompt((mau?"Buka toko":"Tutup toko")+" selama berapa menit? Setelah itu "+(mau?"toko kembali ke jadwal otomatis":"toko BUKA otomatis lagi")+".\nKosongkan = tanpa timer.");
@@ -3179,7 +3190,7 @@ function adminInit(){
 const _ust=updateStatusToko;
 updateStatusToko=function(){_ust();adminUI();};
 updateStatusToko();
-adminInit();
+if(location.hash==="#admin")bukaAdmin();
 setInterval(updateStatusToko,30000);setInterval(tickTimer,1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateStatusToko();});
 /* ---------- Timer Trending: 5 hari, lalu ganti ke 8 Bit ---------- */
