@@ -621,6 +621,10 @@ header.top .in{padding-top:8px;padding-bottom:8px}
 </section>
 
 <div class="wrap">
+<div class="nyban" id="nyBanner" hidden>
+ <div class="ny-t">🎆 Selamat Tahun Baru 2027! 🎉</div>
+ <div class="ny-s">Terima kasih sudah jadi bagian JSTORE. Spesial 1 Januari 2027, toko online <b>24 jam</b>!</div>
+</div>
 <div class="slider" id="slider">
  <div class="win">
   <div class="slides" id="slides">
@@ -1123,8 +1127,14 @@ function overrideToko(){
  }
  return null;
 }
+// ---- Tahun Baru 2027: toko 24 jam pada 1 Jan 2027 (WIB); ucapan tampil 31 Des 2026 - 2 Jan 2027 ----
+function wibTgl(){return new Date(Date.now()+7*3600000).toISOString().slice(0,10);}
+function hariTahunBaru(){return wibTgl()==="2027-01-01";}
+function promoRate(){const t=wibTgl();return t==="2026-12-31"||t==="2027-01-01";}
+function tampilUcapanNY(){const t=wibTgl();return t>="2026-12-31"&&t<="2027-01-02";}
 function tokoBukaSekarang(){
  const ov=overrideToko();if(ov)return ov.state;
+ if(hariTahunBaru())return true;   // 24 jam
  return ((new Date().getUTCHours()+7)%24)>=9;   // buka 09.00-24.00 WIB
 }
 let TOKO_BUKA=tokoBukaSekarang();
@@ -1975,7 +1985,7 @@ function renderStok(){
  $("sRBX").style.display="none";
  try{updateRB();}catch(e){}
 }
-(function(){const [q,p,old]=ROBUX[0];if(old){const pct="DISKON "+Math.round((1-p/old)*100)+"%";["dscRBX","dscRBX2"].forEach(i=>{const e=$(i);if(e)e.textContent=pct;});$("pRBX").innerHTML='<span class="old">'+rp(old)+'</span>'+rp(p)+'<small class="rbper"> / '+q+' Robux</small>';}else{["dscRBX","dscRBX2"].forEach(i=>{const e=$(i);if(e)e.classList.add("hide");});$("pRBX").innerHTML=rp(p)+'<small class="rbper"> / '+q+' Robux</small>';}$("nRBX").style.display="none";$("pRBX").after(instanEl(true));})();
+(function(){const [q,p0,old]=ROBUX[0];const p=old?p0:q*rbxRate();if(old){const pct="DISKON "+Math.round((1-p/old)*100)+"%";["dscRBX","dscRBX2"].forEach(i=>{const e=$(i);if(e)e.textContent=pct;});$("pRBX").innerHTML='<span class="old">'+rp(old)+'</span>'+rp(p)+'<small class="rbper"> / '+q+' Robux</small>';}else{["dscRBX","dscRBX2"].forEach(i=>{const e=$(i);if(e)e.classList.add("hide");});$("pRBX").innerHTML=rp(p)+'<small class="rbper"> / '+q+' Robux</small>';}$("nRBX").style.display="none";$("pRBX").after(instanEl(true));})();
 renderStok();
 
 /* ---------- Katalog ---------- */
@@ -2634,9 +2644,10 @@ function clampQty(v,max){
 function rbMax(){return Math.min(5000,stokOf("RBX"));} // jumlah Robux maksimal per pesanan
 function normQty(id){updateRB();}
 function chgR(){}
-const RBX_MIN=10,RBX_RATE=145;
+const RBX_MIN=10;
+function rbxRate(){return promoRate()?135:145;}   // 135 hanya 31 Des 2026 & 1 Jan 2027 (WIB), selain itu 145
 function rbxNum(n){return Number(n).toLocaleString("id-ID");}
-function rbPrice(q){const P=ROBUX[0];if(P&&P[2]&&q===P[0])return{p:P[1],old:P[2]};return{p:q*RBX_RATE,old:0};}
+function rbPrice(q){const P=ROBUX[0];if(P&&P[2]&&q===P[0])return{p:P[1],old:P[2]};return{p:q*rbxRate(),old:0};}
 function updateRB(){
  const inp=$("rbAmt");if(!inp)return;
  const max=rbMax(),raw=parseInt(String(inp.value).replace(/\D/g,""))||0;
@@ -2887,7 +2898,11 @@ function sisaDetik(){
  if(ov)return ov.sampai?Math.max(0,Math.ceil((ov.sampai-Date.now())/1000)):-1;
  const w=new Date(Date.now()+7*3600000);
  const sod=w.getUTCHours()*3600+w.getUTCMinutes()*60+w.getUTCSeconds();
- return tokoBukaSekarang()?86400-sod:(32400-sod+86400)%86400;   // tutup jam 24.00, buka jam 09.00 WIB
+ if(tokoBukaSekarang()){
+  // 31 Des 2026: toko lanjut buka sampai akhir 1 Jan 2027
+  return (wibTgl()==="2026-12-31")?86400-sod+86400:86400-sod;
+ }
+ return (32400-sod+86400)%86400;   // tutup jam 24.00, buka jam 09.00 WIB
 }
 function fmtDurasi(d){const h=Math.floor(d/86400),j=Math.floor(d%86400/3600),m=Math.floor(d%3600/60),t=d%60,p=n=>String(n).padStart(2,"0");return (h?h+" hari ":"")+p(j)+":"+p(m)+":"+p(t);}
 function tickTimer(){
@@ -3240,7 +3255,7 @@ if(auth)onAuthStateChanged(auth,tampil);
   const parts=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
   const jam=(+parts.find(x=>x.type==="hour").value)%24, mnt=+parts.find(x=>x.type==="minute").value;
   const jamTxt=String(jam).padStart(2,"0")+"."+String(mnt).padStart(2,"0")+" WIB";
-  return (jam>=9&&jam<24)
+  return (jam>=9&&jam<24||hariTahunBaru())
     ? "Toko lagi BUKA sekarang (pukul "+jamTxt+"). Kami online sampai pukul 24.00 WIB."
     : "Toko lagi TUTUP sekarang (pukul "+jamTxt+"). Kami buka lagi pukul 09.00 WIB, pesanan yang masuk sekarang diproses saat buka.";
 }
@@ -4795,7 +4810,7 @@ html.tp-hemat .tp-sw::after{transition:none!important}
  }
  function updStatus(){
   var c=document.getElementById("stTokoChip");if(!c)return;
-  var buka=jamWIB().j>=9&&jamWIB().j<24;
+  var buka=(typeof tokoBukaSekarang==="function")?tokoBukaSekarang():(jamWIB().j>=9&&jamWIB().j<24);
   c.innerHTML="";
   var d=document.createElement("i");d.style.cssText="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:"+(buka?"#22c55e":"#ef4444");
   var sp=document.createElement("span");sp.textContent=buka?"Buka":"Tutup";
@@ -5534,5 +5549,31 @@ input,button,a{touch-action:manipulation}
 .ft-banner img{width:100%!important;height:100%!important;max-width:none;max-height:none;margin:0;object-fit:cover;object-position:50% 50%}
 }
 </style>
+<style>
+.nyban{margin:12px auto 0;max-width:720px;text-align:center;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,#15306e,#0c2050);border:1px solid var(--line);box-shadow:0 10px 26px #00000050}
+.nyban[hidden]{display:none}
+.ny-t{font-weight:900;font-size:19px;letter-spacing:.2px;color:#fff}
+.ny-s{margin-top:4px;font-size:14px;color:#cfe0ff}
+.ny-s b{color:var(--accent,#60a5fa)}
+</style>
+<script>
+(function(){
+ function ny(){
+  try{
+   var b=document.getElementById("nyBanner");
+   if(b)b.hidden=!tampilUcapanNY();
+   if(promoRate()){
+    var ns=document.querySelector(".ny-s");
+    if(ns&&!ns.dataset.r){ns.dataset.r="1";ns.innerHTML+=" Rate Robux spesial <b>Rp135/Robux</b> hari ini!";}
+   }
+   if(hariTahunBaru()){
+    var j=document.querySelector(".jam");
+    if(j&&j.id!=="estProses"&&!j.dataset.ny){j.dataset.ny="1";j.textContent="🎉 Tahun Baru: online 24 jam hari ini";}
+   }
+  }catch(e){}
+ }
+ ny();setInterval(ny,60000);
+})();
+</script>
 </body>
 </html>
