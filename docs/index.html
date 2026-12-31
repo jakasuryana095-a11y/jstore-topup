@@ -812,6 +812,7 @@ header.top .in{padding-top:8px;padding-bottom:8px}
     <input id="userRB" class="rbx-inp" placeholder="Contoh: gecko2255" required autocomplete="off">
     <label class="rbx-lbl" for="dispRB" style="margin-top:12px">Display Name Roblox</label>
     <input id="dispRB" class="rbx-inp" placeholder="Contoh: yor" required autocomplete="off" maxlength="50">
+    <div id="dispErr" class="disp-err" hidden>Display name tidak sesuai dengan akun Roblox ini.</div>
     <div class="rbx-card hide" id="rbxCard" aria-live="polite">
      <img id="rbxAva" class="rbx-ava" alt="Avatar Roblox" width="64" height="64">
      <div class="rbx-info">
@@ -2842,13 +2843,24 @@ async function cekRBX(){
   }catch(e){}
   if(seq!==rbxSeq)return;
   rbxData={id:u.id,name:u.name,displayName:u.displayName,img:img};
-  rbxState="ok";rbxShow("ok",rbxData);
+  rbxState="ok";rbxShow("ok",rbxData);dispCek();
  }catch(e){
   if(seq!==rbxSeq)return;
   rbxState="error";rbxShow("err","Gagal memuat avatar ("+(rbxErr||"koneksi")+")");
  }
 }
-$("userRB").addEventListener("input",()=>{clearTimeout(rbxTimer);rbxState="idle";rbxSeq++;rbxTimer=setTimeout(cekRBX,600)});
+function dispSalah(){
+ const v=$("dispRB").value.trim();
+ return !!(v&&rbxState==="ok"&&rbxData&&String(rbxData.displayName||rbxData.name).toLowerCase()!==v.toLowerCase());
+}
+function dispCek(){
+ const bad=dispSalah();
+ $("dispRB").classList.toggle("bad",bad);
+ $("dispErr").hidden=!bad;
+ return !bad;
+}
+$("dispRB").addEventListener("input",dispCek);
+$("userRB").addEventListener("input",()=>{clearTimeout(rbxTimer);rbxState="idle";rbxSeq++;dispCek();rbxTimer=setTimeout(cekRBX,600)});
 
 /* ---------- Form Roblox: validasi lalu pembayaran ---------- */
 function lanjutRB(e){
@@ -2861,6 +2873,7 @@ function lanjutRB(e){
  if(rbxState==="notfound"){msg.textContent="Username Roblox tidak ditemukan, cek lagi ejaannya.";return;}
  const disp=$("dispRB").value.trim();
  if(!disp){msg.textContent="Isi display name Roblox dulu.";$("dispRB").focus();return;}
+ if(!dispCek()){msg.textContent="Display name tidak sesuai dengan akun Roblox ini, cek lagi.";$("dispRB").focus();return;}
  const jumlah=1;
  const sumTxt=$("sumRB").textContent;
  const totalTxt=$("totalRB").textContent;
@@ -5176,6 +5189,7 @@ input,button,a{touch-action:manipulation}
   if(!user){m.textContent="Isi username Roblox dulu.";return false}
   if(rbxState==="notfound"){m.textContent="Username Roblox tidak ditemukan, cek lagi ejaannya.";return false}
   if(!g("dispRB").value.trim()){m.textContent="Isi display name Roblox dulu.";g("dispRB").focus();return false}
+  if(!dispCek()){m.textContent="Display name tidak sesuai dengan akun Roblox ini, cek lagi.";g("dispRB").focus();return false}
   m.textContent="";return true;
  }
  function buka(){
@@ -5575,5 +5589,10 @@ input,button,a{touch-action:manipulation}
  ny();setInterval(ny,60000);
 })();
 </script>
+<style>
+.rbx-inp.bad{border:2px solid #ef4444!important;box-shadow:0 0 0 3px #ef444455!important;color:#fecaca}
+.disp-err{margin:6px 2px 0;color:#f87171;font-size:13px;font-weight:700}
+.disp-err[hidden]{display:none}
+</style>
 </body>
 </html>
