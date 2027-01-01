@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta name="color-scheme" content="dark">
-<style>html{background:#0b1a4a}html.lr body{visibility:hidden}</style>
+<style>html.lr body{visibility:hidden}</style>
 <script>try{if(sessionStorage.getItem("jsLR"))document.documentElement.className+=" lr";}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -3237,6 +3237,25 @@ if(auth)onAuthStateChanged(auth,tampil);
 (function(){
  const $=id=>document.getElementById(id);
  const FAQ=[
+   {judul:"Sapaan",k:["halo","hai","hi","hallo","hello","hey","pagi","siang","sore","malam","assalamualaikum","permisi","p"],a:"Halo! Aku JSTORE Bot. Mau tanya soal order, pembayaran, Robux, Gamepass, atau Limited Items? Pilih topik di bawah atau langsung ketik pertanyaanmu."},
+   {judul:"Terima kasih",k:["makasih","terima kasih","thanks","thx","tq","thank you","mksh"],a:"Sama-sama! Kalau ada yang mau ditanyakan lagi, tinggal ketik di sini. Selamat belanja di JSTORE!"},
+   {judul:"Promo Tahun Baru",k:["tahun baru","new year","promo","diskon","event","spesial","2027"],get a(){return "Event Tahun Baru 2027: toko online 24 jam pada 1 Januari 2027, dan rate Robux spesial Rp135 per Robux pada 31 Desember 2026 sampai 1 Januari 2027. Setelah itu rate kembali ke Rp145 per Robux.";}},
+   {judul:"Lomba Invite",k:["lomba","invite","juara","hadiah","giveaway","fish it","x8","member discord"],a:"Lomba Invite JSTORE: ajak teman sebanyak-banyaknya ke Discord JSTORE. Hadiah Robux: Juara 1 500, Juara 2 350, Juara 3 150. Durasi event 15 hari. Hanya invite valid yang dihitung dan akun palsu dilarang. Ada juga info Free x8 Fish It 24 jam, syaratnya join Discord JSTORE dulu. Detailnya lihat banner di halaman depan atau tanya admin."},
+   {judul:"Discord & sosmed",k:["discord","dc","instagram","ig","tiktok","tt","sosmed","sosial media","komunitas","media sosial"],a:"Ikuti dan gabung JSTORE di Discord (discord.gg/RBpPdtjfp), Instagram @jstore_topup, dan TikTok @jstoretopup."},
+   {judul:"Cara beli Robux",k:["cara beli robux","beli robux","top up robux","topup robux","isi robux","order robux","robux via username","via username"],a:"Cara beli Robux:\n1. Cari Robux lalu masukkan jumlah (minimal 10, maksimal 5.000).\n2. Isi username dan display name Roblox kamu.\n3. Pilih metode pembayaran.\n4. Kirim pesanan ke WhatsApp admin, bayar, lalu kirim bukti.\nRobux dikirim lewat username, tanpa password."},
+   {judul:"Jumlah minimal Robux",k:["minimal","maksimal","min","max","batas","limit pembelian","kelipatan","jumlah robux"],a:"Jumlah Robux per pesanan minimal 10 dan maksimal 5.000 (atau sebesar stok yang tersedia). Jumlahnya bebas, tidak harus kelipatan 10."},
+   {judul:"Display name",k:["display name","displayname","nama tampilan","nama display"],a:"Display name Roblox wajib diisi dan harus sama dengan display name di akun tujuan. Kalau berbeda, kolomnya berubah merah dan pesanan tidak bisa dilanjutkan. Cek di profil Roblox kamu, atau lihat kartu akun yang muncul setelah mengetik username."},
+   {judul:"Username salah",k:["salah username","username salah","typo","salah ketik","salah kirim","salah akun","username ga ketemu","username tidak ditemukan","tidak ditemukan","gak ketemu","ga ketemu"],a:"Kalau username tidak ditemukan, cek lagi ejaannya (huruf, angka, dan garis bawah). Pakai username, bukan display name. Jika sudah telanjur bayar dengan data salah, segera hubungi admin sebelum pesanan diproses."},
+   {judul:"Keamanan akun",k:["password","kata sandi","aman","amankah","penipuan","scam","tipu","terpercaya","legit","login","via login","cookie"],a:"Top up Robux lewat username tidak butuh password akun. Jangan pernah membagikan password, kode verifikasi, atau cookie ke siapa pun, termasuk yang mengaku admin. Admin JSTORE tidak akan memintanya."},
+   {judul:"Panduan akun Roblox",k:["verifikasi umur","umur","2fa","two step","autentikasi","orang tua","kids","panduan","tutorial","limit robux","terima robux"],a:"Panduan lengkap ada di halaman top up Robux bagian Panduan Robux Username: cara verifikasi umur akun, menautkan 2FA, akun orang tua (Kids/Select/16-17 tahun), cek limit penerimaan Robux, dan cara menerima Robux dari admin. Kalau masih bingung, hubungi admin."},
+   {judul:"Robux belum masuk",k:["robux belum masuk","belum masuk robux","robux ga masuk","robux gak masuk","robux pending","belum nyampe","belum sampai","belum diterima","pending"],a:"Robux lewat username biasanya pending beberapa hari sesuai aturan Roblox, jadi cek di bagian Transaksi akun Roblox kamu. Pastikan akun sudah memenuhi syarat (verifikasi umur dan 2FA aktif). Kalau lewat batas waktu, kirim bukti bayar dan kode order ke admin."},
+   {judul:"Bukti bayar",k:["bukti","bukti bayar","bukti transfer","sudah bayar","udah bayar","sudah transfer","konfirmasi","konfirmasi bayar"],a:"Setelah bayar, kirim bukti pembayaran beserta kode order ke WhatsApp admin (lewat tombol kirim pesanan atau tab Hubungi admin). Pesanan diproses setelah bukti diterima, estimasi 1-10 menit saat toko online."},
+   {judul:"Estimasi proses",k:["estimasi","berapa menit","cepat","instan","kilat","fast","berapa jam"],a:"Estimasi proses 1-10 menit setelah bukti bayar diterima admin saat toko online (09.00-24.00 WIB). Item PO butuh waktu sesuai label di kartunya."},
+   {judul:"Gamepass",k:["gamepass","game pass","cara gamepass","beli gamepass","gift in game","gig"],a:"Gamepass atau GIG dikirim lewat Gift In Game. Pilih game dan item di katalog Gamepass, isi data yang diminta, lalu lanjut ke pembayaran. Pastikan username benar dan akun bisa menerima gift."},
+   {judul:"Tukar poin",k:["poin","point","tukar poin","reward","hadiah poin","loyalty"],a:"Setiap belanja yang sudah dikonfirmasi menambah poin. Poin bisa ditukar jadi diskon atau Robux lewat fitur Tukar Poin di situs. Cek saldo dan pilihan tukarnya di halaman Akun."},
+   {judul:"Akun & daftar",k:["daftar","register","masuk","akun","sign up","signup","email","lupa password","lupa sandi"],a:"Kamu bisa belanja tanpa daftar. Daftar atau masuk lewat menu Masuk / Daftar untuk menyimpan riwayat transaksi, level belanja, dan poin. Lupa kata sandi? Pakai opsi reset di halaman masuk."},
+   {judul:"Bahasa",k:["bahasa","language","english","inggris","ganti bahasa"],a:"Bahasa situs bisa diganti lewat tombol bahasa (ID) di kanan atas. Tersedia 7 bahasa."},
+   {judul:"Komplain",k:["komplain","keluhan","kecewa","lapor","report","masalah","error","bug","rusak"],a:"Maaf atas kendalanya. Tolong kirim kode order, bukti bayar, dan penjelasan singkat masalahnya ke admin lewat tab Hubungi admin, supaya bisa dicek secepatnya."},
    {judul:"Jam buka",k:["jam","buka","online","operasional","tutup","libur","jam berapa","open","hari"],a:"Kami online setiap hari pukul 09.00 – 24.00 WIB. Pesanan di luar jam itu diproses saat toko buka lagi."},
    {judul:"Metode bayar",k:["bayar","pembayaran","metode","transfer","tf","qris","qr","dana","gopay","shopee","seabank","sea bank","bca","rekening","bank","ewallet","e-wallet","saldo"],a:"Metode pembayaran: QRIS, GoPay, DANA, ShopeePay, SeaBank, dan BCA. Nominal dan tujuan pembayaran tampil di langkah Pembayaran."},
    {judul:"Cara order",k:["order","pesan","beli","cara","pesen","mau beli","checkout","keranjang","cart","cara beli","cara pesan","tata cara","gimana beli"],a:"Cara order:\n1. Pilih kategori dan produk.\n2. Tekan Beli atau masukkan ke keranjang.\n3. Tekan Pembayaran dan pilih metode.\n4. Kirim pesanan ke WhatsApp admin.\n5. Bayar, kirim bukti, pesanan diproses."},
@@ -3246,11 +3265,11 @@ if(auth)onAuthStateChanged(auth,tampil);
    {judul:"Robux & Gamepass",k:["robux","gamepass","gig","gift","gift in game","roblox"],a:"Robux dikirim lewat username Roblox, dan Gamepass atau GIG lewat Gift In Game. Pastikan username benar sebelum bayar."},
    {judul:"Tumbal Limited Items",k:["tumbal","hold","item limited","limited","item"],a:"Limited Items wajib punya tumbal hold 7 hari. Pesanan hanya diproses ke tumbal tersebut, jadi pastikan tumbal siap sebelum bayar."},
    {judul:"Level belanja",k:["level","bronze","silver","gold","platinum","diamond","naik level"],a:"Level dihitung dari total belanja yang sudah dikonfirmasi: Bronze mulai Rp100.000, Silver Rp500.000, Gold Rp1.000.000, Platinum Rp3.000.000, dan Diamond Rp5.000.000. Lihat progresnya di halaman Akun."},
-   {judul:"Harga",k:["harga","berapa","price","murah"],a:"Harga tampil di setiap produk."},
-   {judul:"Refund & garansi",k:["refund","garansi","gagal","kembali","batal","pembatalan","salah","salah isi","username"],a:"Jika pesanan gagal karena kendala dari JSTORE (stok kosong atau kesalahan sistem), dana dikembalikan. Data yang salah (GrowID atau username) tidak bisa dibatalkan setelah diproses, jadi cek ulang sebelum bayar."},
+   {judul:"Harga Robux",k:["harga robux","rate","rate robux","per robux","berapa robux","harga"],get a(){return "Rate Robux saat ini Rp"+rbxRate()+" per Robux (contoh: 100 Robux = Rp"+(100*rbxRate()).toLocaleString("id-ID")+", 1.000 Robux = Rp"+(1000*rbxRate()).toLocaleString("id-ID")+"). Rate bisa berubah saat ada event, dan harga final tampil di ringkasan pesanan.";}},
+   {judul:"Refund & garansi",k:["refund","garansi","gagal","kembali","batal","pembatalan","salah","salah isi","username"],a:"Jika pesanan gagal karena kendala dari JSTORE (stok kosong atau kesalahan sistem), dana dikembalikan. Data yang salah (username atau display name) tidak bisa dibatalkan setelah diproses, jadi cek ulang sebelum bayar."},
    {judul:"Hubungi admin",k:["admin","wa","whatsapp","hubungi","chat","cs","customer service","bantuan","tanya","support","help","nomor","kontak"],a:"Untuk bantuan langsung, tekan tab Hubungi admin di atas."}
   ];
- const CHIPS=["Status toko","Cara order","Metode bayar","Jam buka","Stok & PO","Cek pesanan","Proses pesanan","Robux & Gamepass","Tumbal","Level belanja","Harga & promo","Refund & garansi"];
+ const CHIPS=["Status toko","Cara order","Cara beli Robux","Harga Robux","Promo Tahun Baru","Lomba Invite","Metode bayar","Jam buka","Estimasi proses","Bukti bayar","Robux belum masuk","Display name","Username salah","Keamanan akun","Panduan akun Roblox","Gamepass","Stok & PO","Cek pesanan","Tumbal","Level belanja","Tukar poin","Refund & garansi","Discord & sosmed","Komplain"];
  const FALLBACK="Maaf, aku belum paham. Coba pilih topik di bawah, atau tekan Hubungi admin.";
  let welcomed=false;
  function add(t,who){
@@ -3275,13 +3294,15 @@ if(auth)onAuthStateChanged(auth,tampil);
 function jawab(q){
   const t=q.toLowerCase();
   if(t.includes("status toko")||(/\b(lagi|sekarang)\b/.test(t)&&/(buka|tutup|online)/.test(t)))return {t:statusToko()};
-  const hit=FAQ.find(f=>f.k.some(k=>t.includes(k)));
-  if(hit)return {t:hit.a};
+  const ex=FAQ.find(f=>f.judul.toLowerCase()===t.trim());if(ex)return {t:ex.a};
+  const kw=(k)=>k.length<=3?new RegExp("(^|[^a-z0-9])"+k+"([^a-z0-9]|$)").test(t):t.includes(k);
+  const hit=FAQ.map(f=>({f,n:f.k.reduce((m,k)=>kw(k)?Math.max(m,k.length):m,0)})).filter(x=>x.n>0).sort((x,y)=>y.n-x.n)[0];
+  if(hit)return {t:hit.f.a};
   const kata=t.split(/[^a-z0-9]+/).filter(w=>w.length>=3);
   const saran=FAQ.map(f=>({f,n:kata.reduce((acc,w)=>acc+(f.k.some(k=>k.includes(w)||w.includes(k))?1:0),0)}))
-    .filter(x=>x.n>0&&x.f.judul!=="Hubungi admin").sort((x,y)=>y.n-x.n).slice(0,3);
+    .filter(x=>x.n>0&&!["Hubungi admin","Sapaan","Terima kasih"].includes(x.f.judul)).sort((x,y)=>y.n-x.n).slice(0,3);
   if(saran.length)return {t:"Aku belum yakin maksudmu. Mungkin kamu mau tanya soal ini:",opsi:saran.map(x=>x.f.judul),gagal:true};
-  return {t:"Maaf, aku belum paham pertanyaan itu. Coba pilih salah satu topik di bawah, atau hubungi admin langsung.",opsi:FAQ.slice(0,3).map(f=>f.judul),gagal:true};
+  return {t:"Maaf, aku belum paham pertanyaan itu. Coba pilih salah satu topik di bawah, atau hubungi admin langsung.",opsi:["Cara order","Metode bayar","Cara beli Robux"],gagal:true};
 }
 function balas(q){
   const r=jawab(q);
@@ -3309,7 +3330,7 @@ function balas(q){
   $("cbFab").classList.add("hide");
   if(!welcomed){
    welcomed=true;
-   add("Halo! Aku JSTORE Bot, asisten otomatis JSTORE. Aku bisa bantu soal jam buka, cara order, metode bayar, stok & PO, cek pesanan, proses pesanan, tumbal Limited Items, harga & promo, dan refund.\n\nMau tanya apa? Pilih topik di bawah atau ketik pertanyaanmu.","bot");
+   add("Halo! Aku JSTORE Bot, asisten otomatis JSTORE. Aku bisa bantu soal cara order, beli Robux, harga dan promo, pembayaran, cek pesanan, Robux belum masuk, keamanan akun, lomba, dan banyak lagi.\n\nMau tanya apa? Pilih topik di bawah atau ketik pertanyaanmu.","bot");
    renderChips();
   }
   $("cbIn").focus();
@@ -3623,7 +3644,7 @@ body.pg-open{overflow:hidden}
   <div class="ak-card" id="cekCard" style="margin:18px 0 0">
   <div class="ck-h"><span class="ck-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>Cek pesanan</b><span>Pakai kode order dan token status.</span></div></div>
   <input class="ck-in" id="ckKode" placeholder="Kode order" autocomplete="off" autocapitalize="characters">
-  <div class="ck-r"><input class="ck-in" id="ckTok" placeholder="Token status" autocomplete="off" autocapitalize="characters"><button type="button" class="ck-btn" id="ckBtn">Cek</button></div>
+  <div class="ck-r"><input class="ck-in" id="ckTok" placeholder="Token status (opsional)" autocomplete="off" autocapitalize="characters"><button type="button" class="ck-btn" id="ckBtn">Cek</button></div>
   <div id="ckRes"></div>
   </div>
  </div>
@@ -4466,6 +4487,16 @@ function renderRiw(){
    return true;
   }catch(e){console.error("tandai verif:",e);return false;}
  };
+ window.jsCekOrderSendiri=async function(ko){
+  var u=U();if(!u||u.uid==="demo")return {ok:false};
+  try{
+   var f=await loadFB(),F=f.F;
+   var sn=await F.getDocs(F.query(F.collection(f.db,"orders"),F.where("uid","==",u.uid),F.where("kodeOrder","==",ko),F.limit(1)));
+   if(sn.empty)return {ok:false};
+   var x=sn.docs[0].data();
+   return {ok:true,o:{produk:x.produk,harga:x.harga,st:x.st,t:x.t,ko:ko}};
+  }catch(e){console.error("cek order sendiri:",e);return {ok:false,err:true};}
+ };
  window.jsCekOrderServer=async function(ko,token){
   try{
    var f=await loadFB(),F=f.F;
@@ -4775,8 +4806,8 @@ html.tp-hemat .tp-sw::after{transition:none!important}
  function lokal(ko,tk){
   try{
    var A=JSON.parse(localStorage.getItem("jsCekOrder")||"[]");
-   for(var i=A.length-1;i>=0;i--)if(A[i].ko===ko&&A[i].token===tk)return A[i];
-   for(var k in localStorage){if(k.indexOf("jsOrder:")===0){var L=JSON.parse(localStorage.getItem(k))||[];for(var j=L.length-1;j>=0;j--)if(L[j].ko===ko&&L[j].token===tk)return L[j];}}
+   for(var i=A.length-1;i>=0;i--)if(A[i].ko===ko&&(!tk||A[i].token===tk))return A[i];
+   for(var k in localStorage){if(k.indexOf("jsOrder:")===0){var L=JSON.parse(localStorage.getItem(k))||[];for(var j=L.length-1;j>=0;j--)if(L[j].ko===ko&&(!tk||L[j].token===tk))return L[j];}}
   }catch(e){}
   return null;
  }
@@ -4794,15 +4825,22 @@ html.tp-hemat .tp-sw::after{transition:none!important}
  async function cek(){
   if(sibuk)return;
   var ko=$("ckKode").value.trim().toUpperCase(),tk=$("ckTok").value.trim().toUpperCase();
-  if(!ko||!tk){pesan("Isi kode order dan token status dulu ya.");return;}
+  ko=ko.replace(/\s+/g,"");tk=tk.replace(/\s+/g,"");
+  if(!ko){pesan("Isi kode order dulu ya.");return;}
   sibuk=true;$("ckBtn").textContent="...";
   try{
-   var o=lokal(ko,tk),pakaiServer=false;
-   if(window.jsCekOrderServer){
+   var o=lokal(ko,tk),gagal=false;
+   if(!o&&window.jsCekOrderSendiri){
+    var r1=await window.jsCekOrderSendiri(ko);
+    if(r1&&r1.ok)o=r1.o;else if(r1&&r1.err)gagal=true;
+   }
+   if(!o&&tk&&window.jsCekOrderServer){
     var r=await window.jsCekOrderServer(ko,tk);
-    if(r&&r.ok){o=r.o;pakaiServer=true;}else if(!o&&r&&r.err){pesan("Gagal mengecek. Coba lagi sebentar lagi atau tanya admin lewat WhatsApp.");return;}
+    if(r&&r.ok)o=r.o;else if(r&&r.err)gagal=true;
    }
    if(o){if(!o.ko)o.ko=ko;show(o);}
+   else if(!tk)pesan("Pesanan dengan kode itu tidak ditemukan di perangkat/akun ini. Masuk ke akun yang dipakai saat order, atau isi token status, atau tanya admin lewat WhatsApp.");
+   else if(gagal)pesan("Gagal mengecek. Coba lagi sebentar lagi atau tanya admin lewat WhatsApp.");
    else pesan("Pesanan tidak ditemukan. Cek lagi kode order dan token status, atau tanya admin lewat WhatsApp.");
   }finally{sibuk=false;$("ckBtn").textContent="Cek";}
  }
@@ -5594,5 +5632,165 @@ input,button,a{touch-action:manipulation}
 .disp-err{margin:6px 2px 0;color:#f87171;font-size:13px;font-weight:700}
 .disp-err[hidden]{display:none}
 </style>
+<style>
+#nyFx{position:fixed;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<script>
+/* Kembang api Tahun Baru: seluruh layar, terus-menerus selama masa ucapan (31 Des 2026 - 2 Jan 2027) */
+(function(){
+ var host=document.querySelector(".bg-anim");if(!host)return;
+ var cv=document.createElement("canvas");cv.id="nyFx";cv.setAttribute("aria-hidden","true");host.parentNode.insertBefore(cv,host.nextSibling);
+ var ctx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),mob=innerWidth<700;
+ var rockets=[],sparks=[],raf=0,last=0,nextLaunch=0;
+ var COLORS=["#ffd34d","#ff5c8a","#60a5fa","#34d399","#c084fc","#ffffff","#fb923c","#22d3ee"];
+ function size(){W=innerWidth;H=innerHeight;mob=W<700;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+ function launch(){
+  rockets.push({x:W*(0.06+Math.random()*0.88),y:H+10,vy:-(H*0.0011+Math.random()*H*0.0005),ty:H*(0.10+Math.random()*0.42),c:COLORS[(Math.random()*COLORS.length)|0],tr:[]});
+ }
+ function boom(x,y,c){
+  if(Math.random()<.3){
+   if(!window._jsPts){
+    var oc=document.createElement("canvas");oc.width=420;oc.height=110;var o=oc.getContext("2d");
+    o.fillStyle="#fff";o.font="900 92px Arial,Helvetica,sans-serif";o.textAlign="center";o.textBaseline="middle";o.fillText("JSTORE",210,58);
+    var im=o.getImageData(0,0,420,110).data,pts=[];
+    for(var yy=0;yy<110;yy+=5)for(var xx=0;xx<420;xx+=5){if(im[(yy*420+xx)*4+3]>128)pts.push([xx-210,yy-55]);}
+    window._jsPts=pts;
+   }
+   var TC=["#ffd34d","#60a5fa","#ffffff","#34d399","#ff8fab"],tc=TC[(Math.random()*TC.length)|0],ts=(mob?.62:.9)/58;
+   var hw=(mob?.62:.9)*210+14;x=Math.max(hw,Math.min(W-hw,x));
+   window._jsPts.forEach(function(q){
+    sparks.push({x:x,y:y,vx:q[0]*ts,vy:q[1]*ts,g:.2,life:1,d:.0075,c:tc,r:mob?1.5:2});
+   });
+   return;
+  }
+  if(Math.random()<.4){
+   var HC=["#ff4d6d","#ff5c8a","#ff8fab","#ff3b5c","#ffffff"],hc=HC[(Math.random()*4)|0],sc=(mob?.11:.15)+Math.random()*.03,m=mob?56:80;
+   for(var h=0;h<m;h++){
+    var t=Math.PI*2*h/m,hx=16*Math.pow(Math.sin(t),3),hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    sparks.push({x:x,y:y,vx:hx*sc,vy:hy*sc,life:1,d:.008,c:(h%9===0)?HC[4]:hc,r:1.8+Math.random()*1.2});
+   }
+   return;
+  }
+  var n=(mob?46:70)+((Math.random()*30)|0),two=Math.random()<.4,c2=COLORS[(Math.random()*COLORS.length)|0],sp=(mob?1.6:2.2)+Math.random()*1.2;
+  for(var i=0;i<n;i++){
+   var a=Math.PI*2*i/n+Math.random()*.12,v=sp*(.55+Math.random()*.6);
+   sparks.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:.007+Math.random()*.008,c:(two&&i%2)?c2:c,r:1.2+Math.random()*1.6});
+  }
+ }
+ function frame(t){
+  raf=requestAnimationFrame(frame);
+  var dt=Math.min(40,t-last||16);last=t;var k=dt/16;
+  ctx.globalCompositeOperation="destination-out";ctx.fillStyle="rgba(0,0,0,.18)";ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation="lighter";
+  if(t>nextLaunch&&rockets.length<(mob?3:5)){launch();nextLaunch=t+300+Math.random()*650;}
+  for(var i=rockets.length-1;i>=0;i--){
+   var r=rockets[i];r.y+=r.vy*dt;r.tr.push(r.y);if(r.tr.length>7)r.tr.shift();
+   ctx.fillStyle=r.c;
+   for(var q=0;q<r.tr.length;q++){ctx.globalAlpha=q/r.tr.length*.7;ctx.beginPath();ctx.arc(r.x,r.tr[q],1.6,0,6.3);ctx.fill();}
+   ctx.globalAlpha=1;ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,6.3);ctx.fill();
+   if(r.y<=r.ty){boom(r.x,r.y,r.c);rockets.splice(i,1);}
+  }
+  for(var j=sparks.length-1;j>=0;j--){
+   var p=sparks[j];p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.03*k*(p.g===undefined?1:p.g);p.vx*=.987;p.vy*=.992;p.life-=p.d*k;
+   if(p.life<=0){sparks.splice(j,1);continue;}
+   ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.3);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+ }
+ function aktif(){try{return tampilUcapanNY();}catch(e){return false;}}
+ function start(){if(raf||document.hidden||!aktif())return;size();last=0;raf=requestAnimationFrame(frame);cv.style.display="";}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}rockets=[];sparks=[];ctx.clearRect(0,0,W,H);}
+ window.addEventListener("resize",function(){if(raf)size();});
+ document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
+ setInterval(function(){if(!aktif()){stop();cv.style.display="none";}else if(!raf)start();},60000);
+ start();
+})();
+</script>
+<style>
+/* Chat bot: tema gelap toko */
+.cb-panel{background:#0c1a45;color:#e8efff;border:1px solid var(--line,#ffffff26);border-bottom:0}
+.cb-tabs{border-bottom:1px solid #ffffff1f}
+.cb-tabs button{background:#15306e;color:#b9c9ee}
+.cb-tabs button.on{background:#2f7dff;color:#fff}
+.cb-body,.cb-admin{background:#0c1a45;color:#e8efff}
+.cb-bot{background:#1a2f6b;color:#eaf1ff}
+.cb-chips{border-top:1px solid #ffffff1f;flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-height:118px}
+.cb-chips button{flex:0 0 auto;background:#15306e;border:1px solid #ffffff2e;color:#e8efff;padding:8px 12px;font-size:13px}
+.cb-chips button:hover{background:#1d3f8f}
+.cb-inp input{background:#15306e;border:1px solid #ffffff2e;color:#fff}
+.cb-inp input::placeholder{color:#8ea3d6}
+.cb-admin h3{color:#fff}
+.cb-admin>p{color:#b9c9ee}
+.cb-ct{background:linear-gradient(180deg,#15306e,#0f2556);border:1px solid #ffffff2e;color:#fff}
+.cb-ct small{color:#b9c9ee}
+.cb-admin hr{border-top:1px solid #ffffff1f}
+.cb-admin label{color:#e8efff}
+.cb-admin input,.cb-admin select,.cb-admin textarea{background:#15306e;border:1px solid #ffffff2e;color:#fff}
+.cb-admin input::placeholder,.cb-admin textarea::placeholder{color:#8ea3d6}
+.cb-admin select option{background:#15306e;color:#fff}
+#cbBody button{background:#15306e!important;border:1px solid #ffffff2e!important;color:#e8efff!important}
+</style>
+<style>
+</style>
+
+<style>
+#fxAmb{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html.tp-hemat #fxAmb{display:none}
+.slide{position:relative;overflow:hidden}
+.slide::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:slShine 5.5s ease-in-out infinite}
+.slide+.slide::after{animation-delay:2.7s}
+@keyframes slShine{0%,55%{left:-60%}100%{left:130%}}
+html.tp-calm .slide::after{animation:none;display:none}
+</style>
+<script>
+/* Efek Robux berterbangan */
+(function(){
+ var cv=document.getElementById("fxAmb")||document.createElement("canvas");cv.id="fxAmb";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+ var ctx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),mob=innerWidth<700,raf=0,last=0,items=[];
+ function size(){W=innerWidth;H=innerHeight;mob=W<700;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+ function R(a,b){return a+Math.random()*(b-a);}
+ function mk(top){return{x:R(0,W),y:top?R(0,H):H+30,r:R(9,17),vy:R(.5,1.2),sw:R(0,6.3),vs:R(.01,.03),rot:R(0,6.3),vr:R(-.03,.03),al:R(.55,.9)};}
+ function init(){items=[];var n=mob?12:24;for(var i=0;i<n;i++)items.push(mk(1));}
+ function hex(r){ctx.beginPath();for(var i=0;i<6;i++){var a=Math.PI/3*i+Math.PI/6;ctx[i?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();}
+ function draw(c){
+  ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.sin(c.rot)*.5);ctx.globalAlpha=c.al;
+  var g=ctx.createLinearGradient(-c.r,-c.r,c.r,c.r);g.addColorStop(0,"#ffffff");g.addColorStop(.5,"#dfe9ff");g.addColorStop(1,"#8fb0ff");
+  ctx.shadowColor="#5aa8ff";ctx.shadowBlur=10;ctx.fillStyle=g;hex(c.r);ctx.fill();
+  ctx.shadowBlur=0;ctx.fillStyle="#0e1738";hex(c.r*.55);ctx.fill();
+  ctx.fillStyle=g;hex(c.r*.3);ctx.fill();
+  ctx.restore();
+ }
+ function frame(t){
+  raf=requestAnimationFrame(frame);
+  var dt=Math.min(40,t-last||16),k=dt/16;last=t;
+  ctx.clearRect(0,0,W,H);
+  for(var i=0;i<items.length;i++){var c=items[i];c.y-=c.vy*k;c.sw+=c.vs*k;c.rot+=c.vr*k;c.x+=Math.sin(c.sw)*.7*k;
+   if(c.y<-30){items[i]=mk(0);continue;}draw(c);}
+ }
+ function start(){if(raf||document.hidden)return;size();init();last=0;raf=requestAnimationFrame(frame);}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+ addEventListener("resize",function(){if(raf)size();});
+ document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
+ start();
+})();
+</script>
+<style>html.fx-off #nyFx,html.fx-amb-off #fxAmb{display:none!important}</style>
+<script>
+/* Aturan efek: kembang api hanya di beranda (3 hari Tahun Baru). Robux berterbangan di halaman Robux, dan di beranda setelah masa Tahun Baru. */
+(function(){
+ var h=document.documentElement;
+ function vis(id){var e=document.getElementById(id);return !!e&&!e.classList.contains("hide");}
+ function cek(){
+  var rb=false,other=false,ny=false;
+  try{ny=tampilUcapanNY();}catch(e){}
+  try{rb=vis("robux");other=vis("katalog")||vis("katItem")||!!showAkun||(!rb&&document.getElementById("cari").value.trim().length>0);}catch(e){}
+  var home=!rb&&!other;
+  h.classList.toggle("fx-off",!home);
+  h.classList.toggle("fx-amb-off",!(rb||(home&&!ny)));
+ }
+ cek();setInterval(cek,200);
+ document.addEventListener("input",cek,true);document.addEventListener("click",function(){setTimeout(cek,30);},true);
+})();
+</script>
 </body>
 </html>
